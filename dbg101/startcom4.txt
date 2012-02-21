@@ -1,0 +1,5 @@
+reset
+Load  D:\mydir\TestELF\struct.e
+#BREAK D:\mydir\TestELF\test.c:8
+BREAK D:\mydir\TestELF\test.c:32
+jump *a0001000

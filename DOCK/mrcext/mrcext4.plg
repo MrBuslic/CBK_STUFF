@@ -1,0 +1,98 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: Mrcext - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating command line "rc.exe /l 0x409 /fo".\Debug/MRCEXT.res" /i "..\inc" /d "_DEBUG" /d "_AFXDLL" "D:\Work\Current\3081\CDS\DOCK\mrcext\MRCEXT.RC"" 
+Creating temporary file "C:\DOCUME~1\comp\LOCALS~1\Temp\RSP248.tmp" with contents
+[
+/nologo /MDd /W3 /GX /ZI /Od /I "..\inc" /D "_DEBUG" /D "WIN32" /D "_WINDOWS" /D "_AFXEXT" /D "_MBCS" /D "_WINDLL" /D "_AFXDLL" /FR".\Debug/" /Fp".\Debug/mrcext4.pch" /Yu"mrcstafx.h" /Fo".\Debug/" /Fd".\Debug\mrcextx.pdb" /FD /c 
+"D:\Work\Current\3081\CDS\DOCK\mrcext\BMPBTN.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\cfgtbar.cpp"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\CLRLABEL.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\DIB.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\DRAGDOCK.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\FRAMEWND.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\mdifloat.cpp"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\MRCANIMA.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\MRCEXT.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\SIZECONT.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\SIZEDLG.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\SIZEDOCK.CPP"
+"D:\Work\Current\3081\CDS\DOCK\mrcext\SZTOOLBA.CPP"
+]
+Creating command line "cl.exe @C:\DOCUME~1\comp\LOCALS~1\Temp\RSP248.tmp" 
+Creating temporary file "C:\DOCUME~1\comp\LOCALS~1\Temp\RSP249.tmp" with contents
+[
+/nologo /MDd /W3 /GX /ZI /Od /I "..\inc" /D "_DEBUG" /D "WIN32" /D "_WINDOWS" /D "_AFXEXT" /D "_MBCS" /D "_WINDLL" /D "_AFXDLL" /FR".\Debug/" /Fp".\Debug/mrcext4.pch" /Yc"mrcstafx.h" /Fo".\Debug/" /Fd".\Debug\mrcextx.pdb" /FD /c 
+"D:\Work\Current\3081\CDS\DOCK\mrcext\MRCSTAFX.CPP"
+]
+Creating command line "cl.exe @C:\DOCUME~1\comp\LOCALS~1\Temp\RSP249.tmp" 
+Creating temporary file "C:\DOCUME~1\comp\LOCALS~1\Temp\RSP24A.tmp" with contents
+[
+/nologo /subsystem:windows /dll /incremental:yes /pdb:"..\bin/mrcex42d.pdb" /debug /machine:I386 /out:"..\bin\mrcex42d.dll" /implib:"..\bin\mrcext4d.lib" /libpath:"..\bin" 
+.\Debug\BMPBTN.OBJ
+.\Debug\cfgtbar.obj
+.\Debug\CLRLABEL.OBJ
+.\Debug\DIB.OBJ
+.\Debug\DRAGDOCK.OBJ
+.\Debug\FRAMEWND.OBJ
+.\Debug\mdifloat.obj
+.\Debug\MRCANIMA.OBJ
+.\Debug\MRCEXT.OBJ
+.\Debug\MRCSTAFX.OBJ
+.\Debug\SIZECONT.OBJ
+.\Debug\SIZEDLG.OBJ
+.\Debug\SIZEDOCK.OBJ
+.\Debug\SZTOOLBA.OBJ
+.\Debug\MRCEXT.res
+]
+Creating command line "link.exe @C:\DOCUME~1\comp\LOCALS~1\Temp\RSP24A.tmp"
+<h3>Output Window</h3>
+Compiling resources...
+Compiling...
+MRCSTAFX.CPP
+Compiling...
+BMPBTN.CPP
+cfgtbar.cpp
+CLRLABEL.CPP
+DIB.CPP
+DRAGDOCK.CPP
+FRAMEWND.CPP
+mdifloat.cpp
+MRCANIMA.CPP
+MRCEXT.CPP
+SIZECONT.CPP
+SIZEDLG.CPP
+SIZEDOCK.CPP
+SZTOOLBA.CPP
+Generating Code...
+Linking...
+   Creating library ..\bin\mrcext4d.lib and object ..\bin\mrcext4d.exp
+Creating temporary file "C:\DOCUME~1\comp\LOCALS~1\Temp\RSP24E.bat" with contents
+[
+@echo off
+copy ..\Bin\*.lib ..\..\Common\Lib\*.lib
+copy ..\Bin\*.dll  ..\..\Common\Lib\*.dll
+copy ..\Inc\mrcext.h ..\..\Common\Lib\mrcext.h
+]
+Creating command line "C:\DOCUME~1\comp\LOCALS~1\Temp\RSP24E.bat"
+
+..\Bin\mrcext4.lib
+..\Bin\mrcext4d.lib
+Скопировано файлов:         2.
+..\Bin\Mrcex42.dll
+..\Bin\mrcex42d.dll
+Скопировано файлов:         2.
+Скопировано файлов:         1.
+
+
+
+<h3>Results</h3>
+mrcex42d.dll - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

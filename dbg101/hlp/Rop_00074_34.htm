@@ -1,0 +1,1168 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1251">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>Оформление документов по ГОСТ 19.101-77</TITLE>
+<META NAME="doccomm" CONTENT="Определены стили, макрокоманды и кнопки для оформления заголовков и ссылок">
+<META NAME="Template" CONTENT="C:\Program Files\Microsoft Office\Шаблоны\ЕСПД97.dot">
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080">
+
+<B><FONT FACE="Arial"><P ALIGN="CENTER">&nbsp;</P>
+</B><P ALIGN="CENTER">&nbsp;</P>
+<P>&nbsp;</P>
+</FONT><B><FONT FACE="Arial" SIZE=4><P ALIGN="CENTER">Аннотация</P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Подсистема отладки позволяет загружать отлаживаемые программы в память ЦВМ101, осуществлять их запуск, предусматривать остановы программ в любых точках, выводить данные из ЦВМ101 для их наблюдения и анализа. Выполняемые пользователем операторские действия могут быть также запрограммированы в командном файле для их автоматического выполнения, обеспечиваемого интерпретатором командного файла ПСО. </P>
+</FONT><FONT FACE="ARIAL CYR"><P>Все действия оператора и прочитываемые данные регистрируются в файле - протоколе.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+</FONT><FONT FACE="Times New Roman"><P ALIGN="CENTER">СОДЕРЖАНИЕ</P>
+</FONT><B><FONT FACE="Arial" SIZE=4><P><BR>
+1. ОБЩИЕ СВЕДЕНИЯ О НОК-1&#9; </P>
+</FONT><FONT FACE="Arial"><P>1.1. Назначение&#9;5</P>
+<P>1.2. Состав&#9;5</P>
+<P>1.3. Подготовка НОК-1 к работе&#9;6</P>
+</FONT><FONT FACE="Arial" SIZE=4><P>2. НАЗНАЧЕНИЕ ПРОГРАММЫ&#9;7</P>
+</FONT><FONT FACE="Arial"><P>2.1. </FONT><FONT FACE="ARIAL CYR">Назначение &#9;</FONT><FONT FACE="Arial">7</P>
+<P>2.2. </FONT><FONT FACE="ARIAL CYR">Функции ПСО</FONT><FONT FACE="Arial">&#9;7</P>
+</FONT><FONT FACE="Arial" SIZE=4><P>3. </FONT><FONT FACE="ARIAL CYR" SIZE=4>УСЛОВИЯ ВЫПОЛНЕНИЯ И ВЫПОЛНЕНИЕ ПСО</FONT><FONT FACE="Arial" SIZE=4>&#9;8</P>
+</FONT><FONT FACE="Arial"><P>3.1. Условия выполнения&#9;8</P>
+<P>3.2. Отладка в диалоговом режиме &#9;8</P><DIR>
+
+</B><P>3.2.1. Интерфейс отладчика&#9;8</P>
+<P>3.2.2. Общие свойства среды отладки программ&#9;15</P>
+<P>3.2.3. Состав команд отладчика&#9;15</P>
+<P>3.2.3.1. Полный перечень&#9;15</P>
+<P>3.2.3.2. Команда Load&#9;16</P>
+<P>3.2.3.3. Команда break&#9;17</P>
+<P>3.2.3.4. Команда tbreak&#9;18</P>
+<P>3.2.3.5. Команда delete&#9;18</P>
+<P>3.2.3.6. Команда jump&#9;18</P>
+<P>3.2.3.7. Команда continue&#9;18</P>
+<P>3.2.3.8. Команда stepi&#9;19</P>
+<P>3.2.3.9. Команда nexti&#9;19</P>
+<P>3.2.3.10. Команда step&#9;19</P>
+<P>3.2.3.11. Команда next&#9;19</P>
+<P>3.2.3.12. Команда info locals&#9;19</P>
+<P>3.2.3.13. Команда х&#9;20</P>
+<P>3.2.3.14. Команда print&#9;20</P>
+<P>3.2.3.15. Команда info all registers&#9;21</P>
+<P>3.2.3.16. Команда info registers&#9;21</P>
+<P>3.2.3.17. Команда info registers $&#9;21</P>
+<P>3.2.3.18. Команда set&#9;21</P>
+<P>3.2.3.19. Команда dump&#9;22</P>
+<P>3.2.3.20. Команда write&#9;22</P>
+<P>3.2.3.21. Команд shell&#9;23</P>
+<P>3.2.3.22. Команда command&#9;23</P>
+<P>3.2.3.23. Команда attach&#9;23</P>
+<P>3.2.3.24. Команда kill&#9;23</P>
+<P>3.2.3.25. Команда PCD&#9;24</P></DIR>
+
+<B><P>3.3. Использование командного файла&#9;24</P><DIR>
+
+</B><P>3.3.1. Функциональные возможности командного файла&#9;24</P>
+<P>3.3.2. Требования к программе командного файла&#9;25</P>
+<P>3.3.3. Объявления и собственные операторы языка командного файла&#9;26</P>
+<P>3.3.3.1. Объявления внутренних переменных&#9;26</P>
+<P>3.3.3.2. Присвоение значений внутренним переменным &#9;26</P>
+<P>3.3.3.3. Условный оператор if&#9;27</P>
+<P>3.3.3.4. Конструкция if-else&#9;28</P>
+<P>3.3.3.5. Безусловный переход&#9;28</P>
+</FONT><FONT FACE="Arial"><P>3.3.3.6</FONT><FONT FACE="Arial">. Обращение к подпрограммам&#9;28</P>
+<P>3.3.3.7. Останов работы интерпретатора на задаваемое время&#9;28</P>
+<P>3.3.3.8. Выдача сообщений программиста в файл-протокол&#9;28</P>
+<P>3.3.3.9. Ссылка на другой командный файл&#9;29</P>
+<P>3.3.3.10. Исполнение команды DOS&#9;29</P>
+<P>3.3.3.11. Синтез команд отладчика&#9;29</P>
+<P>3.3.3.12. Контекстные замены в командных файлах&#9;30</P>
+<P>3.3.3.13. Передача параметров командному файлу&#9;30</P>
+<P>3.3.3.14. Выходы из командных файлов до их исчерпания&#9;31</P></DIR>
+
+</FONT><B><FONT FACE="Arial" SIZE=4><P>4. </FONT><FONT FACE="ARIAL CYR" SIZE=4>СООБЩЕНИЯ ОПЕРАТОРУ</FONT><FONT FACE="Arial" SIZE=4>&#9;32</P>
+</FONT><FONT FACE="Arial"><P>4.1. Сообщения отладчика&#9;32</P>
+</FONT><FONT FACE="Arial"><P>4.2. </FONT><FONT FACE="ARIAL CYR">Сообщения интерпретатора командного файла</FONT><FONT FACE="Arial">&#9;32</P><DIR>
+
+</B></FONT><FONT FACE="Arial"><P>4.2.1. Виды сообщений интерпретатора&#9;32</P>
+<P>4.2.2. Сообщения о работе с командным файлом&#9;32</P>
+<P>4.2.3. Сообщения об орфографических ошибках&#9;33</P>
+<P>4.2.4. Сообщения о синтаксических ошибках&#9;33</P>
+<P>4.2.5. Сообщения о недостаточности размеров внутренних массивов &#9;34</P></DIR>
+
+<B><P>Перечень сокращений&#9;35</P>
+</B></FONT><FONT FACE="Arial"><P>&nbsp;</P>
+<OL>
+
+<P ALIGN="CENTER"><LI><A NAME="TC_1_0"></FONT><B><FONT FACE="Arial" SIZE=4>ОБЩИЕ СВЕДЕНИЯ О НОК-1</A></LI></P>
+<OL>
+
+</FONT><FONT FACE="Arial" SIZE=4><P ALIGN="JUSTIFY"><LI><A NAME="TC_2_1"></FONT><FONT FACE="Arial" SIZE=4>Назначение</A></LI></P>
+<OL>
+
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>НОК-1 предназначен для первоначальной отладки штатного ПО ЦВМ101. </LI></P>
+<P ALIGN="JUSTIFY"><LI>Особенностью НОК-1 является отсутствие необходимости включения в отлаживаемое ПО "не штатных" программ поддержки отладки.</LI></P></OL>
+
+<P ALIGN="JUSTIFY">Такая особенность возникает, если в качестве неотъемлемой программы отлаживаемого ПО (программы "начального включения") используется программа,</FONT> <FONT FACE="Arial">разрабатываемая и</FONT> <FONT FACE="Arial">поставляемая разработчиком НОК-1.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_2_2"></FONT><B><FONT FACE="Arial" SIZE=4>Состав</A></LI></P>
+<OL>
+
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>В состав НОК-1 входят:</LI></P></OL>
+</OL>
+</OL>
+
+
+<UL>
+
+<UL>
+<P ALIGN="JUSTIFY"><LI>инструментальная ЭВМ;</LI></P>
+<P ALIGN="JUSTIFY"><LI>инструментальный последовательный канал информационного обмена;</LI></P>
+<P ALIGN="JUSTIFY"><LI>ЦВМ101.</LI></P></UL>
+</UL>
+
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI>В качестве инструментальной ЭВМ используется ПЭВМ </FONT>PC <FONT FACE="Arial">(</FONT>Pentium, RAM 64Mb, MD 4Gb<FONT FACE="Arial">), на которой установлено следующее программное обеспечение:</LI></P></OL>
+</OL>
+</OL>
+<DIR>
+<DIR>
+
+<P ALIGN="JUSTIFY">1)общее ПО НОК-1 (стандартное ПО ПЭВМ):</P></DIR>
+</DIR>
+
+
+<UL><DIR>
+<DIR>
+
+
+<UL>
+<P ALIGN="JUSTIFY"><LI>операционная система </FONT>Windows NT<FONT FACE="Arial">;</LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>сервисные системы </FONT>Norton Commander, Norton Utilities;</LI></P>
+<FONT FACE="TIMES NEW ROMAN CYR"><P ALIGN="JUSTIFY"><LI>и т.п.;</LI></P></UL>
+</DIR>
+</DIR>
+</UL>
+<DIR>
+<DIR>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">2)специальное ПО НОК-1:</P></DIR>
+</DIR>
+
+
+<UL><DIR>
+<DIR>
+
+
+<UL>
+<P ALIGN="JUSTIFY"><LI>функциональное ПО НОК-1:</LI></P>
+<P ALIGN="JUSTIFY"><LI>подсистема отладки;</LI></P></UL>
+</DIR>
+</DIR>
+</UL>
+
+<P ALIGN="JUSTIFY">Для связи с ЦВМ101 используется порт СОМ2.</P>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI>В состав ЦВМ101 входят:</LI></P></OL>
+</OL>
+</OL>
+
+
+<UL>
+
+<UL>
+<P ALIGN="JUSTIFY"><LI>процессор 1В578;</LI></P>
+<P ALIGN="JUSTIFY"><LI>ОЗУ;</LI></P>
+<P ALIGN="JUSTIFY"><LI>ОЗУ для эмуляции ПЗУ.</LI></P></UL>
+</UL>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+<OL>
+<OL>
+<OL>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>В ЦВМ101 реализовано следующее адресное пространство:</LI></P></OL>
+</OL>
+</OL>
+
+
+<UL>
+
+<UL>
+</FONT><FONT FACE="ARIAL CYR"><LI>0хВFC00000 - 0хВFDFFFFF – ПЗУ, выполнение в режиме “система” не в кэше; </LI>
+<LI>0х9FC00000 - 0х9FDFFFFF – ПЗУ, выполнение в режиме “система” в кэше; </LI>
+<LI>0х1FC80000 - 0х1FDFFFFF – ПЗУ, выполнение в режиме “пользователь” и “система” в кэше; </LI>
+<LI>0хА0000000 - 0хА01FFFFF – ОЗУ, выполнение в режиме “система” не в кэше; </LI>
+<LI>0х80000000 - 0х801FFFFF – ОЗУ, выполнение в режиме “система” в кэше; </LI>
+<LI>0х00080000 - 0х001FFFFF – ОЗУ, выполнение в режиме “пользователь” и “система” в кэше;</LI></UL>
+</UL>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Следующим трем диапазонам программных адресов соответствует одна и та же область в ПЗУ: </P>
+
+<UL>
+
+<UL>
+</FONT><FONT FACE="ARIAL CYR"><LI>0х1FC80000 - 0х1FDFFFFF; </LI>
+<LI>0х9FC80000 - 0х9FDFFFFF; </LI>
+<LI>0хВFC80000 - 0хВFDFFFFF.</LI></UL>
+</UL>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Следующим трем диапазонам программных адресов соответствует одна и та же область в ОЗУ: </P>
+
+<UL>
+
+<UL>
+</FONT><FONT FACE="ARIAL CYR"><LI>0х00080000 - 0х001FFFFF; </LI>
+<LI>0х80080000 - 0х801FFFFF; </LI>
+<LI>0хA0080000 - 0хA01FFFFF.</LI></UL>
+</UL>
+
+<P>Физические адреса с 0х1FC00000 по 0х1FC10000 и с 0х00000000 по 0х0060000 заняты ОПО (инициализация, обработка исключительных ситуаций, обработка прерываний и т. п.).</P>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_2_3"></FONT><B><FONT FACE="Arial" SIZE=4>Подготовка НОК-1 к работе</A></LI></P>
+<OL START=0>
+
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>Для подготовки НОК-1 к работе необходимо:</LI></P></OL>
+</OL>
+</OL>
+
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI>включить и загрузить РС;</LI></P>
+<P ALIGN="JUSTIFY"><LI>включить ЦВМ101. </LI></P></OL>
+</OL>
+
+<OL>
+
+<P ALIGN="CENTER"><LI><A NAME="TC_1_4"><A NAME="_Toc499622890"></FONT><B><FONT FACE="Arial" SIZE=4>НАЗНАЧЕНИЕ ПРОГРАММЫ</A></A></LI></P>
+<OL>
+
+</FONT><FONT FACE="Arial" SIZE=4><P ALIGN="JUSTIFY"><LI><A NAME="TC_2_5"><A NAME="_Toc499622891"></FONT><FONT FACE="ARIAL CYR" SIZE=4>Назначение</A> </A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P>Подсистема отладки (ПСО) предназначена для отладки программ ЦВМ101 на НОК-1.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_2_6"><A NAME="_Toc499622892"></FONT><B><FONT FACE="ARIAL CYR" SIZE=4>Функции ПСО</A></A></LI></P></OL>
+
+</B></FONT><FONT FACE="ARIAL CYR"><P>ПСО обеспечивает:</P>
+<P>•&#9;загрузку программ в ОЗУ ЦВМ101;</P>
+<P ALIGN="JUSTIFY">•&#9;задание точек останова программы адресом точки, строкой программы, меткой или именем функции, на которой необходим останов;</P>
+<P ALIGN="JUSTIFY">•&#9;запуск программ;</P>
+<P>•&#9;получение сообщений об остановах и завершении программ;</P>
+<P ALIGN="JUSTIFY">•&#9;чтение данных из ЦВМ101 по адресу или символическому имени переменной при остановах программы;</P>
+<P ALIGN="JUSTIFY">•&#9;получение сообщений о функции (и ее переменных), в которой произошел останов программы; </P>
+<P>•&#9;запись данных в ОЗУ ЦВМ101 при остановах программы;</P>
+<P ALIGN="JUSTIFY">•&#9;формирование файла - протокола действий оператора и прочитываемых данных;</P>
+<P ALIGN="JUSTIFY">•&#9;использование командного файла для автоматического выполнения операторских действий интерпретатором командного файла.</P>
+<P ALIGN="CENTER"><LI><A NAME="_Toc499622893"><A NAME="TC_1_7"></FONT><B><FONT FACE="ARIAL CYR" SIZE=4>УСЛОВИЯ ВЫПОЛНЕНИЯ И ВЫПОЛНЕНИЕ ПСО</A></A></LI></P>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_2_8"></FONT><FONT FACE="Arial" SIZE=4>Условия выполнения</A></LI></P>
+<OL>
+
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>ПСО работает под ОС Windows NT и должна содержать в памяти РС:</LI></P></OL>
+</OL>
+</OL>
+
+
+<UL>
+<P ALIGN="JUSTIFY"><LI>файл dbg101.exe;</LI></P>
+<P ALIGN="JUSTIFY"><LI>файлы Mfc42d.dll, Mfco42d.dll, Mrcex42.dll, mrcex42d.dll, Msvcrtd.dll;</LI></P>
+<P ALIGN="JUSTIFY"><LI>файлы dbg101.cnt, dbg101.hlp, dbg101.GID; </LI></P></UL>
+
+<P ALIGN="JUSTIFY">ПСО при работе использует следующее информационное обеспечение: файлы</FONT><FONT FACE="Arial"> OSTPO.bin, LOADROM.ini, STARTCOM.txt</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Файл </FONT><FONT FACE="Arial">OSTPO</FONT><FONT FACE="ARIAL CYR">.</FONT><FONT FACE="Arial">bin</FONT><FONT FACE="ARIAL CYR"> является минимальной бинарной моделью ПЗУ, загружается в память модели ЦВМ101, запускается и постоянно находится в модели, поддерживая отладку.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Файл LOADROM.ini является текстовым файлом, в котором перечислены файлы-модели ПЗУ, которые должны быть загружены в модель ЦВМ101 перед началом отладки.</P>
+<P ALIGN="JUSTIFY">Файл STARTCOM.txt является текстовым файлом, составленным по правилам написания командных файлов для ПСО. Данный командный файл автоматически исполняется ПСО сразу в начале работы подсистемы.</P>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI>Приняты следующие правила работы с информационным обеспечением подсистемы:</LI></P>
+<P ALIGN="JUSTIFY">•&#9;если файл LOADROM.ini находится в рабочей директории пользователя, то загрузка ПЗУ в модели ЦВМ101 выполняется в соответствии с записями в этом файле</FONT><FONT FACE="Arial">;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">•&#9;если файла LOADROM.ini нет в рабочей директории пользователя, но он есть в системной директории, то загрузка ПЗУ выполняется в соответствии с записями в файле LOADROM.ini из системной директории;</P>
+<P ALIGN="JUSTIFY">•&#9;если файла LOADROM.ini нет ни в рабочей, ни в системной директориях, то в качестве модели ПЗУ используется бинарный файл OSTPO</FONT><FONT FACE="ARIAL CYR">.</FONT><FONT FACE="Arial">bin.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>После загрузки модели ПЗУ подсистема автоматически выполняет командный файл STARTCOM.txt, если он есть в рабочей директории пользователя или в системной директории, и переходит в режим диалога с оператором. Если файл STARTCOM.txt отсутствует, подсистема переходит в режим диалога с оператором.</LI></P></OL>
+</OL>
+</OL>
+
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_2_9"><A NAME="_Toc499622895"></FONT><B><FONT FACE="Arial" SIZE=4>Отладка в диалоговом режиме</A></FONT><FONT FACE="Arial" SIZE=4> </A></LI></P>
+<OL START=0>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622896"><A NAME="TC_3_10"></FONT><FONT FACE="Arial">Интерфейс отладчика</A></A></LI></P>
+<OL START=0>
+
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY"><LI>Для запуска ПСО дважды щелкните левой кнопкой по пиктограмме отладчика. Появится главное окно (редактора) со строкой меню в верхней части окна (рис. 1):</LI></P>
+<P ALIGN="JUSTIFY">Окно редактора обеспечивает возможность работы с текстовыми файлами, пункт <B>Debug</B> позволяет управлять работой отладчика, а пункт <B>Tools</B> (см. далее) обеспечивает прямой доступ к памяти ЦВМ101.</P>
+<P ALIGN="JUSTIFY">Для активизации отладчика щелкните левой кнопкой пункт <B>Debug</B> строки меню главного окна. Появится список команд, содержащий команды:</P>
+<B><P ALIGN="JUSTIFY">Start Debug</P>
+<P ALIGN="JUSTIFY">Display registers</P>
+<P ALIGN="JUSTIFY">Display memory</P>
+<P ALIGN="JUSTIFY">Display locals</P>
+<P ALIGN="JUSTIFY">&#9; </FONT><FONT FACE="Arial">Step&#9;&#9;&#9;F11</P>
+<P ALIGN="JUSTIFY">Next&#9;&#9;&#9;F10</P>
+<P ALIGN="JUSTIFY">Run to Cursor&#9;Ctr+F10&#9;</FONT><FONT FACE="ARIAL CYR">&#9; </P>
+</B><P ALIGN="JUSTIFY">Команда <B>Start Debug</B> позволяет запустить отладчик на исполнение. Команда <B>Display registers</B> позволяет оператору предварительно заказать постоянную выдачу на экран содержимого регистров ЦВМ101, команда <B>Display memory</B> - содержимого ячеек памяти, а команда <B>Display locals</B> - выдачу информации о той функции (и обо всех ее переменных), в которой впоследствии произойдет останов программы.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>Чтобы заказать постоянную выдачу на экран содержимого регистров ЦВМ101, подведите указатель мыши к команде </FONT><B><FONT FACE="Arial">Display registers</B></FONT><FONT FACE="Arial"> пункта </FONT><B><FONT FACE="Arial">Debug</B></FONT><FONT FACE="Arial"> и однократно щелкните левой кнопкой. Появится диалоговое окно с названием “</FONT><B><FONT FACE="Arial">Registers for display</B></FONT><FONT FACE="Arial">” (рис. 2), содержащее строку редактирования (для ввода обозначений регистров) и кнопку <B>ОК</B></FONT><FONT FACE="Arial">.</LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</FONT><B><FONT FACE="ARIAL CYR"><P ALIGN="CENTER">Вид окна </FONT><FONT FACE="Arial">"Registers for display"</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="CENTER">Рисунок 2</P>
+</B><P ALIGN="JUSTIFY">Введите в строку редактирования через запятую или точку с запятой обозначения регистров ЦВМ101, подлежащих наблюдению. После последнего обозначения разделитель не обязателен.</FONT><FONT FACE="Arial"> </FONT><FONT FACE="ARIAL CYR">Перед каждым обозначением регистра можно указать опции вывода</FONT><FONT FACE="Arial">:</FONT><FONT FACE="ARIAL CYR"> </FONT><FONT FACE="Arial">/&lt;</FONT><FONT FACE="ARIAL CYR">символ</FONT><FONT FACE="Arial">&gt;. </FONT><FONT FACE="ARIAL CYR">Возможны следующие способы вывода</FONT><FONT FACE="Arial">:</P>
+<P ALIGN="JUSTIFY">u -</FONT><FONT FACE="ARIAL CYR"> десятичное без знака</FONT><FONT FACE="Arial">; </P>
+<P ALIGN="JUSTIFY">d - </FONT><FONT FACE="ARIAL CYR">десятичное со знаком</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">x - </FONT><FONT FACE="ARIAL CYR">шестнадцатеричное</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">f -</FONT><FONT FACE="ARIAL CYR"> вещественное число с одинарной точностью</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">g - </FONT><FONT FACE="ARIAL CYR">вещественное число с двойной точностью</FONT><FONT FACE="Arial">;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Поместите указатель мыши на кнопку <B>ОК</B> и однократно щелкните левой клавишей. Диалоговое окно исчезнет и появится окно с названием “</FONT><B><FONT FACE="Arial">Display registers</B></FONT><FONT FACE="Arial">” (рис. 3). Заказ на отображение регистров оформлен.</P>
+</FONT><B><FONT FACE="ARIAL CYR"><P ALIGN="CENTER">Вид окна </FONT><FONT FACE="Arial">"Display registers"</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="CENTER">Рисунок 3</P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">В этом окне при работе с отладчиком будут отображаться заказанные регистры. В каждой строке окна через пробелы отображаются (слева - направо):</P>
+
+<UL>
+</FONT><FONT FACE="ARIAL CYR"><LI>обозначение заказанного регистра; </LI>
+<LI>значение на этом регистре, после которого может стоять звездочка, если это значение изменилось при последней выдаче на экран.</LI></UL>
+
+<P>Для изменения заказа надо закрыть окно <B>“Display registers</B>” и повторить процедуру заказа с новыми данными.</P>
+<OL>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI>Чтобы заказать постоянную выдачу на экран содержимого ячеек памяти ЦВМ101, подведите указатель мыши к команде <B>Display memory</B> </LI></P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY"><LI>пункта меню <B>Debug</B> и однократно щелкните левой кнопкой. Появится диалоговое окно с названием “<B>Memory for display</B>” (рис. 4), содержащее строку редактирования (для ввода опций вывода, адресов и символических обозначений отображаемых переменных), кнопки <B>ОК</B> и +<B>Line</B>.</LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="CENTER">Вид окна "Memory for display"</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="CENTER">Рисунок 4</P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+</FONT><FONT FACE="ARIAL CYR"><P>&nbsp;</P>
+<P>Предусмотрены следующие опции вывода</FONT><FONT FACE="Arial">: /&lt;</FONT><FONT FACE="ARIAL CYR">число</FONT><FONT FACE="Arial">&gt;&lt;</FONT><FONT FACE="ARIAL CYR">размер</FONT><FONT FACE="Arial">&gt;&lt;</FONT><FONT FACE="ARIAL CYR">вид вывода</FONT><FONT FACE="Arial">&gt;</FONT><FONT FACE="ARIAL CYR">.</P>
+</FONT><FONT FACE="Arial"><P>&lt;</FONT><FONT FACE="ARIAL CYR">число</FONT><FONT FACE="Arial">&gt;</FONT><FONT FACE="ARIAL CYR"> - количество выводимых элементов указанного размера</FONT><FONT FACE="Arial">:</P>
+<P>&lt;</FONT><FONT FACE="ARIAL CYR">размер </FONT><FONT FACE="Arial">&gt;:</P>
+<P>c - </FONT><FONT FACE="ARIAL CYR">один байт</FONT><FONT FACE="Arial">;</P>
+<P>h - </FONT><FONT FACE="ARIAL CYR">два байта</FONT><FONT FACE="Arial">;</P>
+<P>w - </FONT><FONT FACE="ARIAL CYR">четыре байта(слово)</FONT><FONT FACE="Arial">;</P>
+<P>f -</FONT><FONT FACE="ARIAL CYR"> вещественное число (четыре байта)</FONT><FONT FACE="Arial">;</P>
+<P>g - </FONT><FONT FACE="ARIAL CYR">вещественное число (восемь байт)</FONT><FONT FACE="Arial">;</P>
+<P>&lt;</FONT><FONT FACE="ARIAL CYR">вид вывода</FONT><FONT FACE="Arial">&gt;:</P>
+<P ALIGN="JUSTIFY">u -</FONT><FONT FACE="ARIAL CYR"> десятичное без знака</FONT><FONT FACE="Arial">; </P>
+<P ALIGN="JUSTIFY">d - </FONT><FONT FACE="ARIAL CYR">десятичное со знаком</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">x - </FONT><FONT FACE="ARIAL CYR">шестнадцатеричное</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">f -</FONT><FONT FACE="ARIAL CYR"> вещественное число с одинарной точностью</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">g - </FONT><FONT FACE="ARIAL CYR">вещественное число с двойной точностью</FONT><FONT FACE="Arial">.</P>
+</FONT><FONT FACE="ARIAL CYR"><P>В строке редактирования можно заказывать, располагая данные через запятую или точку с запятой:</P>
+<P>1) индивидуальные адреса ячеек памяти. Каждый адрес должен задаваться выражением:</P>
+<P>*&lt;шестнадцатеричный адрес&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>*12AF0</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">причем, после символа ‘*’ не должно быть пробела.</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Здесь и далее под шестнадцатеричным адресом подразумевается программный адрес;</P>
+<P>2) последовательную группу n элементов памяти от задаваемого начального адреса:</P>
+<P>/n</FONT><FONT FACE="Arial">w</FONT><FONT FACE="ARIAL CYR"> *&lt;шестнадцатеричный начальный адрес&gt; </P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>/5</FONT><FONT FACE="Arial">w</FONT><FONT FACE="ARIAL CYR"> *12AF0 </P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">где </FONT><B><FONT FACE="Arial">n</B>=5.</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Десятичное число сразу после символа ‘ / ‘ до пробела означает количество последовательных выводимых элементов памяти, начиная с заданного здесь начального шестнадцатеричного адреса;</P>
+<P>3) символическое обозначение переменной в виде:</P>
+<P>&lt;путь к файлу&gt;\&lt;имя файла &gt;:&lt;имя переменной&gt; </P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>D:\kl.c:perem&#9;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">где </P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY">D</B></FONT><FONT FACE="Arial">:-путь к файлу,</P>
+</FONT><B><FONT FACE="ARIAL CYR"><P>kl.c</B> - имя файла, </P>
+<B><P>perem</B> - имя переменной.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Имя вводится двумя способами. Первый способ - непосредственно с клавиатуры в строку редактирования. При втором способе оператор, пользуясь редактором главного окна, находит в файле интересующее его обозначение переменной, выделяет его (кнопками </FONT><B><FONT FACE="Arial">Shift</B></FONT><FONT FACE="Arial"> и </FONT><B><FONT FACE="Arial">-&gt;</B></FONT><FONT FACE="Arial">), и далее помещает указатель мыши на кнопку </FONT><B><FONT FACE="Arial">+Line</B></FONT><FONT FACE="Arial"> и однократно щелкает левой кнопкой. При отсутствии ошибок в действиях оператора в строке редактирования появится отобранное символическое обозначение (имя);</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">4) последовательную группу <B>n</B> элементов памяти от ячейки, заданной символическим обозначением:</P>
+<P>/n</FONT><FONT FACE="Arial">f</FONT><FONT FACE="ARIAL CYR"> &lt;символическое обозначение&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>/5</FONT><FONT FACE="Arial">f</FONT><FONT FACE="ARIAL CYR"> D:\kl.c:perem</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">И в этом случае имя переменной может вводиться вторым способом, как описано выше;</P>
+</FONT><FONT FACE="Arial"><P>5)</FONT><FONT FACE="ARIAL CYR"> символическое обозначение переменной в виде</P>
+</FONT><FONT FACE="Arial"><P>&lt;</FONT><FONT FACE="ARIAL CYR">название объектного файла</FONT><FONT FACE="Arial">&gt;:&lt;</FONT><FONT FACE="ARIAL CYR">переменная</FONT><FONT FACE="Arial">&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>kl.</FONT><FONT FACE="Arial">e</FONT><FONT FACE="ARIAL CYR">:perem</P>
+</FONT><FONT FACE="Arial"><P>6)</FONT><FONT FACE="ARIAL CYR"> символическое обозначение переменной в виде</P>
+</FONT><FONT FACE="Arial"><P>&lt;</FONT><FONT FACE="ARIAL CYR">переменная</FONT><FONT FACE="Arial">&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>perem</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Если переменная обнаружена в нескольких объектных файлах, отладчик выводит окно выбора, запрашивая помощь оператора для уточнения.</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">После последнего обозначения в строке редактирования разделитель не обязателен.</P>
+<P ALIGN="JUSTIFY"><LI>После завершения формирования строки редактирования с адресами и символическими обозначениями переменных выполняется оформление данного заказа. Для этого подведите указатель мыши к кнопке <B>ОК</B> и однократно щелкните левой клавишей мыши. Диалоговое окно исчезнет и появится окно с названием <B>“Display memory</B>” (рис. 5). Заказ на отображение ячеек памяти оформлен.</LI></P>
+<B><P ALIGN="CENTER">Вид окна "Display memory"</P>
+<P ALIGN="CENTER">Рисунок 5</P>
+<P>.</P>
+</B><P ALIGN="JUSTIFY">В этом окне при работе с отладчиком будут построчно отображаться заказанные элементы памяти. Каждой строке соответствует одна переменная. Последовательность строк повторит последовательность предшествующего ввода адресов ячеек и символических имен переменных в строку редактирования исчезнувшего окна “<B>Memory for</B> <B>display</B>”.</P>
+<P ALIGN="JUSTIFY"><LI>Предусмотрены три формата строки отображения ячейки памяти в этом окне. </LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Первый формат используется для отображения ячеек, заданных адресами, - как индивидуально, так и групповым способом. В строке данного формата через пробелы отображаются слева - направо:</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">•&#9;шестнадцатеричный адрес ячейки с символом * в начале;</P>
+<P>•&#9;шестнадцатеричное значение. </P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>*00012AF0 0x12345678</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">После значения переменной может стоять символ * , если ее значение изменилось при последней выдаче на экран.</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Второй формат используется для отображения одной переменной, заданной символическим обозначением. В строке этого формата через пробелы отображаются слева - направо:</P>
+<P ALIGN="JUSTIFY">•&#9;шестнадцатеричный адрес ячейки (без символа * в начале);</P>
+<P>•&#9;имя переменной (только имя, без пути к файлу и имени файла);</P>
+<P>•&#9;шестнадцатеричное значение (с символом * после него, если это значение изменилось при последней выдаче);</P>
+<P>•&#9;символическое обозначение переменной (путь к файлу, имя файла, двоеточие, имя переменной).</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>00012AF0 perem 0x1234567* D:\kl.c:perem</P>
+<P ALIGN="JUSTIFY">Третий формат используется для отображения ячеек из последовательной группы, заданной от ячейки с символическим обозначением. Этот формат близок ко второму формату, но после переменной для i-го элемента этой группы (в i-й строке) будет указано смещение его адреса от начального в форме</P>
+<P ALIGN="JUSTIFY">•&#9;&lt;шестнадцатеричное смещение&gt; , </P>
+<P>а последний реквизит (с путем к файлу) не будет повторяться.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>00012AF0 perem 0x12345678* D:\kl.c:perem</P>
+<P>00012AF4 perem+4 0х00000020</P>
+<P>00012AF8 perem+8 0х00000040</P>
+<P>Все шестнадцатеричные значения во всех форматах при выдаче на экран - восьмисимвольные.</P>
+<P>Для изменения заказа надо закрыть это окно и повторить процедуру заказа с новыми данными.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>Чтобы заказать постоянную выдачу на экран информации о функциях, в которых будут происходить остановы, подведите указатель мыши к команде </FONT><B><FONT FACE="Arial">Display locals</B></FONT><FONT FACE="Arial"> и однократно щелкните левой кнопкой. Появится окно (пока без информации) с тем же названием (рис. 6):</LI></P>
+</FONT><B><FONT FACE="ARIAL CYR"><P ALIGN="CENTER">Вид окна "Display locals"</P>
+<P ALIGN="CENTER">Рисунок 6</P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">В этом окне впоследствии будут отображаться при остановах:</P>
+</FONT><FONT FACE="ARIAL CYR"><P>•&#9;имя функции и имя файла (вверху окна);</P>
+<P>•&#9;имена переменных, места их нахождения (стек, регистр или адрес памяти), их значения.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Информация о переменных функции выдается построчно, каждой переменной соответствует одна строка окна.</P>
+<P ALIGN="JUSTIFY"><LI>Непосредственный запуск отладчика на исполнение команд (главный режим отладчика) осуществляется следующим способом. </LI></P>
+<P ALIGN="JUSTIFY">Подведите указатель мыши к команде меню </FONT><B><FONT FACE="Arial">Start Debug</B></FONT><FONT FACE="Arial"> пункта </FONT><B><FONT FACE="Arial">Debug</B></FONT><FONT FACE="Arial"> и однократно щелкните левой кнопкой. Появится диалоговое окно “</FONT><B><FONT FACE="Arial">Commands</B></FONT><FONT FACE="Arial">” со строкой редактирования (для ввода команд отладчика), кнопки <B>ОК</B></FONT><FONT FACE="Arial">, <B>+Line, Stop</B></FONT><FONT FACE="Arial"> (закрашенная серым цветом), </FONT><B><FONT FACE="Arial">Breakpoints</B></FONT><FONT FACE="Arial"> и кнопка раскрытия списка команд отладчика (в правой части окна “</FONT><B><FONT FACE="Arial">Commands</B></FONT><FONT FACE="Arial">”) (рис. 7)</P>
+</FONT><B><FONT FACE="ARIAL CYR"><P ALIGN="CENTER">Вид окна "Commands"</P>
+<P ALIGN="CENTER">Рисунок 7</P>
+</B><P>Общий порядок ввода и исполнения команд отладчика состоит в следующем.</P>
+<P ALIGN="JUSTIFY">В строку редактирования окна “<B>Commands</B>” вводится одна или несколько команд отладчика через точку с запятой. После последней в строке команды разделитель не обязателен. Далее нажатием (через указатель мыши) на кнопку <B>ОК</B> строка введенных команд отправляется на исполнение, и в окне файла-протокола <B>Results.txt</B> будут появляться тексты исполняемых команд. При этом кнопка <B>ОК</B> блокируется до завершения исполнения строки введенных команд, т.е. до разрешения ввода новых команд.</P>
+<P ALIGN="JUSTIFY">Возможен ввод команд в строку с помощью отбора их из списка команд. Щелкните кнопкой раскрытия списка команд (в правой части окна “<B>Commands</B>”), появится список возможных команд отладчика. Отберите указателем мыши нужную команду и щелкните левой кнопкой. В строке редактирования появится отобранная команда. Дополните ее недостающими параметрами, отправьте на исполнение или продолжите формировать строку, вводя следующие команды.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>Кнопки:</FONT><FONT FACE="Arial"> <B>+Line, Breakpoints</B></FONT><FONT FACE="Arial">, обеспечивают удобства ввода при вводе команд остановов программы (отмены этих остановов) и других команд. Использование их поясняется ниже при описании команд отладчика.</LI></P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Кнопка <B>Stop</B> разблокируется при работе командного файла. Ее нажатие прекращает исполнение командного файла.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>Пункт </FONT><B><FONT FACE="Arial">Tools</B></FONT><FONT FACE="Arial"> строки меню главного окна при выборе его мышью раскрывает список из двух команд: </FONT><B><FONT FACE="Arial">DMA</B></FONT><FONT FACE="Arial"> и </FONT><B><FONT FACE="Arial">Reset</B>. </LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">При отборе команды <B>DMA</B> появляется окно с названием “<B>DMA</B>” (рис. 8), используемое для операций прямого доступа.</P>
+<B><P ALIGN="CENTER">Вид окна </FONT><FONT FACE="Arial">"DMA"</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="CENTER">Рисунок 8</P>
+</B><P ALIGN="JUSTIFY">В окне “<B>adres</B>” задается шестнадцатеричный адрес ячейки, в окне “<B>data</B>” задается (или выводится прочитанное) число. Кнопки <B>R</B> и <B>W</B> осуществляют соответственно операции чтения и записи по ПДП. Кнопки <B>+R</B> и <B>+W</B> осуществляют те же операции, но с предварительным увеличением адреса на 4.</P>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_3_11"><A NAME="_Toc499622897"></FONT><B><FONT FACE="Arial">Общие свойства среды отладки программ</A></A></LI></P>
+<OL START=0>
+
+</B><P ALIGN="JUSTIFY"><LI>Исполняемые команды отладчика, происходящие остановы программы и прочитываемые из памяти ЦВМ101 данные фиксируются в файле-протоколе </FONT><B><FONT FACE="Arial">Results.txt</B></FONT><FONT FACE="Arial">, располагаемом по умолчанию в рабочей директории. Кроме того, прочитанные данные фиксируются в специальной зоне памяти РС и являются доступными для их обработки в программе командного файла (способ программного получения этих данных описывается в разделе “Использование командного файла”). Командный файл может запускаться на исполнение командой отладчика, и все команды отладчика в командном файле (как и прочитываемые при этом данные) также фиксируются в файле-протоколе </FONT><B><FONT FACE="Arial">Results.txt</B></FONT><FONT FACE="Arial">. Как уже описывалось выше, файл-протокол отображается в одноименном окне, обеспечивая оператору удобство наблюдения за исполняемыми командами и прочитываемыми данными.</LI></P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">В файле-протоколе помещаются также сообщения отладчика (в том числе интерпретатора командного файла) об обнаруживаемых ошибках в командах, в программе командного файла. Все записи в файл-протокол, кроме команд отладчика, начинаются с символа комментария - <B>#.</B> Поэтому данный файл может быть использован далее как командный файл для полного повторения процесса, поскольку интерпретатор командного файла игнорирует комментирующие тексты с символа <B>#</B> до конца строки и исполнит только зафиксированные в файле-протоколе команды отладчика.</P>
+<P ALIGN="JUSTIFY">При ошибке в записи команды отладчика команда не исполняется. Подобная ошибка в командном файле не прекращает исполнение последующих команд отладчика в командном файле. Однако, ошибки в собственных операторах программы командного файла прекращают его исполнение.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>Отладчик может работать сразу с несколькими программами в ЦВМ101, последовательно загружая их, выставляя остановы и запуская на исполнение. Окна “</FONT><B><FONT FACE="Arial">Display registers”, “Display memory”, “Display locals</B></FONT><FONT FACE="Arial">” осуществляют постоянную выдачу информации из ЦВМ101.</LI></P></OL>
+
+<P ALIGN="JUSTIFY">При работе с несколькими программами оператор должен сам следить за наложением загружаемых программ в памяти ЦВМ101. При наложении загружаемой программы на ранее загруженную необходимо уничтожить отладочную информацию последней (см. далее команду </FONT><B><FONT FACE="Arial">kill</B>).</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Все команды отладчика, работающие с понятием строки исходного текста, относятся только к программам, написанным на языке Си.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622898"><A NAME="TC_3_12"><B>Состав команд отладчика</A></A></LI></P>
+<OL START=0>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI><A NAME="TC_4_13"></FONT><FONT FACE="Arial">Полный перечень</A></LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+
+<UL>
+
+<UL>
+<B><P ALIGN="JUSTIFY"><LI>Load</B></FONT><FONT FACE="Arial"> - для загрузки программы в память ЦВМ101 с формированием отладочной информации для нее в отладчике;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>break</B></FONT><FONT FACE="Arial"> - для заказа точки останова программы; </LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>tbreak</B></FONT><FONT FACE="Arial"> - для заказа одноразовой точки останова программы;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>delete</B></FONT><FONT FACE="Arial"> - для удаления ранее заказанных точек останова программы;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>jump</B></FONT><FONT FACE="Arial"> - для перехода по адресу, по месту строки, по метке или на функцию (после останова программы и при ее запуске);</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>continue</B></FONT><FONT FACE="Arial"> - для продолжения программы после останова (с точки останова);</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>stepi</B></FONT><FONT FACE="Arial"> - для исполнения одной следующей команды программы;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>nexti</B></FONT><FONT FACE="Arial"> - для исполнения одной следующей команды программы или функции (без внутренних остановов в ней), если встретилось обращение к функции;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>step</B></FONT><FONT FACE="Arial"> - для исполнения одной следующей строки текста программы (без выхода за пределы этой строки, например, выхода за пределы при переходах или при обращении к функции);</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>next</B></FONT><FONT FACE="Arial"> - для исполнения одной строки текста программы (включая и обращения к функциям в этой строке);</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>info locals</B></FONT><FONT FACE="Arial"> - для выдачи в файл-протокол информации о функции, в которой произошел останов; </LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>x</B></FONT><FONT FACE="Arial"> - для адресного чтения данных из памяти ЦВМ101;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>print</B></FONT><FONT FACE="Arial"> - для чтения данных из памяти ЦВМ101, начиная с адреса, заданного символьным обозначением;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>info all registers</B></FONT><FONT FACE="Arial"> - для чтения всех регистров процессора и сопроцессора ЦВМ101;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>info registers</B></FONT><FONT FACE="Arial"> - для чтения всех регистров процессора ЦВМ101;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>info registers $-</B></FONT><FONT FACE="Arial"> для чтения одного регистра процессора ЦВМ101;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>set</B></FONT><FONT FACE="Arial"> - для записи данных в регистры или ячейки ОЗУ ЦВМ101;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>dump</B></FONT><FONT FACE="Arial"> - для записи области памяти ЦВМ101 в бинарный файл;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>write</B></FONT><FONT FACE="Arial"> - для записи в ОЗУ ЦВМ101 части бинарного файла;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>shell</B></FONT><FONT FACE="Arial"> - для ввода команды DOS на ее исполнение;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>command</B></FONT><FONT FACE="Arial"> - для вызова командного файла;</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>attach</B></FONT><FONT FACE="Arial"> - для подключения отладочной информации к программе, загруженной ранее без использования команды </FONT><B><FONT FACE="Arial">Load</B>; </LI></P>
+<B><P ALIGN="JUSTIFY"><LI>kill</B></FONT><FONT FACE="Arial"> - для уничтожения всей отладочной информации и точек останова загруженной ранее программы.</LI></P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>PCD </B></FONT><FONT FACE="Arial">– для вывода имени текущей рабочей директории.</LI></P></UL>
+</UL>
+
+<P ALIGN="JUSTIFY">Выше были перечислены заголовки команд. Полный формат команд требует, как правило, дополнительных параметров команд, что описывается ниже для каждой команды отдельно. Для команд </FONT><B><FONT FACE="Arial">Load, command, write, dump, attach, break, tbreak, jump, print</B></FONT><FONT FACE="Arial">, предусматривается способ задания параметров отбором их из файла с помощью редактора главного окна (см. далее).</P>
+<OL>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_14"><B>Команда Load</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Формат команды:</P>
+<P>Load &lt;полное имя загружаемого файла&gt;</P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY">Примечание.</B> Здесь и далее под полным именем файла подразумевается путь к файлу и собственно имя файла.</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Предусмотрен более удобный способ задания параметра. После ввода заголовка <B>Load</B> нажмите кнопку <B>ОК</B>. Появится окно редактора “<B>Выбор файла</B>”. Отберите нужное имя файла и нажмите кнопку <B>Раскрыть</B>. Имя загружаемого файла станет параметром команды <B>Load</B> и запишется в строку окна “<B>Сommands</B>”.</P>
+<P ALIGN="JUSTIFY">При исполнении команды в файл-протокол заносятся сведения о загрузке программы как комментарий.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_15"></FONT><B><FONT FACE="Arial">Команда break</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Возможно задание точки останова шестнадцатеричным адресом, указанием строки исходного текста программы, меткой и именем функции. Эти возможности реализуются с помощью пяти форматов команды <B>break</B>.</P>
+<P ALIGN="JUSTIFY">1) Формат команды при задании шестнадцатеричного адреса останова:</P>
+<P>break *&lt;шестнадцатеричный адрес&gt;</P>
+<P>Пример - </P>
+<P>break *A1238</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">После символа * не должно быть пробела;</P>
+</FONT><FONT FACE="ARIAL CYR"><P>2) Формат строки при указании строки исходного текста:</P>
+<P>break &lt;полное имя файла&gt;:&lt;десятичный номер строки&gt;</P>
+<P>Пример -</P>
+<P>break D:\kl.c:25</P>
+<P ALIGN="JUSTIFY">Параметр этой команды удобнее получить с помощью редактора главного окна. Откройте файл, установите курсор на нужной строке. Затем нажмите кнопку <B>+Line</B> окна “<B>Commands</B>”. В строке редактирования этого окна появится данный параметр. Если же, не нажимая на кнопку <B>+Line</B>, сразу нажать на кнопку <B>ОК</B>, то сформированная в строке редактирования команда сразу отправится на исполнение. Если отладчик не может определить адрес начала этой строки, например, при ошибочной установке курсора, задании пустой строки и т.д., то подается звуковой сигнал и команда не выполняется;</P>
+<P ALIGN="JUSTIFY">3) Формат команды при указании метки или имени функции:</P>
+<P>break &lt;полное имя файла&gt;:&lt;имя метки или функции&gt;</P>
+<P>Пример -</P>
+<P>break D:\kl.c:func</P>
+<P ALIGN="JUSTIFY">Указывается только имя функции без ее аргументов и скобок. Остановы будут происходить на первой команде функции независимо от места обращения к ней в программе.</P>
+<P ALIGN="JUSTIFY">Параметр этой команды также удобнее получать с помощью редактора главного окна. Откройте файл, выделите (используя <B>Shift</B> и <B>-&gt;</B>) имя метки или функции. Далее используйте кнопки <B>+Line</B> и <B>ОК</B> так же, как описано выше.</P>
+<P ALIGN="JUSTIFY">Если отладчик не может определить адрес метки или функции, например, при ошибке отбора, то подается звуковой сигнал и команда не выполняется;</P>
+<P ALIGN="JUSTIFY">4) Формат команды при указании метки или имени функции:</P>
+<P>break &lt;имя объектного файла&gt;:&lt;имя метки или функции&gt;</P>
+<P>Пример -</P>
+<P>break kl.е:func</P>
+<P ALIGN="JUSTIFY">5) Формат команды при указании метки или имени функции:</P>
+<P>break &lt;имя метки или функции&gt;</P>
+<P>Пример -</P>
+<P>break func</P>
+<P ALIGN="JUSTIFY">При реализации заказанного останова программы в файл-протокол выдается следующее комментирующее сообщение:</P>
+<P># точка останова &lt;адрес или символьное выражение как при заказе останова&gt;</P>
+<P># &lt;адрес команды&gt; &lt;код команды&gt; &lt;дисассемблированный код команды&gt;</P>
+<P>Адрес и код команды - шестнадцатеричные.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Оператор может просмотреть все заказанные им остановы.</P>
+<P ALIGN="JUSTIFY">При нажатии кнопки </FONT><B><FONT FACE="Arial">Breakpoints</B></FONT><FONT FACE="Arial"> появляется окно с тем же названием, перечисляющее в своих строках все заказанные остановы в том виде, как они были ранее введены.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_16"><B>Команда tbreak</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">&#9;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Данная команда заказывает точку останова одноразового действия. Этот заказ</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">исключается после первого же исполнения останова.</P>
+<P ALIGN="JUSTIFY">Форматы данной команды, способы ее ввода и комментирующее сообщение при реализации заказанного останова – такие же, как для команды <B>break</B>.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_17"></FONT><B><FONT FACE="Arial">Команда delete</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Ввод и исполнение этой команды без параметров удаляет все заказы на остановы. </P>
+<P ALIGN="JUSTIFY">Для исключения одного заказа на останов используется формат:</P>
+<P>delete &lt;параметр точки останова как при еe вводе в команде break&gt;</P>
+<P>Пример -</P>
+<P>delete D:\kl.c:25 </P>
+<P>delete D:\kl.c:func</P>
+<P ALIGN="JUSTIFY">Предусмотрен более удобный способ исключения остановов. Нажмите кнопку <B>Breakpoints</B> окна “<B>Commands</B>”. Появится окно с названием “<B>Breakpoints</B>”, содержащее построчные описания заказанных остановов и кнопки <B>del.all</B> и <B>delete</B> (рис. 9). Отберите строку с описанием останова, подлежащего исключению, и нажмите кнопку <B>delete</B>. Отобранный останов исключается. При нажатии кнопки <B>del.all</B> удаляются все ранее введенные остановы.</P>
+<B><P ALIGN="CENTER">Вид окна "Breakpoints"</P>
+<P ALIGN="CENTER">Рисунок 9</P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_18"></FONT><B><FONT FACE="Arial">Команда jump</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Безусловные переходы могут совершаться по шестнадцатеричному адресу, на строку исходного текста программы, на метку, на функцию (на тело функции, не на обращение к ней).</P>
+<P ALIGN="JUSTIFY">Формирование параметров этой команды полностью повторяет их формирование в команде <B>break</B>.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_19"></FONT><B><FONT FACE="Arial">Команда continue</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Команда не имеет параметров и продолжает работу программы с места последнего останова.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_20"></FONT><B><FONT FACE="Arial">Команда stepi</A></LI></P>
+</B><P ALIGN="JUSTIFY">Команда не имеет параметров и выполняет после останова всегда только одну следующую команду программы.</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">После выполнения этой команды выдается в файл-протокол однострочное сообщение:</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">stepi # &lt;адрес следующей команды&gt;&lt;код команды&gt;&lt;дисассемблированный код команды&gt;</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Адрес и код команды - шестнадцатеричные.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_21"></FONT><B><FONT FACE="Arial">Команда nexti</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Команда не имеет параметров и выполняет после останова или только одну следующую машинную команду, (если эта команда не является обращением к функции), или осуществляет (без внутренних остановов) выполнение функции с остановом перед следующей командой программы.</P>
+<P ALIGN="JUSTIFY">После выполнения этой команды в файл-протокол выдается однострочное сообщение:</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">nexti #&lt;адрес следующей команды&gt;&lt;код команды&gt;&lt;дисассемблированный код команды&gt;</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_22"><B>Команда step</A></LI></P>
+</B><P ALIGN="JUSTIFY">Команда не имеет параметров и выполняет после останова только одну следующую строку текста программы, не выходя при этом за пределы строки. </P>
+<P ALIGN="JUSTIFY">После выполнения команды в файл-протокол выдается сообщение:</P>
+<P ALIGN="JUSTIFY">step #&lt;адрес следующей команды&gt; &lt;имя файла:номер новой строки&gt;</P>
+<P ALIGN="JUSTIFY">Кроме того, всплывает, (если не было активизировано ранее), окно исходного файла программы, в котором новая строка выделяется подсвечиванием.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_23"><B>Команда next</A></LI></P>
+</B><P ALIGN="JUSTIFY">Команда не имеет параметров и выполняет после останова очередную строку</FONT><FONT FACE="ARIAL CYR"> текста программы, включая все обращения к функциям в этой строке. </P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Сообщение команды в файл-протокол и выделение подсвечиванием новой строки - аналогичны, как в команде </FONT><B><FONT FACE="Arial">step</B>.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_24"></FONT><B><FONT FACE="Arial">Команда info locals</A></LI></P>
+</B><P ALIGN="JUSTIFY">Команда не имеет параметров и выводит в файл-протокол (после записи своего обозначения) комментирующее сообщение, содержащее:</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">•&#9;имя файла программы;</P>
+<P ALIGN="JUSTIFY">•&#9;имя функции, в которой остановилась программа;</P>
+<P ALIGN="JUSTIFY">•&#9;имена переменных функции, места их нахождения, их значения.</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_25"></FONT><B><FONT FACE="Arial">Команда х</A></LI></P>
+</B><P ALIGN="JUSTIFY">Команда читает из памяти ЦВМ101 по адресам содержимое группы ячеек (или одной ячейки), выдает эти данные в файл-протокол и фиксирует их также в специальной зоне памяти РС (для возможного доступа к ним в программе командного файла).</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">При выдаче данных в файл-протокол в этой команде заказывается формат выдачи: выдачи чисел или команд (см. далее).</P>
+<P>Предусмотрены следующие опции вывода</FONT><FONT FACE="Arial">: /&lt;</FONT><FONT FACE="ARIAL CYR">число</FONT><FONT FACE="Arial">&gt;&lt;</FONT><FONT FACE="ARIAL CYR">размер</FONT><FONT FACE="Arial">&gt;&lt;</FONT><FONT FACE="ARIAL CYR">вид вывода</FONT><FONT FACE="Arial">&gt;</FONT><FONT FACE="ARIAL CYR">.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&lt;число&gt; - количество выводимых элементов указанного размера:</P>
+<P ALIGN="JUSTIFY">&lt;размер &gt;:</P>
+</FONT><FONT FACE="Arial"><P>c - </FONT><FONT FACE="ARIAL CYR">один байт</FONT><FONT FACE="Arial">;</P>
+<P>h - </FONT><FONT FACE="ARIAL CYR">два байта</FONT><FONT FACE="Arial">;</P>
+<P>w - </FONT><FONT FACE="ARIAL CYR">четыре байта(слово)</FONT><FONT FACE="Arial">;</P>
+<P>f -</FONT><FONT FACE="ARIAL CYR"> вещественное число (четыре байта)</FONT><FONT FACE="Arial">;</P>
+<P>g - </FONT><FONT FACE="ARIAL CYR">вещественное число (восемь байт)</FONT><FONT FACE="Arial">;</P>
+</FONT><FONT FACE="ARIAL CYR"><P>&nbsp;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&lt;вид вывода&gt;:</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">i - </FONT><FONT FACE="ARIAL CYR">дисассемблированный код команды</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">u -</FONT><FONT FACE="ARIAL CYR"> десятичное без знака</FONT><FONT FACE="Arial">; </P>
+<P ALIGN="JUSTIFY">d - </FONT><FONT FACE="ARIAL CYR">десятичное со знаком</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">x - </FONT><FONT FACE="ARIAL CYR">шестнадцатеричное</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">f -</FONT><FONT FACE="ARIAL CYR"> вещественное число с одинарной точностью</FONT><FONT FACE="Arial">;</P>
+<P ALIGN="JUSTIFY">g - </FONT><FONT FACE="ARIAL CYR">вещественное число с двойной точностью</FONT><FONT FACE="Arial">.</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Полный формат команды <B>х</B>:</P>
+<P>х /&lt; </FONT><FONT FACE="Arial">о</FONT><FONT FACE="ARIAL CYR">пции выдачи&gt; &lt;шестнадцатеричный адрес&gt;</P>
+<P ALIGN="JUSTIFY">Допускается неполный формат данной команды - без формата выдачи, без шестнадцатеричного адреса и без этих параметров вообще. В этих случаях по умолчанию будет подразумеваться формат выдачи, использованный в предыдущей команде <B>х</B>, и новый шестнадцатеричный адрес, больший последнего адреса в предыдущей команде <B>х</B>.</P>
+<P ALIGN="JUSTIFY">Допускается неполный формат данной команды (при чтении более одного числа), но с обязательным заданием параметра - количества чисел. В этом случае недостающие параметры также определяются по умолчанию аналогично использованию предшествующего формата команды <B>x</B>.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример - </P>
+</FONT><FONT FACE="ARIAL CYR"><P>х /5i AB008</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">По этой команде будет прочитано 5 команд с адреса АВ008, в файле-протоколе появятся пять строк сообщений об этих командах.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_26"><B>Команда print</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Команда читает из памяти ЦВМ101, начиная с указанного символьным обозначением адреса, содержимое группы ячеек, выдает эти данные в файл-протокол и фиксирует их также в специальной зоне памяти РС.</P>
+<P>Форматы команды:</P>
+<P>print &lt;полное имя файла&gt;:&lt;имя метки или имя переменной&gt;</P>
+<P>print &lt; имя объектного файла&gt;:&lt;имя метки или имя переменной&gt;</P>
+<P>print &lt;имя метки или имя переменной&gt;</P>
+<P>Данная команда не имеет неполных форматов. </P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Примеры</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">1) print D:\kl.c:aaa</P>
+</FONT><FONT FACE="ARIAL CYR"><P>где ааа – символьное имя переменной.</P>
+<P>Команда выводит переменную ааа, если ааа – массив или структура, выводятся значения всех ее полей;</P>
+<P>2) print perem</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Команда выводит глобальную переменную реrem, если perem – массив или структура, выводятся значения всех ее полей;</P>
+</FONT><FONT FACE="ARIAL CYR"><P>3) print D:\kl.e:ZZ[5]</P>
+<P>Команда выводит значения всех полей пятого элемента массива ZZ[];</P>
+<P>4) print D:\kl.c:FF.Name</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Команда выводит значения всех полей элемента структуры FF.Name;</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">При формировании параметров этой команды можно использовать редактор главного окна как в командах <B>break</B> или <B>jump</B>.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_27"></FONT><B><FONT FACE="Arial">Команда info all registers</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Команда не имеет параметров и выдает в файл-протокол (и в специальную зону памяти РС) содержимое всех регистров процессора и сопроцессора ЦВМ101.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_28"></FONT><B><FONT FACE="Arial">Команда info registers</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Команда не имеет параметров и выводит в файл-протокол (и в специальную зону памяти РС) содержимое всех регистров процессора ЦВМ101.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_29"></FONT><B><FONT FACE="Arial">Команда info regi</FONT><FONT FACE="Arial">sters $</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Команда выдает в файл-протокол (и в специальную зону памяти РС) содержимое одного регистра ЦВМ101, задаваемого после символа $ (без пробела) его именем или номером.</P>
+<P ALIGN="JUSTIFY">Задание имени (или номера) в этой команде определяет в дальнейшем в последующих командах <B>info all register</B> и <B>info register</B> выдачи значений регистров с указанием их имени (или только номера). Т.е. эти команды в своих выдачах именуют регистры так же, как последняя команда <B>info register $.</P>
+</B><P ALIGN="JUSTIFY">Пример -</P>
+<P>info register $9</P>
+<P>Команда прочитает значение на регистре с номером 9.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_30"></FONT><B><FONT FACE="Arial">Команда set</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Команда записывает значения в регистры или ячейки ОЗУ ЦВМ101. Есть три формата данной команды:</P>
+<P>1) первый формат:</P>
+<P>set *&lt;шестнадцатеричный адрес&gt;=&lt;значение&gt;</P>
+<P ALIGN="JUSTIFY">Команда записывает по данному адресу восьмеричное, десятичное или шестнадцатеричное значение (в соответствии с соглашением о типах чисел в Си). Для записи вещественного числа нужно перед числом ввести символ </FONT><B><FONT FACE="Arial">'f'</B> </FONT><FONT FACE="ARIAL CYR">или </FONT><B><FONT FACE="Arial">'g'</B></FONT><FONT FACE="ARIAL CYR">.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Примеры</P>
+</FONT><FONT FACE="ARIAL CYR"><P>set *AB008=07770</P>
+<P>set *AB012=900</P>
+<P>set *AB016=0xFF00 </P>
+<P>set *AB016=</FONT><FONT FACE="Arial">f13.77</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пробелы между адресом, значением и символами * и = отсутствуют (также и во втором, и третьем форматах);</P>
+</FONT><FONT FACE="ARIAL CYR"><P>2) второй формат:</P>
+<P>set &lt;имя переменной&gt;=&lt;значение&gt;</P>
+<P ALIGN="JUSTIFY">Команда присваивает восьмеричное, десятичное, шестнадцатеричное или вещественное значение данной переменной, имя которой задается так же, как в команде <B>print</B>. Тип переменной при этом оператором не указывается.</P>
+<P ALIGN="JUSTIFY">Пример -</P>
+<P>set D:\kl.c:perem=900</P>
+<P>Задание имени переменной может также осуществляться отбором его из файла с помощью редактора главного окна с использованием кнопки <B>+Line</B> (кнопку <B>ОК</B> при отборе - не использовать);</P>
+<P>3) третий формат:</P>
+<P>set $&lt;имя или номер регистра&gt;=&lt;значение&gt;</P>
+<P ALIGN="JUSTIFY">Команда записывает на указанный регистр восьмеричное, десятичное, шестнадцатеричное или вещественное значение.</P>
+<P ALIGN="JUSTIFY">Пример -</P>
+<P>set $4=</FONT><FONT FACE="Arial">g1.009</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_31"></FONT><B><FONT FACE="Arial">Команда dump</A></LI></P>
+</B><P ALIGN="JUSTIFY">Команда записывает область памяти ЦВМ101 в бинарный файл. Начало и конец этой области задаются ее адресами.</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Формат команды:</P>
+<P>dump /&lt;начальный адрес &gt;,&lt;конечный адрес&gt; &lt;полное имя файла&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>dump /BFC00000,BFC01000 D:\kl.bin</P>
+<P>Адреса - шестнадцатеричные, запись в файл выполняется словами, слово с конечным адресом не записывается.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">После записи параметров, не набирая имя файла, можно нажать кнопку <B>ОК</B> для вызова окна “<B>Выбор файла</B>”, с помощью которого можно отобрать нужный файл. После отбора команда отправляется на исполнение без дополнительного нажатия кнопки <B>ОК</B></FONT><FONT FACE="Arial">. </P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_32"></FONT><B><FONT FACE="Arial">Команда write</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Команда записывает в ОЗУ ЦВМ101 с задаваемого адреса часть бинарного файла. Начало этой части задается ее смещением в файле.</P>
+<P>Формат команды:</P>
+<P>write /&lt;адрес ОЗУ &gt;,&lt;смещение&gt;,&lt;сколько байт записать&gt; &lt;полное имя файла&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>write /AB008,F08,90 D:\kl.bin</P>
+<P>Адрес ОЗУ и смещение в файле в байтах - шестнадцатеричные, количество байт - десятичное.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Три первых параметра команды после символа ' / ' записываются без пробелов. После записи трех параметров, не набирая имя файла, можно нажать кнопку <B>ОК</B> для вызова окна “<B>Выбор файла</B>”, с помощью которого можно отобрать нужный файл. После отбора команда отправляется на исполнение без дополнительного нажатия кнопки <B>ОК</B></FONT><FONT FACE="Arial">. </P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Кроме данного полного формата можно использовать два неполных:</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">1) write /&lt;адрес ОЗУ &gt; &lt;полное имя файла&gt;</P>
+<P ALIGN="JUSTIFY">В этом случае с указанного адреса ОЗУ записывается весь бинарный файл;</P>
+<P ALIGN="JUSTIFY">2) write /&lt; адрес ОЗУ &gt;,&lt;смещение в файле&gt; &lt;полное имя файла&gt;</P>
+</FONT><FONT FACE="ARIAL CYR"><P>В этом случае с указанного адреса ОЗУ записывается вся последующая часть бинарного файла, начинающаяся с указываемого его смещения.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_33"></FONT><B><FONT FACE="Arial">Команд shell</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Данная команда позволяет вводить для исполнения команды DOS. Формат команды:</P>
+<P>shell &lt;команда DOS&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>shell dir</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_34"></FONT><B><FONT FACE="Arial">Команда command</A></LI></P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Команда вызывает на исполнение командный файл. Формат команды:</P>
+<P>command &lt;имя файла&gt;</P>
+<P ALIGN="JUSTIFY">После ввода названия команды <B>command</B>, не набирая имя файла, можно нажать кнопку <B>ОК</B> для вызова окна “<B>Выбор файла</B>”. Отбор файла и запуск команды на исполнение выполняется далее так же как в команде <B>write</B>.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример –</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">command D:\kl.c</P>
+</FONT><FONT FACE="ARIAL CYR"><P>&nbsp;</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_35"></FONT><B><FONT FACE="Arial">Команда attach</A></LI></P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Команда подключает отладочную информацию к программе, загруженной без использования команды </FONT><B><FONT FACE="Arial">Load</B></FONT><FONT FACE="Arial"> (например, прямым доступом).</P>
+<P ALIGN="JUSTIFY">Формат команды:</P>
+</FONT><FONT FACE="ARIAL CYR"><P>attach &lt;полное имя загруженной программы&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Формирование параметра этой команды осуществляется так же, как в команде </FONT><B><FONT FACE="Arial">Load</B></FONT><FONT FACE="Arial">. После исполнения этой команды обеспечиваются все функции (команды отладчика) для загруженной программы.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_36"><B>Команда kill</A></LI></P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">&nbsp;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Команда уничтожает всю отладочную информацию и точки останова загруженной программы.</P>
+<P ALIGN="JUSTIFY">Формат команды:</P>
+</FONT><FONT FACE="ARIAL CYR"><P>kill &lt;полное имя загруженной программы&gt;</P>
+<P ALIGN="JUSTIFY">Формирование параметра этой команды осуществляется так же, как в команде <B>Load</B>. После исполнения этой команды работа с данной программой невозможна до восстановления ее отладочной информации.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_37"></FONT><B><FONT FACE="Arial">Команда PCD</A></LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</B><P ALIGN="JUSTIFY">Команда выводит в окно </FONT><B><FONT FACE="Arial">"Results.txt"</B></FONT><FONT FACE="Arial"> имя текущей рабочей директории.</P>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622899"><A NAME="TC_2_38"></FONT><B><FONT FACE="Arial" SIZE=4>Использование командного файла</A></A></LI></P>
+<OL START=0>
+
+</FONT><FONT FACE="Arial" SIZE=4><P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622900"><A NAME="TC_3_39"></FONT><FONT FACE="Arial">Функциональные возможности командного файла</A></A></LI></P>
+<OL START=0>
+
+</B><P ALIGN="JUSTIFY"><LI>Командный файл представляет собой программу, состоящую из операторов двух типов: команд отладчика и собственных операторов командного файла, обеспечивающих управление последовательностью исполнения команд отладчика. Командный файл запускается оператором командой </FONT><B><FONT FACE="Arial">command</B></FONT><FONT FACE="Arial">, и его исполнение обеспечивает интерпретатор командного файла, входящий в ПСО.</LI></P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Собственные операторы командного файла обеспечивают следующие языковые возможности при составлении программы командного файла:</P>
+<P>1) объявление внутренних переменных различных типов;</P>
+<P ALIGN="JUSTIFY">2) присвоение внутренним переменным числовых значений, в том числе - прочитываемых из памяти ЦВМ101</FONT><FONT FACE="Arial">;</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">3) присвоение внутренним переменным результатов двухместных арифметических операций над числами и внутренними переменными;</P>
+<P ALIGN="JUSTIFY">4) проверку выполнения арифметического соотношения между внутренними переменными, сравнение точки останова с заказной и обход очередного оператора при невыполнении условия (оператор <B>if</B>);</P>
+<P ALIGN="JUSTIFY">5) аналогичную проверку соотношений в конструкции <B>if - else</B>;</P>
+<P>6) безусловный переход по метке в командном файле;</P>
+<P>7) обращение к подпрограммам в командном файле (многоуровневое);</P>
+<P>8) останов работы интерпретатора на задаваемое программистом время;</P>
+<P ALIGN="JUSTIFY">9) выдачу собственных сообщений программиста в файл-протокол, в том числе - с выдачей значения той или иной внутренней переменной;</P>
+<P ALIGN="JUSTIFY">10) включение в командный файл ссылки на другой командный файл (многоярусное включение);</P>
+<P>11) исполнение команд DOS;</P>
+<P ALIGN="JUSTIFY">12) выход из вложенного командного файла до его исчерпания (оператор типа <B>break </B>в языке Си);</P>
+<P ALIGN="JUSTIFY">13) полное прекращение работы командного файла с любого яруса вложенности файла (оператор типа <B>return</B> в языке Си).</P>
+<P ALIGN="JUSTIFY">14) передачу параметров вложенным командным файлам;</P>
+<P ALIGN="JUSTIFY">15) выполнение контекстных замен при выполнении командных файлов.</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>Интерпретатор командного файла контролирует синтаксис собственных операторов, использование только объявленных внутренних переменных, невыход за размеры собственных массивов данных. При обнаружении ошибки интерпретатор посылает о ней сообщение в файл-протокол с указанием места ошибки и прекращает работу. Все сообщения интерпретатора и программиста оформляются в файле-протоколе как комментирующие строки со знаком # в начале строки.</LI></P></OL>
+
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_3_40"><A NAME="_Toc499622901"></FONT><B><FONT FACE="Arial">Требования к программе командного файла</A></A></LI></P>
+<OL START=0>
+
+</B><P ALIGN="JUSTIFY"><LI>В строке командного файла можно располагать несколько простых (несоставных) операторов, разделяя их точкой с запятой. После последнего оператора в строке разделитель не обязателен. Не допускается запись простого оператора с разнесением ее в две строки.</LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Фигурные скобки составного оператора могут располагаться как угодно, и после правой фигурной скобки разделитель не ставится.</P>
+<P>Оператор <B>if </B>с телом условия:</P>
+<P>if(условие)</P>
+<P ALIGN="JUSTIFY">записывается в одной строке (ему могут предшествовать в этой строке другие операторы), а последующий за ним простой оператор может располагать как в этой же строке, так и в следующей. Если же последующий оператор составной, то никаких ограничений на расположение фигурных скобок не накладывается.</P>
+<P>При использовании конструкции</P>
+<P>if (условие)&lt;1-ый оператор&gt; else &lt;2-ой оператор&gt;</P>
+<P>указанные выше требования сохраняются и распространяются на сочетание else &lt;2-ой оператор&gt;.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Примеры</P>
+</FONT><FONT FACE="ARIAL CYR"><P>1) if(a&gt;b) {a=5; b=10</P>
+<P>c=15;} else c=20</P>
+<P>2) if(a=b)</P>
+<P>{a=15; b=10; c=5;}</P>
+<P>else</P>
+<P>c=0</P>
+<P>Не имеют никакого значения пробелы или их отсутствие:</P>
+
+<UL>
+
+<UL>
+<LI>в начале или в конце строки; </LI>
+<LI>между оператором и разделителем; </LI>
+<LI>между <B>if</B> и телом условия; </LI>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>между телом условия и оператором; </LI></P>
+</FONT><FONT FACE="ARIAL CYR"><LI>между круглой скобкой тела условия и самим условием; </LI>
+<LI>между <B>else</B> и оператором; </LI>
+<P ALIGN="JUSTIFY"><LI>между обозначением внутренней переменной и знаком операции или сравнения;</LI></P>
+<P ALIGN="JUSTIFY"><LI>между двоеточием (после метки) и первым оператором в этой строке.</LI></P></UL>
+</UL>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Интерпретатор командного файла игнорирует пустые строки, а также текст строки, начиная с символов строчного комментария # или // .</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Метка для перехода должна начинать строку и содержать не более 3-х символов. Двоеточие пишется сразу после метки. Последующий оператор может быть написан в этой же строке или ниже - в любой строке.</P>
+<P ALIGN="JUSTIFY">Внутри каждого составного оператора можно использовать вложенный оператор <B>if</B> или вложенную конструкцию <B>if-else</B> без ограничений на глубину уровней вложения.</P>
+<P ALIGN="JUSTIFY">Изложенные требования касаются собственных операторов командного файла, а также правил разделения любых операторов в строке. Синтаксис команд отладчика был описан выше.</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<P ALIGN="JUSTIFY">&nbsp;</P>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622902"><A NAME="TC_3_41"></FONT><B><FONT FACE="Arial">Объявления и собственные операторы языка командного файла</A></A></LI></P>
+<OL START=0>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI><A NAME="TC_4_42"></FONT><FONT FACE="Arial">Объявления внутренних переменных</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Могут быть объявлены переменные типа <B>char, short, int, UINT</B>, <B>float</B> в языке Си:</P>
+<P>char S; short kr; int a, b, c; UINT wp; float z, v; и т.п.</P>
+<P ALIGN="JUSTIFY">Объявления допускаются в любом месте командного файла (и на любом уровне вложенности), но до использования переменной, иначе будет сообщение об ошибке с прекращением исполнения командного файла.</P>
+<P ALIGN="JUSTIFY">Не допускается объявление переменной с одновременным присвоением ей значения, например, нельзя писать: </P>
+<P ALIGN="JUSTIFY">int a=5; .</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Не допускается также перенос перечисления переменных одного типа в следующую строку.</P>
+<P ALIGN="JUSTIFY">Имя переменной не должно содержать символ комментария #, а также комбинацию символов //.</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Объявленные переменные имеют область действия в пределах файла, в котором они объявлены.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_43"></FONT><B><FONT FACE="Arial">Присвоение значений внутренним переменным </A></LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</B><P ALIGN="JUSTIFY">Имеются следующие разновидности присвоения:</P>
+</FONT><FONT FACE="ARIAL CYR"><P>1) присвоение значений, прочитанных отладчиком из ЦВМ101. После прочтения группы ячеек (с помощью команды <B>х, print</B> или <B>info</B>...) можно присвоить внутренней переменной - а значение i-й по порядку прочитанной ячейки:</P>
+<P ALIGN="JUSTIFY">а=[i];</P>
+<P ALIGN="JUSTIFY">Здесь i - индекс прочитанной ячейки, десятичное число. Если было прочитано одно число или нужно взять первое из группы прочитанных чисел, то оно берется как</P>
+<P ALIGN="JUSTIFY">а=[0];</P>
+<P ALIGN="JUSTIFY">При таком присвоении указывать переопределение типов не надо. Это обеспечивает интерпретатор.</P>
+<P ALIGN="JUSTIFY">Следует иметь в виду, что прочитанные из ЦВМ101 данные сохраняются в специальной зоне вплоть до следующего чтения данных, и потому рассмотренное присвоение обеспечивает получение значений после последнего чтения их из ЦВМ101;</P>
+<P>2) присвоение значения десятичного числа целого, с плавающей точкой или значения другой внутренней переменной.</P>
+<P>Эти присвоения записываются в естественном виде, например:</P>
+<P>а=9; или а=b; </P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">где <B>а</B> и </FONT><B><FONT FACE="Arial">b</B></FONT><FONT FACE="Arial"> - внутренние переменные;</P>
+</FONT><FONT FACE="ARIAL CYR"><P>3) присвоение результата двухместной арифметической операции.</P>
+<P>Предусматриваются операции сложения, вычитания, умножения и деления:</P><DIR>
+<DIR>
+<DIR>
+<DIR>
+
+<P>а=b+с;</P>
+<P>а=b-с;</P>
+<P>а=b*с;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">а=b/с;</P></DIR>
+</DIR>
+</DIR>
+</DIR>
+
+<P ALIGN="JUSTIFY">Здесь </FONT><B><FONT FACE="Arial">b</B></FONT><FONT FACE="Arial"> и <B>с</B> - имена внутренних переменных или числовые десятичные значения (целые, с плавающей точкой).</P>
+</FONT><FONT FACE="ARIAL CYR"><P>При этом присвоении также не надо заботиться о переопределении типов.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Примеры</P>
+</FONT><FONT FACE="ARIAL CYR"><P>а=9.5-b;</P>
+<P>а=b/10;</P>
+<OL>
+<OL>
+
+<LI>присвоение результата двухместной логической операции.</LI></OL>
+</OL>
+<DIR>
+<DIR>
+
+<P>а =b&amp;c;</P>
+<P>а=b|c;</P>
+<P>а=b^c;</P></DIR>
+</DIR>
+
+</FONT><FONT FACE="Arial"><P>Здесь </FONT><B><FONT FACE="Arial">b</B></FONT><FONT FACE="Arial"> и <B>с</B> - имена внутренних переменных или целые числа. Допускаются следующие типы переменных: </FONT><B><FONT FACE="Arial">short, USHORT, int, UNIT, float.</P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Не допускается использовать в качестве операндов непосредственно выражения [i], например, нельзя писать <B>а=[i]+b</B>; . Прочитанные из модели данные можно только присваивать внутренним переменным.</P>
+<OL>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_44"><B>Условный оператор if</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P>Условие заключается в круглые скобки:</P>
+<P>if (условие)</P>
+<P>Предусмотрено 4 типа условий:</P>
+<P>•&#9;арифметическое сравнение внутренней переменной с десятичным числом или с другой внутренней переменной;</P>
+<P ALIGN="JUSTIFY">•&#9;сравнение адреса произошедшего останова с шестнадцатеричным заказанным значением (адреса);</P>
+<P ALIGN="JUSTIFY">•&#9;сравнение точки произошедшего останова с символьным выражением ранее заказанного останова;</P>
+<P ALIGN="JUSTIFY">•&#9;проверка наличия информации о завершении (конце) программы .</P>
+<P>Первый тип условий (арифметическое сравнение) допускает следующие варианты сравнения, аналогичные вариантам в языке Си:</P>
+<P>&#9; if(a==b)&#9;if(a&gt;b)&#9;&#9;if(a&gt;=b)</P>
+<P>&#9; if(a!=b)&#9;if(a&lt;b)&#9;&#9;if(a&lt;=b)</P>
+<P ALIGN="JUSTIFY">Здесь <B>b</B>- внутренняя переменная или десятичное число: целое или с плавающей точкой.</P>
+<P ALIGN="JUSTIFY">Интерпретатор допускает арифметическое сравнение данных различных типов.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>if( a&gt;= 9.5)</P>
+<P>Второй тип условий (сравнение адреса останова с конкретным значением) имеет вид:</P>
+<P>if(breakpoint==*&lt;шестнадцатеричный адрес&gt;)</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример - </P>
+</FONT><FONT FACE="ARIAL CYR"><P>if(breakpoint == *AB008).</P>
+<P>Третий тип условий (сравнение точки останова с символьным выражением) имеет вид:</P>
+<P>if(breakpoint==&lt;символьное выражение&gt;)</P>
+<P>Здесь символьное выражение останова записывается точно так же, как при его заказе в командах <B>break, tbreak</B>.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>if(breakpoint==d:\kl.c:func)</P>
+<P>В условиях, связанных с остановами, операция сравнения только одного типа - равенство.</P>
+<P>Четвертый тип условий (проверка окончания программы в ЦВМ101) имеет вид:</P>
+<P>if(endpr)</P>
+<P>При невыполнении условия всегда обходится оператор, следующий за телом условия.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_45"></FONT><B><FONT FACE="Arial">Конструкция if-else</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P>Конструкция повторяет используемую в языке Си:</P>
+<P>if(условие)&lt;1-й оператор&gt; else &lt;2-й оператор&gt;</P>
+<P>Типы условий в этой конструкции полностью повторяют типы (и синтаксис) условий в описанном выше операторе <B>if</B>.</P>
+<P ALIGN="JUSTIFY">В составных операторах, следующих за <B>if()</B> и за <B>else</B>, можно использовать аналогичные вложенные конструкции без ограничений на глубину уровней вложенности.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_46"></FONT><B><FONT FACE="Arial">Безусловный переход</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P>Формат перехода повторяет формат в языке Си:</P>
+<P>goto zzz; </P>
+<P>где <B>zzz</B> - метка в командном файле.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_47"></FONT><B><FONT FACE="Arial">Обращение к подпрограммам</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P>Каждая подпрограмма в командном файле оформляется с меткой в ее начале и с записью оператора возврата <B>jr</B>; в ее конце.</P>
+<P>Обращение к подпрограмме осуществляется оператором <B>jal</B>:</P>
+<P>jal zzz; </P>
+<P>где <B>zzz</B> - метка начала подпрограммы. </P>
+<P ALIGN="JUSTIFY">После исполнения подпрограммы будет выполняться следующий после <B>jal zzz</B> оператор командного файла.</P>
+<P ALIGN="JUSTIFY">В каждой подпрограмме может быть обращение к другой подпрограмме и т.д., но без рекурсивных циклов.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_48"></FONT><B><FONT FACE="Arial">Останов работы интерпретатора на задаваемое время</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P>Останов на время <B>t</B>, измеряемое в миллисекундах, выполняет оператор:</P>
+<P>sleep(t);</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Здесь </FONT><B><FONT FACE="Arial">t</B></FONT><FONT FACE="Arial"> - целое десятичное число.</P>
+</FONT><FONT FACE="ARIAL CYR"><P>Пример –</P>
+<P>sleep(800);</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_49"></FONT><B><FONT FACE="Arial">Выдача сообщений программиста в файл-протокол</A></LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</B><P ALIGN="JUSTIFY">Выдача производиться с помощью оператора </FONT><B><FONT FACE="Arial">echo</B>.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Предусматривается два формата использования этого оператора.</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Первый формат:</P>
+<P>echo(“текст сообщения”);</P>
+<P>При этом текст сообщения записывается с символом комментария # в начале в очередную строку файла-протокола.</P>
+<P>&nbsp;</P>
+<P>Второй формат:</P>
+<P>echo(“Текст-1 %Z Текст-2”, per);</P>
+<P ALIGN="JUSTIFY">Здесь</P>
+
+<UL>
+
+<UL>
+<B><P ALIGN="JUSTIFY"><LI>Z</B> - символ, определяющий тип преобразования, </LI></P>
+<B><P ALIGN="JUSTIFY"><LI>per</B> - имя внутренней переменной, значение которой выдается.</LI></P></UL>
+</UL>
+
+<P ALIGN="JUSTIFY">Формат повторяет используемый в языке Си формат в команде <B>printf</B>. При данном формате в строку файла-протокола запишутся с символом # в начале указанные тексты со значением переменной <B>per</B>, преобразованным к типу <B>Z</B>.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример -</P>
+</FONT><FONT FACE="ARIAL CYR"><P>echo(“Значение per=%d после события”, per);</P>
+<P ALIGN="JUSTIFY">Значение <B>per</B> будет выдано в десятичном виде. В данной версии интерпретатора допускается выдача значения только одной переменной.</P>
+<OL>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_50"></FONT><B><FONT FACE="Arial">Ссылка на другой командный файл</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P>Формат оператора:</P>
+<P>command &lt;путь к файлу и имя файла&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример - </P>
+</FONT><FONT FACE="ARIAL CYR"><P>command D:\kl1.c;</P>
+<P ALIGN="JUSTIFY">После исчерпания указанного вложенного файла будет исполняться следующий за <B>command</B> оператор командного файла. Вложенность может быть многоярусной.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_51"></FONT><B><FONT FACE="Arial">Исполнение команды DOS</A></LI></P>
+</B></FONT><FONT FACE="ARIAL CYR"><P>Формат оператора:</P>
+<P>shell &lt;команда DOS&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример –</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">shell dir;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Интерпретатор берет аргумент этого оператора как текст до точки с запятой, рассматривает его как команду DOS и обеспечивает ее исполнение.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_52"><B>Синтез команд отладчика</A></LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</B><P ALIGN="JUSTIFY">Интерпретатор синтезирует команды отладчика, используя в качестве адресов и данных значения своих внутренних переменных. Шестнадцатеричный адрес задается как <B>~&lt; имя переменной &gt;,</B> числовое значение как <B>^&lt; имя переменной &gt;</B>. Символы </FONT><B><FONT FACE="Arial">'~'</B></FONT><FONT FACE="Arial"> и </FONT><B><FONT FACE="Arial">'^'</B></FONT><FONT FACE="Arial"> ставятся перед именами переменных без пробела между символом и именем. Интерпретатор заменяет имена переменных на значения переменных и передает команду на исполнение.</P>
+<P ALIGN="JUSTIFY">Для задания адресов допустимы переменные типов </FONT><B><FONT FACE="Arial">short</B>, <B>USHORT</B>, <B>int</B>, <B>UINT</B></FONT><FONT FACE="Arial">. Для задания чисел допустимы переменные типов </FONT><B><FONT FACE="Arial">short</B>, <B>USHORT</B>, <B>int</B>, <B>UINT</B>, <B>float</B>, <B>double</B>.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Пример –</P>
+<P ALIGN="JUSTIFY">Пусть определены следующие внутренние переменные:</P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY">int a,b,d;</P>
+<P ALIGN="JUSTIFY">a=0x2000</P>
+<P ALIGN="JUSTIFY">b=64</P>
+<P ALIGN="JUSTIFY">d=5</P>
+<P ALIGN="JUSTIFY">UINT c</P>
+<P ALIGN="JUSTIFY">c=50</P>
+<P ALIGN="JUSTIFY">float x</P>
+<P ALIGN="JUSTIFY">x= -1.0</P>
+<P ALIGN="JUSTIFY">double y</P>
+<P ALIGN="JUSTIFY">y=5.1</P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Тогда:</P>
+
+<UL>
+
+<UL>
+<P ALIGN="JUSTIFY"><LI>команда </FONT><B><FONT FACE="Arial">break *~a</B></FONT><FONT FACE="Arial"> эквивалентна&#9;</FONT><B><FONT FACE="Arial">break *2000</B>;</LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>команда </FONT><B><FONT FACE="Arial">jump</B> <B>*~b</B></FONT><FONT FACE="Arial"> эквивалентна&#9;</FONT><B><FONT FACE="Arial">jump *40</B>;</LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>команда </FONT><B><FONT FACE="Arial">info registers $^d</B></FONT><FONT FACE="Arial"> эквивалентна&#9;</FONT><B><FONT FACE="Arial">info registers $5</B>;</LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>команда </FONT><B><FONT FACE="Arial">set *~a=^c</B></FONT><FONT FACE="Arial"> эквивалентна&#9;</FONT><B><FONT FACE="Arial">set *2000=50</B>;</LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>команда </FONT><B><FONT FACE="Arial">set $4=^x</B></FONT><FONT FACE="Arial"> эквивалентна&#9;</FONT><B><FONT FACE="Arial">set $4=f-1.0</B>;</LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>команда </FONT><B><FONT FACE="Arial">set $4=^y</B></FONT><FONT FACE="Arial"> эквивалентна&#9;</FONT><B><FONT FACE="Arial">set $4=d5.1</B>;</LI></P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>команда </FONT><B><FONT FACE="Arial">set $^d=^b</B></FONT><FONT FACE="Arial"> эквивалентна&#9;</FONT><B><FONT FACE="Arial">set $5=64</B>.</LI></P></UL>
+</UL>
+
+<OL>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_53"></FONT><B><FONT FACE="Arial">Контекстные замены в командных файлах</A></LI></P>
+</B><P ALIGN="JUSTIFY">Оператор командного файла <B>putenv("&lt;имя&gt;=&lt;текст&gt;") </B>позволяет сохранить указанный текст с указанным именем для использования его при контекстных заменах на этапе выполнения командного файла. Для контекстной замены в исполняемом командном файле используется выражение <B>$(&lt;имя&gt;)</B>. В каждом командном файле оператор </FONT><B><FONT FACE="Arial">putenv </B></FONT><FONT FACE="Arial">может</FONT><B><FONT FACE="Arial"> </B></FONT><FONT FACE="Arial">использоваться многократно. Вводимые оператором </FONT><B><FONT FACE="Arial">putenv </B></FONT><FONT FACE="Arial">тексты и имена доступны командным файлам всех уровней. Контекстные замены не меняют исходных текстов командных файлов.</P>
+<P ALIGN="JUSTIFY">Пример –</P>
+<P ALIGN="JUSTIFY">Пусть выполнен оператор </FONT><B><FONT FACE="Arial">putenv("im=ABCD10")</B></FONT><FONT FACE="Arial">, тогда выражение </FONT><B><FONT FACE="Arial">break *$(im)</B></FONT><FONT FACE="Arial"> преобразуется перед его исполнением в</FONT><B><FONT FACE="Arial"> break *ABCD10</B>. </P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_54"></FONT><B><FONT FACE="Arial">Передача параметров командному файлу</A></LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</B><P ALIGN="JUSTIFY">В командном файле перед оператором </FONT><B><FONT FACE="Arial">command</B></FONT><FONT FACE="Arial"> можно применить оператор </FONT><B><FONT FACE="Arial">param</B></FONT><FONT FACE="Arial"> с любым количеством параметров, передаваемых вызываемому командному файлу (и только ему).</P>
+<P ALIGN="JUSTIFY">Формат оператора </FONT><B><FONT FACE="Arial">param</B>:</P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY">param &lt;параметр&gt; &lt;параметр&gt; &lt;параметр&gt; </B>и т.д.</P>
+<P ALIGN="JUSTIFY">При этом интерпретатор присваивает параметрам индексы 0, 1, 2, и т.д. в порядке перечисления параметров. Перенос параметров в другую строку недопустим. Каждый параметр может быть одним из трех типов:</P>
+<P ALIGN="JUSTIFY">1) текст (без символов </FONT><B><FONT FACE="Arial">~ </B></FONT><FONT FACE="Arial">и</FONT><B><FONT FACE="Arial"> ^</B>);</P>
+<P ALIGN="JUSTIFY">2) <B>~</B></FONT><FONT FACE="Arial">&lt; имя внутренней переменной &gt;;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">3) <B>^</B></FONT><FONT FACE="Arial">&lt; имя внутренней переменной &gt;.</P>
+<P ALIGN="JUSTIFY">Параметр первого типа передается без изменения. Параметры второго и третьего типов формируются соответственно как шестнадцатеричный и десятичный код указанной переменной. Таким образом, параметры передаются всегда как текстовые.</P>
+<P ALIGN="JUSTIFY">Извлечение этих параметров и контекстная их подстановка в строках вызванного командного файла осуществляется с использованием выражения <B>$(индекс параметра).</P>
+</B><P ALIGN="JUSTIFY">Пример –</P>
+<P ALIGN="JUSTIFY">Пусть выполнен оператор</P>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY">param ^per1 xyz ~per2 ^per3</P>
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Причем </FONT><B><FONT FACE="Arial">float per1=1.1, per2=0xABC10, per3=12.</B></FONT><FONT FACE="Arial"> Тогда в вызываемом командном файле:</P>
+
+<UL>
+
+<UL>
+</FONT><B><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>$(0)</B></FONT><FONT FACE="Arial"> эквивалентно </FONT><B><FONT FACE="Arial">f1.1</B>; </LI></P>
+<B><P ALIGN="JUSTIFY"><LI>$(1) </B></FONT><FONT FACE="Arial">эквивалентно </FONT><B><FONT FACE="Arial">xyz</B>;</LI></P>
+<B><P ALIGN="JUSTIFY"><LI>$(2)</B></FONT><FONT FACE="Arial"> эквивалентно</FONT><B><FONT FACE="Arial"> ABC10</B>;</LI></P>
+<B><P ALIGN="JUSTIFY"><LI>$(3)</B></FONT><FONT FACE="Arial"> эквивалентно </FONT><B><FONT FACE="Arial">12</B>.</LI></P></UL>
+</UL>
+
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Указанные выражения </FONT><B><FONT FACE="Arial">$(i)</B></FONT><FONT FACE="Arial"> будут заменены на эквивалентные им при выполнении командного файла. Командный файл любого уровня вложенности может передавать свои параметры вызываемому им командному файлу. При завершении выполнения командного файла, передаваемые ему параметры, автоматически уничтожаются. </P>
+<OL>
+<OL>
+<OL>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_4_55"><B>Выходы из командных файлов до их исчерпания</A></LI></P></OL>
+</OL>
+</OL>
+</OL>
+
+</B></FONT><FONT FACE="ARIAL CYR"><P>Предусматриваются два оператора, каждый без параметров:</P>
+<P>1) оператор <B>end</B>.</P>
+<P ALIGN="JUSTIFY">Заканчивает работу интерпретатора на текущем ярусе вложенности, а если текущий ярус был исходным, то прекращает работу с командным файлом, сообщая об этом в файл-протокол.</P>
+<P ALIGN="JUSTIFY">2) оператор <B>final</B>.</P>
+<P ALIGN="JUSTIFY">Во всех случаях прекращает выполнение командного файла на любом ярусе вложенности, сообщая об этом в файл-протокол.</P>
+<OL>
+
+<P ALIGN="CENTER"><LI><A NAME="TC_1_56"><A NAME="_Toc499622904"></FONT><B><FONT FACE="ARIAL CYR" SIZE=4>СООБЩЕНИЯ ОПЕРАТОРУ</A></A></LI></P>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_2_57"><A NAME="_Toc499622905"></FONT><FONT FACE="Arial" SIZE=4>Сообщения отладчика</A></A></LI></P>
+<OL>
+
+</B></FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY"><LI>Сообщениями отладчика являются сообщения при исполнении его команд, а также сообщения о возникновении нештатных ситуаций (ошибок в написании команд и др.). Сообщения направляются в файл-протокол с символом комментария - # .</LI></P></OL>
+
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Сообщения при выполнении команд отладчика приведены ранее в описаниях команд.</P>
+<P>Ниже приводятся сообщения оператору о возникновении нештатных ситуаций:</P>
+<P>•&#9;# не заказанный останов по адресу &lt;шестнадцатеричный адрес&gt;;</P>
+<P># &lt;адрес команды&gt; &lt;код команды&gt; &lt;дисассемблированный код команды&gt;;</P>
+<P>•&#9;# ExcCode=&lt;значение поля ExcCode в регистре Cause&gt;;</P>
+<P>•&#9;# Не установлена связь с целевой ЭВМ;</P>
+<P>•&#9;# Ошибка &lt;код команды&gt;.</P>
+<P>При завершении программы в ЭЦМ выдается сообщение:</P>
+<P># Конец программы, код завершения 00001234.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622906"><A NAME="TC_2_58"></FONT><B><FONT FACE="ARIAL CYR" SIZE=4>Сообщения интерпретатора командного файла</A></A></LI></P>
+<OL>
+
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_3_59"><A NAME="_Toc499622907"></FONT><FONT FACE="Arial">Виды сообщений интерпретатора</A></A></LI></P>
+</B><P ALIGN="JUSTIFY">Сообщения делятся на 4 группы: </P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">•&#9;сообщения, информирующие о нормальном завершении программы командного файла или ошибке открытия командного файла;</P>
+<P ALIGN="JUSTIFY">•&#9;сообщения об орфографических ошибках в программе командного файла;</P>
+<P ALIGN="JUSTIFY">•&#9;сообщения о синтаксических ошибках в программе командного файла;</P>
+<P ALIGN="JUSTIFY">•&#9;сообщения о недостаточности размеров внутренних массивов </P>
+<P ALIGN="JUSTIFY">интерпретатора для обеспечения его нормальной работы.</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">Все сообщения направляются в файл-протокол со знаком комментария #. Сообщения об орфографических и синтаксических ошибках сопровождаются выдачей текста строки, в которой обнаружена ошибка.</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">Все сообщения, кроме сообщающего о завершении программы командного файла, являются фатальными, т.е. предусматривают прекращение работы интерпретатора командного файла.</P>
+<P ALIGN="JUSTIFY">При сообщении второй и третьей группы оператор должен исправить программу командного файла и повторить запуск задачи. При сообщении четвертой группы необходимо обратиться к разработчику ПСО для коррекции размеров внутренних массивов интерпретатора.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="TC_3_60"><A NAME="_Toc499622908"></FONT><B><FONT FACE="Arial">Сообщения о работе с командным файлом</A></A></LI></P>
+</B><P ALIGN="JUSTIFY">В эту группу сообщений входят следующие сообщения:</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">•&#9;# Конец командного файла;</P>
+<P ALIGN="JUSTIFY">•&#9;# Окончание работы с командным файлом по final;</P>
+<P ALIGN="JUSTIFY">•&#9;# Окончание работы с командным файлом по end;</P>
+<P ALIGN="JUSTIFY">•&#9;# Работа с командным файлом прекращена по команде оператора;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибка открытия файла &lt;имя файла&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Работа с командным файлом прекращена.</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622909"><A NAME="TC_3_61"></FONT><B><FONT FACE="Arial">Сообщения об орфографических ошибках</A></A></LI></P>
+</B><P ALIGN="JUSTIFY">В эту группу сообщений входят следующие сообщения: </P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">•&#9;# Ошибка метки перехода в строке &lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибка имени переменной. Задача снята.</P>
+<P ALIGN="JUSTIFY">См. строку</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибка типа переменной. Задача снята.</P>
+<P ALIGN="JUSTIFY">См. строку</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Нет знака ‘=‘ в присвоении в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибочный первый знак операции сравнения в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибка написания операции сравнения в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибка первого знака условия при breakpoint в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибка второго знака условия при breakpoint в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622910"><A NAME="TC_3_62"></FONT><B><FONT FACE="Arial">Сообщения о синтаксических ошибках</A></A></LI></P>
+</B><P ALIGN="JUSTIFY">В эту группу сообщений входят следующие сообщения:</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">•&#9;# Нет левой скобки после if. Задача снята.</P>
+<P ALIGN="JUSTIFY">См. Строку</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет правой скобки в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. См. синтаксис присвоения в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет ‘;’ в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет ‘;’ после присвоения в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет ‘;’ после двухместной операции в строке</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+</FONT><FONT FACE="Arial"><P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет ‘;’ в объявлении.</P>
+<P ALIGN="JUSTIFY">См. строку</P>
+</FONT><FONT FACE="ARIAL CYR"><P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет ‘(’ после echo. </P>
+<P ALIGN="JUSTIFY">Cм.строку</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет начальных двойных кавычек в echo. </P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет последних двойных кавычек в echo.</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет ‘)’ в строке.</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Нет запятой в echo.</P>
+<P ALIGN="JUSTIFY">Cм. строку</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Нет скобки в sleep. Задача снята.</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибки фигурных скобок. Сброс задачи.</P>
+<P ALIGN="JUSTIFY">См. файл &lt;имя файла&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибки программирования при использовании jal - jr.</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибка в if-else. Задача снята на строке.</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY">•&#9;# Ошибка в строке. Задача снята.</P>
+<P ALIGN="JUSTIFY">&lt; содержимое строки&gt;</P>
+<P ALIGN="JUSTIFY"><LI><A NAME="_Toc499622911"><A NAME="TC_3_63"></FONT><B><FONT FACE="Arial">Сообщения о недостаточности размеров внутренних массивов </A></A></LI></P></OL>
+</OL>
+</OL>
+
+</B><P ALIGN="JUSTIFY">В эту группу входят следующие сообщения:</P>
+<P ALIGN="JUSTIFY">•&#9;# Мал массив меток. Задача снята.</P>
+<P ALIGN="JUSTIFY">•&#9;# Задача снята. Массив переходов с возвратом мал.</P>
+<P ALIGN="JUSTIFY">•&#9;# Мал массив имен вложенных файлов. Задача снята.</P>
+<P ALIGN="JUSTIFY">•&#9;# Массив имен переменных мал. Задача снята.</P>
+<P ALIGN="JUSTIFY">•&#9;# Массив для чтения из целевой ЭВМ мал. Задача снята.</P>
+<P ALIGN="JUSTIFY">Индекс массива=&lt;значение&gt;=zzom=&lt;значение&gt;</P>
+</FONT><B><FONT FACE="Arial" SIZE=4><P ALIGN="CENTER"><A NAME="TC_6_64">Перечень сокращений</A></P>
+</B></FONT><FONT FACE="Arial"><P>НОК – наземный отладочный комплекс</P>
+<P>ОЗУ – оперативное запоминающее устройство</P>
+<P>ОПО – общее программное обеспечение</P>
+<P>ОС – операционная система</P>
+<P>ПДП – прямой доступ в память</P>
+<P>ПЗУ – постоянное запоминающее устройство</P>
+<P>ПО – программное обеспечение</P>
+<P>ПСО – подсистема отладки</P>
+<P>ПЭВМ – персональная электронная вычислительная машина</P>
+<P>ЦВМ – целевая вычислительная машина</P></FONT></BODY>
+</HTML>

@@ -1,0 +1,769 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+#include "editcmd.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// русский resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_RUS)
+#ifdef _WIN32
+LANGUAGE LANG_RUSSIAN, SUBLANG_DEFAULT
+#pragma code_page(1251)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "#include ""editcmd.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#endif\r\n"
+    "#include ""res\\Ldbg.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""         // Standard components\r\n"
+    "#include ""afxprint.rc""       // printing/print preview resources\r\n"
+    "#endif\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_DCONF DIALOG  0, 0, 186, 70
+STYLE DS_SETFONT | DS_3DLOOK | DS_CENTERMOUSE | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Режим работы"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,61,51,50,14
+    CONTROL         "модель",IDC_MOD,"Button",BS_AUTORADIOBUTTON | WS_GROUP,8,11,41,10
+    CONTROL         "машина",IDC_NOMOD,"Button",BS_AUTORADIOBUTTON,8,27,43,10
+    GROUPBOX        "Цель",IDC_STATIC,3,0,54,45
+    GROUPBOX        "Обмены",IDC_STATIC,69,0,112,45
+    CONTROL         "поток",IDC_POTOK,"Button",BS_AUTORADIOBUTTON | WS_GROUP,75,11,35,10
+    CONTROL         "по символу",IDC_SIMV,"Button",BS_AUTORADIOBUTTON,75,27,55,10
+    EDITTEXT        IDC_EDIT,134,27,43,12,ES_AUTOHSCROLL
+END
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 217, 55
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Ldbg"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,13,14,21,20
+    LTEXT           "Dbg101 Version 2",IDC_STATIC,40,10,119,8,SS_NOPREFIX
+    LTEXT           "Copyright (C) 2011",IDC_STATIC,40,25,119,8
+    DEFPUSHBUTTON   "OK",IDOK,178,7,32,14,WS_GROUP
+END
+
+IDD_COMMAND DIALOG  9, 999, 284, 38
+STYLE DS_SETFONT | DS_3DLOOK | WS_CHILD | WS_CAPTION
+CAPTION "Commands "
+FONT 6, "System"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDO,213,21,10,7,NOT WS_VISIBLE
+    COMBOBOX        IDC_COMBO,5,3,273,115,CBS_DROPDOWN | CBS_AUTOHSCROLL | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",IDC_DIR,5,21,46,14
+    PUSHBUTTON      "Stop",IDC_STOP,102,21,45,14,WS_DISABLED
+    PUSHBUTTON      "Breakpoints",IDC_TA,150,21,45,14
+    PUSHBUTTON      "+Line",IDC_LINE,54,21,45,14
+END
+
+IDD_SBP DIALOG  999, 193, 320, 60
+STYLE DS_SETFONT | DS_3DLOOK | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "Breakpoints"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDO,3,1,8,7,NOT WS_VISIBLE
+    PUSHBUTTON      "delete",IDC_DELBP,4,13,40,14
+    PUSHBUTTON      "del. all",IDC_DELALL,4,36,40,14
+    LISTBOX         IDC_COMBP,47,10,271,48,LBS_SORT | LBS_USETABSTOPS | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_RF DIALOGEX 0, 0, 377, 42
+STYLE DS_SETFONT | DS_3DLOOK | DS_CENTER | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "Registers for display"
+FONT 6, "System", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "",IDO,75,27,6,8,NOT WS_VISIBLE
+    EDITTEXT        IDC_ER,5,6,370,14,ES_AUTOHSCROLL,WS_EX_TRANSPARENT
+    DEFPUSHBUTTON   "OK...",IDC_OKR,7,24,50,14
+END
+
+IDD_DR DIALOGEX 0, 0, 100, 44
+STYLE DS_SETFONT | DS_3DLOOK | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_TOOLWINDOW
+CAPTION "Displey registers"
+FONT 8, "System", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "",IDO,0,0,7,6,NOT WS_VISIBLE
+    CONTROL         "List1",IDC_LIST1,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_AUTOARRANGE | LVS_EDITLABELS | NOT WS_VISIBLE | WS_BORDER | WS_TABSTOP,11,5,84,32
+END
+
+IDD_MF DIALOGEX 0, 0, 362, 37
+STYLE DS_SETFONT | DS_3DLOOK | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "Memory for display..."
+FONT 8, "System", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "",IDO,216,21,6,6,NOT WS_VISIBLE
+    EDITTEXT        IDC_EM,3,3,356,12,ES_AUTOHSCROLL,WS_EX_TRANSPARENT
+    DEFPUSHBUTTON   "OK...",IDC_OKM,3,18,50,14
+    PUSHBUTTON      "+Line",IDC_PLM,57,18,50,14
+END
+
+IDD_DISGLOB DIALOGEX 0, 0, 313, 114
+STYLE DS_SETFONT | DS_3DLOOK | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_TOOLWINDOW
+CAPTION "Display globals"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDO,2,26,6,6,NOT WS_VISIBLE
+    DEFPUSHBUTTON   "ok",IDC_BNEW,0,0,28,9
+    PUSHBUTTON      "+line",IDC_NEWLINE,0,9,28,9
+    EDITTEXT        IDC_NEWEDIT,29,2,282,14,ES_AUTOHSCROLL
+    CONTROL         "Hexadecimal data",IDC_HEX,"Button",BS_AUTOCHECKBOX | BS_PUSHLIKE | WS_TABSTOP,0,19,312,10
+END
+
+IDD_DIADMA DIALOG  0, 0, 222, 35
+STYLE DS_SETFONT | DS_3DLOOK | DS_CENTERMOUSE | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "DMA"
+FONT 8, "System"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDO,3,0,9,6,NOT WS_VISIBLE
+    EDITTEXT        IDC_EDITA,6,11,47,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDITD,57,11,62,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "R",IDC_R,123,11,18,14
+    PUSHBUTTON      "W",IDC_W,145,11,18,14
+    PUSHBUTTON      "+R",IDC_PR,167,11,18,14
+    PUSHBUTTON      "+W",IDC_PW,189,11,18,14
+    LTEXT           "adres",IDC_STATIC,17,25,20,8
+    LTEXT           "data",IDC_STATIC,77,25,15,8
+END
+
+IDD_DISLOC DIALOGEX 888, 0, 155, 93
+STYLE DS_SETFONT | DS_3DLOOK | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_TOOLWINDOW
+CAPTION "Display locals"
+FONT 8, "System", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDO,2,2,8,6,NOT WS_VISIBLE
+    LTEXT           "Function",IDC_STATIC,2,5,29,8
+    LTEXT           "File",IDC_STATIC,39,6,13,8
+    EDITTEXT        IDC_EFUN,3,15,34,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EFAIL,39,15,114,12,ES_AUTOHSCROLL
+    CONTROL         "List1",IDC_LLOC,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_AUTOARRANGE | LVS_EDITLABELS | NOT WS_VISIBLE | WS_BORDER | WS_TABSTOP,2,31,151,60
+END
+
+IDD_MULTI DIALOGEX 0, 0, 252, 85
+STYLE DS_SETFONT | DS_3DLOOK | DS_CENTER | WS_POPUP | WS_VISIBLE | WS_THICKFRAME
+EXSTYLE WS_EX_TOOLWINDOW
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,128,67,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,196,67,50,14
+    LISTBOX         IDC_POINTS,2,3,248,58,LBS_USETABSTOPS | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_DIAMEM DIALOGEX 0, 0, 186, 94
+STYLE DS_SETFONT | DS_3DLOOK | DS_CENTER | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_TOOLWINDOW
+CAPTION "Display memory"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    PUSHBUTTON      "OK",IDO,175,0,7,6,NOT WS_VISIBLE
+    DEFPUSHBUTTON   "ok",IDC_BUTOK,1,0,23,12
+    EDITTEXT        IDC_EDITMEM,29,0,153,13,ES_AUTOHSCROLL
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_DCONF, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 63
+    END
+
+    IDD_COMMAND, DIALOG
+    BEGIN
+        LEFTMARGIN, 2
+        RIGHTMARGIN, 282
+        BOTTOMMARGIN, 36
+    END
+
+    IDD_SBP, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 53
+    END
+
+    IDD_RF, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 370
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 35
+    END
+
+    IDD_DISGLOB, DIALOG
+    BEGIN
+        LEFTMARGIN, 2
+        RIGHTMARGIN, 311
+        TOPMARGIN, 26
+        BOTTOMMARGIN, 112
+    END
+
+    IDD_DIADMA, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 215
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 28
+    END
+
+    IDD_DISLOC, DIALOG
+    BEGIN
+        LEFTMARGIN, 2
+        RIGHTMARGIN, 153
+        TOPMARGIN, 2
+        BOTTOMMARGIN, 91
+    END
+
+    IDD_MULTI, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 245
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 78
+    END
+
+    IDD_DIAMEM, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 87
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON                    "res\\Ldbg.ico"
+IDR_LDBGTYPE            ICON                    "res\\LdbgDoc.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDR_MAINFRAME           BITMAP                  "res\\Toolbar.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Toolbar
+//
+
+IDR_MAINFRAME TOOLBAR  16, 15
+BEGIN
+    BUTTON      ID_FILE_NEW
+    BUTTON      ID_FILE_OPEN
+    BUTTON      ID_FILE_SAVE
+    SEPARATOR
+    BUTTON      ID_EDIT_CUT
+    BUTTON      ID_EDIT_COPY
+    BUTTON      ID_EDIT_PASTE
+    SEPARATOR
+    BUTTON      ID_FILE_PRINT
+    BUTTON      IDD_INTER
+    BUTTON      IDD_RESET
+    BUTTON      ID_STOP
+    BUTTON      ID_GO
+    BUTTON      ID_APP_ABOUT
+    BUTTON      ID_CONTEXT_HELP
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MAINFRAME MENU 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N",                ID_FILE_NEW
+        MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
+        MENUITEM "Open For Write...",           ID_OPEN_WRITE
+        MENUITEM SEPARATOR
+        MENUITEM "P&rint Setup...",             ID_FILE_PRINT_SETUP
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File",                 ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                       ID_APP_EXIT
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar",                    ID_VIEW_TOOLBAR
+        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+    END
+    POPUP "Debug"
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "Start Debug",                 ID_STD
+        MENUITEM SEPARATOR
+        MENUITEM "Display registers...",        ID_DR
+        MENUITEM "Display globals...",          ID_DM
+        MENUITEM "Display memory...",           ID_MEM
+        MENUITEM "Display locals...",           ID_DL
+        MENUITEM SEPARATOR
+        MENUITEM "Step                        F11", ID_STEP
+        MENUITEM "Next                        F10 ", ID_NEXT
+        MENUITEM "Run to Cursor   ctrl+F10",    ID_GOCUR
+        MENUITEM "Continue                  F5", ID_CONTIN
+    END
+    POPUP "Tools"
+    BEGIN
+        MENUITEM "DMA...",                      IDD_DMA
+        MENUITEM SEPARATOR
+        MENUITEM "Interrupt",                   IDD_INTER
+        MENUITEM "Reset",                       IDD_RESET
+        MENUITEM SEPARATOR
+        MENUITEM "Stop ",                       ID_STOP
+        MENUITEM "Go",                          ID_GO
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Help Topics",                ID_HELP_FINDER
+        MENUITEM SEPARATOR
+        MENUITEM "&About Ldbg...",              ID_APP_ABOUT
+    END
+END
+
+IDR_LDBGTYPE MENU 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N",                ID_FILE_NEW
+        MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
+        MENUITEM "Open For Write...",           ID_OPEN_WRITE
+        MENUITEM "&Close",                      ID_FILE_CLOSE
+        MENUITEM "&Save\tCtrl+S",               ID_FILE_SAVE
+        MENUITEM "Save &As...",                 ID_FILE_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "&Print...\tCtrl+P",           ID_FILE_PRINT
+        MENUITEM "Print Pre&view",              ID_FILE_PRINT_PREVIEW
+        MENUITEM "P&rint Setup...",             ID_FILE_PRINT_SETUP
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File",                 ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                       ID_APP_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z",               ID_EDIT_UNDO
+        MENUITEM SEPARATOR
+        MENUITEM "&Select All",                 ID_EDIT_SELECT_ALL
+        MENUITEM "Cu&t\tCtrl+X",                ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C",               ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V",              ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Find",                       ID_EDIT_FIND
+        MENUITEM "Find &Next\tF3",              ID_EDIT_REPEAT
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar",                    ID_VIEW_TOOLBAR
+        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+    END
+    POPUP "Debug"
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "Start Debug",                 ID_STD
+        MENUITEM SEPARATOR
+        MENUITEM "Display registers...",        ID_DR
+        MENUITEM "Display globals...",          ID_DM
+        MENUITEM "Display memory...",           ID_MEM
+        MENUITEM "Display locals...",           ID_DL
+        MENUITEM SEPARATOR
+        MENUITEM "Step \tF11",                  ID_STEP
+        MENUITEM "Next\tF10 ",                  ID_NEXT
+        MENUITEM "Run to Cursor\tctrl+F10",     ID_GOCUR
+        MENUITEM "Continue\tF5",                ID_CONTIN
+        MENUITEM SEPARATOR
+        MENUITEM "Break\tAlt+F9",               ID_BR
+        MENUITEM "Tbreak\tAlt+F10",             ID_TBR
+        MENUITEM "Delete\tAlt+F11",             ID_DE
+        MENUITEM "Restore\tAlt+F12",            ID_RES
+    END
+    POPUP "Tools"
+    BEGIN
+        MENUITEM "DMA...",                      IDD_DMA
+        MENUITEM SEPARATOR
+        MENUITEM "Interrupt",                   IDD_INTER
+        MENUITEM "Reset",                       IDD_RESET
+        MENUITEM SEPARATOR
+        MENUITEM "Stop ",                       ID_STOP
+        MENUITEM "Go",                          ID_GO
+    END
+    POPUP "&Window"
+    BEGIN
+        MENUITEM "&New Window",                 ID_WINDOW_NEW
+        MENUITEM "&Cascade",                    ID_WINDOW_CASCADE
+        MENUITEM "&Tile",                       ID_WINDOW_TILE_HORZ
+        MENUITEM "&Arrange Icons",              ID_WINDOW_ARRANGE
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Help Topics",                ID_HELP_FINDER
+        MENUITEM SEPARATOR
+        MENUITEM "&About Ldbg...",              ID_APP_ABOUT
+    END
+END
+
+IDR_EDIT_MENU MENU 
+BEGIN
+    POPUP "Edit Menu"
+    BEGIN
+        MENUITEM "Cu&t\tCtrl+X",                ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C",               ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V",              ID_EDIT_PASTE
+        MENUITEM "&Select All",                 ID_EDIT_SELECT_ALL
+        MENUITEM SEPARATOR
+        MENUITEM "Break",                       ID_BR
+        MENUITEM "Tbreak",                      ID_TBR
+        MENUITEM "Delete",                      ID_DE
+        MENUITEM SEPARATOR
+        MENUITEM "Run to Cursor",               ID_GOCUR
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDR_MAINFRAME ACCELERATORS 
+BEGIN
+    "C",            ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    "N",            ID_FILE_NEW,            VIRTKEY, CONTROL, NOINVERT
+    "O",            ID_FILE_OPEN,           VIRTKEY, CONTROL, NOINVERT
+    "P",            ID_FILE_PRINT,          VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL, NOINVERT
+    "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL, NOINVERT
+    VK_BACK,        ID_EDIT_UNDO,           VIRTKEY, ALT, NOINVERT
+    VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
+    VK_F1,          ID_HELP,                VIRTKEY, NOINVERT
+    VK_F1,          ID_CONTEXT_HELP,        VIRTKEY, SHIFT, NOINVERT
+    VK_F10,         ID_NEXT_AC,             VIRTKEY, NOINVERT
+    VK_F10,         ID_GOCURAC,             VIRTKEY, CONTROL, NOINVERT
+    VK_F10,         ID_TBR,                 VIRTKEY, ALT, NOINVERT
+    VK_F11,         ID_STEP_AC,             VIRTKEY, NOINVERT
+    VK_F11,         ID_DE,                  VIRTKEY, ALT, NOINVERT
+    VK_F12,         ID_RES,                 VIRTKEY, ALT, NOINVERT
+    VK_F5,          ID_CONTIN,              VIRTKEY, NOINVERT
+    VK_F6,          ID_NEXT_PANE,           VIRTKEY, NOINVERT
+    VK_F6,          ID_PREV_PANE,           VIRTKEY, SHIFT, NOINVERT
+    VK_F9,          ID_BR,                  VIRTKEY, ALT, NOINVERT
+    VK_INSERT,      ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT,      ID_EDIT_PASTE,          VIRTKEY, SHIFT, NOINVERT
+    "X",            ID_EDIT_CUT,            VIRTKEY, CONTROL, NOINVERT
+    "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL, NOINVERT
+END
+
+IDR_DIALOG_ACCEL ACCELERATORS 
+BEGIN
+    "C",            ID_D_COPY,              VIRTKEY, CONTROL, NOINVERT
+    "V",            ID_D_PASTE,             VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE,      ID_D_CUT,               VIRTKEY, SHIFT, NOINVERT
+    VK_INSERT,      ID_D_COPY,              VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT,      ID_D_PASTE,             VIRTKEY, SHIFT, NOINVERT
+    "X",            ID_D_CUT,               VIRTKEY, CONTROL, NOINVERT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 3,1,0,0
+ PRODUCTVERSION 3,0,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "KIA_FPO"
+            VALUE "FileVersion", "3, 1, 0, 0"
+            VALUE "InternalName", "dbg101"
+            VALUE "LegalCopyright", "Copyright (C) 2011"
+            VALUE "OriginalFilename", "dbg101.EXE"
+            VALUE "ProductName", "dbg Application"
+            VALUE "ProductVersion", "3, 0, 0, 0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_COMMAND DLGINIT
+BEGIN
+    IDC_COMBO, 0x403, 1, 0
+"\000" 
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDR_MAINFRAME           "Отладчик ЦБК"
+    IDR_LDBGTYPE            "\nLdbg\nLdbg\n\n\nLdbg.Document\nLdbg Document"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_APP_TITLE       "Отладчик ЦБК"
+    AFX_IDS_IDLEMESSAGE     "For Help, press F1"
+    AFX_IDS_HELPMODEMESSAGE "Select an object on which to get Help"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_INDICATOR_EXT        "EXT"
+    ID_INDICATOR_CAPS       "CAP"
+    ID_INDICATOR_NUM        "NUM"
+    ID_INDICATOR_SCRL       "SCRL"
+    ID_INDICATOR_OVR        "OVR"
+    ID_INDICATOR_REC        "REC"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_EDIT_INDICATOR_COL   "                   "
+    ID_EDIT_INDICATOR_READ  "Read"
+    ID_EDIT_INDICATOR_CRLF  "                "
+    ID_EDIT_INDICATOR_POSITION "                          "
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_NEW             "Create a new document\nNew"
+    ID_FILE_OPEN            "Open an existing document\nOpen"
+    ID_FILE_CLOSE           "Close the active document\nClose"
+    ID_FILE_SAVE            "Save the active document\nSave"
+    ID_FILE_SAVE_AS         "Save the active document with a new name\nSave As"
+    ID_FILE_PAGE_SETUP      "Change the printing options\nPage Setup"
+    ID_FILE_PRINT_SETUP     "Change the printer and printing options\nPrint Setup"
+    ID_FILE_PRINT           "Print the active document\nPrint"
+    ID_FILE_PRINT_PREVIEW   "Display full pages\nPrint Preview"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_APP_ABOUT            "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT             "Quit the application; prompts to save documents\nExit"
+    ID_HELP_INDEX           "Opens Help\nHelp Topics"
+    ID_HELP_FINDER          "List Help topics\nHelp Topics"
+    ID_HELP_USING           "Display instructions about how to use help\nHelp"
+    ID_CONTEXT_HELP         "Display help for clicked on buttons, menus and windows\nHelp"
+    ID_HELP                 "Display help for current task or command\nHelp"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_MRU_FILE1       "Open this document"
+    ID_FILE_MRU_FILE2       "Open this document"
+    ID_FILE_MRU_FILE3       "Open this document"
+    ID_FILE_MRU_FILE4       "Open this document"
+    ID_FILE_MRU_FILE5       "Open this document"
+    ID_FILE_MRU_FILE6       "Open this document"
+    ID_FILE_MRU_FILE7       "Open this document"
+    ID_FILE_MRU_FILE8       "Open this document"
+    ID_FILE_MRU_FILE9       "Open this document"
+    ID_FILE_MRU_FILE10      "Open this document"
+    ID_FILE_MRU_FILE11      "Open this document"
+    ID_FILE_MRU_FILE12      "Open this document"
+    ID_FILE_MRU_FILE13      "Open this document"
+    ID_FILE_MRU_FILE14      "Open this document"
+    ID_FILE_MRU_FILE15      "Open this document"
+    ID_FILE_MRU_FILE16      "Open this document"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_NEXT_PANE            "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE            "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_WINDOW_NEW           "Open another window for the active document\nNew Window"
+    ID_WINDOW_ARRANGE       "Arrange icons at the bottom of the window\nArrange Icons"
+    ID_WINDOW_CASCADE       "Arrange windows so they overlap\nCascade Windows"
+    ID_WINDOW_TILE_HORZ     "Arrange windows as non-overlapping tiles\nTile Windows"
+    ID_WINDOW_TILE_VERT     "Arrange windows as non-overlapping tiles\nTile Windows"
+    ID_WINDOW_SPLIT         "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_EDIT_CLEAR           "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL       "Erase everything\nErase All"
+    ID_EDIT_COPY            "Copy the selection and put it on the Clipboard\nCopy"
+    ID_EDIT_CUT             "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND            "Find the specified text\nFind"
+    ID_EDIT_PASTE           "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT          "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE         "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL      "Select the entire document\nSelect All"
+    ID_EDIT_UNDO            "Undo the last action\nUndo"
+    ID_EDIT_REDO            "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_TOOLBAR         "Show or hide the toolbar\nToggle ToolBar"
+    ID_VIEW_STATUS_BAR      "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCSIZE          "Change the window size"
+    AFX_IDS_SCMOVE          "Change the window position"
+    AFX_IDS_SCMINIMIZE      "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE      "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW    "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW    "Switch to the previous document window"
+    AFX_IDS_SCCLOSE         "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCRESTORE       "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST      "Activate Task List"
+    AFX_IDS_MDICHILD        "Activate this window"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_PREVIEW_CLOSE   "Close print preview mode\nCancel Preview"
+END
+
+STRINGTABLE 
+BEGIN
+    IDD_RESET               "Reset\nReset"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_INTER                "Interrupt\nInterrupt"
+    IDD_INTER               "Interrupt\nInterrupt"
+    ID_STOP                 "Stop\nStop"
+    ID_GO                   "Go\nGo"
+END
+
+#endif    // русский resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#endif
+#include "res\Ldbg.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"         // Standard components
+#include "afxprint.rc"       // printing/print preview resources
+#endif
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

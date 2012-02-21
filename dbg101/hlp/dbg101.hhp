@@ -1,0 +1,15 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=dbg101.chm
+Default topic=Rop_00074_34.htm
+Display compile progress=No
+Index file=dbg101
+Language=0x419 Русский
+Title=dbg101
+
+
+[FILES]
+Rop_00074_34.htm
+
+[INFOTYPES]
+

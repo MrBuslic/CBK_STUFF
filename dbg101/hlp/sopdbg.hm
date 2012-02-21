@@ -1,0 +1,60 @@
+// MAKEHELP.BAT generated Help Map file.  Used by SOPDBG.HPJ. 
+ 
+// Commands (ID_* and IDM_*) 
+HID_GOCURAC                             0x17FE9
+HID_TARGET                              0x18003
+HID_LOAD                                0x18004
+HID_CMD                                 0x18006
+HID_CONF                                0x18007
+HID_CRMOD                               0x18008
+HID_STD                                 0x18009
+HID_DR                                  0x1800B
+HID_DM                                  0x1800C
+HID_DL                                  0x18010
+HID_OPEN_WRITE                          0x18011
+HID_STEP                                0x18012
+HID_STEP_AC                             0x18013
+HID_NEXT                                0x18014
+HID_NEXT_AC                             0x18015
+HID_GOCUR                               0x18016
+HID_INTER                               0x18018
+HID_STOP                                0x1801B
+HID_GO                                  0x1801C
+HID_CONTIN                              0x18020
+HID_MEM                                 0x18021
+HID_D_COPY                              0x18022
+HID_D_PASTE                             0x18023
+HID_D_CUT                               0x18024
+HID_BR                                  0x18080
+HID_TBR                                 0x18081
+HID_DE                                  0x18083
+HID_RES                                 0x18084
+ 
+// Prompts (IDP_*) 
+ 
+// Resources (IDR_*) 
+HIDR_MAINFRAME                          0x20080
+HIDR_LDBGTYPE                           0x20081
+HIDR_DIALOG_ACCEL                       0x20094
+HIDR_EDIT_MENU                          0x20096
+ 
+// Dialogs (IDD_*) 
+HIDD_ABOUTBOX                           0x20064
+HIDD_DCONF                              0x20082
+HIDD_DIALOG1                            0x20083
+HIDD_COMMAND                            0x20084
+HIDD_SBP                                0x20086
+HIDD_RF                                 0x20087
+HIDD_DR                                 0x20088
+HIDD_MF                                 0x2008C
+HIDD_DISMEM                             0x2008D
+HIDD_DISGLOB                            0x2008E
+HIDD_DIADMA                             0x2008F
+HIDD_DISLOC                             0x20091
+HIDD_MULTI                              0x20092
+HIDD_DIAMEM                             0x20093
+HIDD_DMA                                0x2800D
+HIDD_RESET                              0x2800E
+HIDD_INTER                              0x2801A
+ 
+// Frame Controls (IDW_*) 

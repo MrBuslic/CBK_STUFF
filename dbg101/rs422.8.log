@@ -1,0 +1,8 @@
+Init: device ID = VXI0::8::INSTR
+Clear queue request
+VM switch request: 0->1
+Change speed request to 9600, cur VM=1
+ - VM switch done!
+TX<< 0x22 
+WARNING: 1 bytes requested, only 0 avaliable in Rx queue
+RX>> 0x0 
