@@ -175,7 +175,7 @@ USHORT pw27_tech_on = 0;
 ///////
 void pw27(UINT MapSby) // сброс по общему питанию ЦБК
 {
-	prmdier("+++++ pw27");
+	//prmdier("+++++ pw27");
 	if(MapSby == -1) return;
 
 	if (!VisaWrapper::Instance().IsValid())
@@ -328,7 +328,7 @@ static USHORT St_Reg_MKS3[3][3];
 //////
 void pwCtr(UINT MapSby)
 {
-	prmdier("+++++ pwCtr");
+	//prmdier("+++++ pwCtr");
 	if(MapSby == -1)
 		return;
 	if (!VisaWrapper::Instance().IsValid())
@@ -1150,7 +1150,7 @@ static void Send_Int_MVU(UINT len_ns, UINT per_sig, UINT amp, USHORT kol);
 
 void imPut_on(UINT MapSby, UINT Lin, UINT L,UINT k,UINT U, UINT Cnt)
 {
-	prmdier(">>>>> imPut_on");
+	//prmdier(">>>>> imPut_on");
 	if(Lin == -1) return ;
 	if(!MapSby) return;
 	CString tmp;
@@ -1464,38 +1464,38 @@ void Catch_Set(BOOL p, BOOL t, BOOL w, BOOL r, UINT adr)
 	//prmdier("+++++ Catch_Set");
 	////////////////
 	aau.dat_reg = 0;
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		RRec2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	////////////////
 	aau.dat_reg = 0xFFFFFFF3;
 	/////////
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		REvnt,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	//////////
 	UINT data = 0x88;
 	aau.dat_reg = data;
 	//////////////////
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		RAcW2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	/////
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		RAcR2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	//////////////////
 
 	if(t){ data = data & 0xFFFFFFF7; data = data | 0x4;}
@@ -1505,33 +1505,33 @@ void Catch_Set(BOOL p, BOOL t, BOOL w, BOOL r, UINT adr)
 	if(w)
 	{
 		w=1;
-		Pko(WREG,
+		CHECK_PKO(Pko(WREG,
 			OU,	//	номер ОУ
 			RAcW2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 			4,	//	кол-во информационных байт, либо команда
 			aau.buf	//	указатель на буфер обмена
-			);
+			), 4);
 	}
 	////
 	if(r)
 	{
 		r=1;
-		Pko(WREG,
+		CHECK_PKO(Pko(WREG,
 			OU,	//	номер ОУ
 			RAcR2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 			4,	//	кол-во информационных байт, либо команда
 			aau.buf	//	указатель на буфер обмена
-			);
+			), 4);
 	}
 	/////
 	adr = adr & 0xFFFFFFFC;
 	aau.dat_reg = (adr | (w<<1) | r);
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		RRec2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 
 
 }
@@ -1541,12 +1541,12 @@ int Catch_Get()
 	//prmdier("+++++ Catch_Get");
 	aau.dat_reg = 0;
 	/////////
-	Pko(RREG,
+	CHECK_PKO(Pko(RREG,
 		OU,	//	номер ОУ
 		REvnt,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	aau.dat_reg = (aau.dat_reg>>2) & 0x3;
 	switch(aau.dat_reg)
 	{
@@ -1562,37 +1562,37 @@ void Catch_off()
 {
 	//prmdier("+++++ Catch_off");
 	aau.dat_reg = 0;
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		RRec2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	///////////////////////
 	aau.dat_reg = 0x88;
 	//////////////////
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		RAcW2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	/////
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		RAcR2,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	///////////////////////
 	aau.dat_reg = 0xFFFFFFF3;
 	/////////
-	Pko(WREG,
+	CHECK_PKO(Pko(WREG,
 		OU,	//	номер ОУ
 		REvnt,	//	либо номер регистра,либо адрес в ЗУ,скорость
 		4,	//	кол-во информационных байт, либо команда
 		aau.buf	//	указатель на буфер обмена
-		);
+		), 4);
 	//////////
 }
 ///////////////////////
@@ -2174,7 +2174,7 @@ double Get_Curr_P()
 ///////////////////////
 void hold(UINT MapSby)
 {
-	prmdier("+++++ hold");
+	//prmdier("+++++ hold");
 	if (!VisaWrapper::Instance().IsValid())
 	{
 		prmdi("# Ошибка инициализации устройств VISA, выполнение невозможно");
@@ -2296,24 +2296,24 @@ void pkoGet(int n_reg, UINT* data)
 
 	switch(n_reg)
 	{
-	case RD:    {Pko(RREG, OU, RD,     4, aau.buf); data[RD]     = aau.dat_reg; if(!fl_All) break;}
-	case RA:    {Pko(RREG, OU, RA,     4, aau.buf); data[RA]     = aau.dat_reg; if(!fl_All) break;}
-	case RRate: {Pko(RREG, OU, RRate,  4, aau.buf); data[RRate]  = aau.dat_reg; if(!fl_All) break;}
-	case REvnt: {Pko(RREG, OU, REvnt,  4, aau.buf); data[REvnt]  = aau.dat_reg; if(!fl_All) break;}
-	case RReset:{Pko(RREG, OU, RReset, 4, aau.buf); data[RReset] = aau.dat_reg; if(!fl_All) break;}
-	case RBEV:  {Pko(RREG, OU, RBEV,   4, aau.buf); data[RReset] = aau.dat_reg; if(!fl_All) break;}
-	case RRec:  {Pko(RREG, OU, RRec,   4, aau.buf); data[RRec]   = aau.dat_reg; if(!fl_All) break;}
-	case RAcR:  {Pko(RREG, OU, RAcR,   4, aau.buf); data[RAcR]   = aau.dat_reg; if(!fl_All) break;}
-	case RAcW:  {Pko(RREG, OU, RAcW,   4, aau.buf); data[RAcW]   = aau.dat_reg; if(!fl_All) break;}
-	case RAcCh: {Pko(RREG, OU, RAcCh,  4, aau.buf); data[RAcCh]  = aau.dat_reg; if(!fl_All) break;}
-	case RTmrD: {Pko(RREG, OU, RTmrD,  4, aau.buf); data[RTmrD]  = aau.dat_reg; if(!fl_All) break;}
-	case RRecD: {Pko(RREG, OU, RRecD,  4, aau.buf); data[RRecD]  = aau.dat_reg; if(!fl_All) break;}
-	case RRec2: {Pko(RREG, OU, RRec2,  4, aau.buf); data[RRec2]  = aau.dat_reg; if(!fl_All) break;}
-	case RAcR2: {Pko(RREG, OU, RAcR2,  4, aau.buf); data[RAcR2]  = aau.dat_reg; if(!fl_All) break;}
-	case RAcW2: {Pko(RREG, OU, RAcW2,  4, aau.buf); data[RAcW2]  = aau.dat_reg; if(!fl_All) break;}
-	case RAcRD: {Pko(RREG, OU, RAcRD,  4, aau.buf); data[RAcRD]  = aau.dat_reg; if(!fl_All) break;}
-	case RAcWD: {Pko(RREG, OU, RAcWD,  4, aau.buf); data[RAcWD]  = aau.dat_reg; if(!fl_All) break;}
-	case RAcTD: {Pko(RREG, OU, RAcTD,  4, aau.buf); data[RAcTD]  = aau.dat_reg; if(!fl_All) break;}
+	case RD:    {CHECK_PKO(Pko(RREG, OU, RD,     4, aau.buf), 4); data[RD]     = aau.dat_reg; if(!fl_All) break;}
+	case RA:    {CHECK_PKO(Pko(RREG, OU, RA,     4, aau.buf), 4); data[RA]     = aau.dat_reg; if(!fl_All) break;}
+	case RRate: {CHECK_PKO(Pko(RREG, OU, RRate,  4, aau.buf), 4); data[RRate]  = aau.dat_reg; if(!fl_All) break;}
+	case REvnt: {CHECK_PKO(Pko(RREG, OU, REvnt,  4, aau.buf), 4); data[REvnt]  = aau.dat_reg; if(!fl_All) break;}
+	case RReset:{CHECK_PKO(Pko(RREG, OU, RReset, 4, aau.buf), 4); data[RReset] = aau.dat_reg; if(!fl_All) break;}
+	case RBEV:  {CHECK_PKO(Pko(RREG, OU, RBEV,   4, aau.buf), 4); data[RReset] = aau.dat_reg; if(!fl_All) break;}
+	case RRec:  {CHECK_PKO(Pko(RREG, OU, RRec,   4, aau.buf), 4); data[RRec]   = aau.dat_reg; if(!fl_All) break;}
+	case RAcR:  {CHECK_PKO(Pko(RREG, OU, RAcR,   4, aau.buf), 4); data[RAcR]   = aau.dat_reg; if(!fl_All) break;}
+	case RAcW:  {CHECK_PKO(Pko(RREG, OU, RAcW,   4, aau.buf), 4); data[RAcW]   = aau.dat_reg; if(!fl_All) break;}
+	case RAcCh: {CHECK_PKO(Pko(RREG, OU, RAcCh,  4, aau.buf), 4); data[RAcCh]  = aau.dat_reg; if(!fl_All) break;}
+	case RTmrD: {CHECK_PKO(Pko(RREG, OU, RTmrD,  4, aau.buf), 4); data[RTmrD]  = aau.dat_reg; if(!fl_All) break;}
+	case RRecD: {CHECK_PKO(Pko(RREG, OU, RRecD,  4, aau.buf), 4); data[RRecD]  = aau.dat_reg; if(!fl_All) break;}
+	case RRec2: {CHECK_PKO(Pko(RREG, OU, RRec2,  4, aau.buf), 4); data[RRec2]  = aau.dat_reg; if(!fl_All) break;}
+	case RAcR2: {CHECK_PKO(Pko(RREG, OU, RAcR2,  4, aau.buf), 4); data[RAcR2]  = aau.dat_reg; if(!fl_All) break;}
+	case RAcW2: {CHECK_PKO(Pko(RREG, OU, RAcW2,  4, aau.buf), 4); data[RAcW2]  = aau.dat_reg; if(!fl_All) break;}
+	case RAcRD: {CHECK_PKO(Pko(RREG, OU, RAcRD,  4, aau.buf), 4); data[RAcRD]  = aau.dat_reg; if(!fl_All) break;}
+	case RAcWD: {CHECK_PKO(Pko(RREG, OU, RAcWD,  4, aau.buf), 4); data[RAcWD]  = aau.dat_reg; if(!fl_All) break;}
+	case RAcTD: {CHECK_PKO(Pko(RREG, OU, RAcTD,  4, aau.buf), 4); data[RAcTD]  = aau.dat_reg; if(!fl_All) break;}
 	};
 	if(!fl_All)	data[0] = aau.dat_reg;
 }

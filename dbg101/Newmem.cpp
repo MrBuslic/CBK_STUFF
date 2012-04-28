@@ -334,12 +334,12 @@ LRESULT CNewmem::OnDis(WPARAM ,LPARAM )
 		case 'c':
 			d.w[0]=0;
 
-		Pko(RMEMP,
+		CHECK_PKO(Pko(RMEMP,
 		OU,
 		 mem[item.iItem].adr,
 		1,	
 		&d.ch[0]	
-		);
+		), 1);
 	mem[item.iItem].dat_new=d.w[0];
 	if(mem[item.iItem].tip=='u') s2.Format("%u",d.ch[0]);
 	if(mem[item.iItem].tip=='d') s2.Format("%d",d.ch[0]);
@@ -366,12 +366,12 @@ LRESULT CNewmem::OnDis(WPARAM ,LPARAM )
 		case 'h':
 
 			d.w[0]=0;
-		Pko(RMEMP,
+		CHECK_PKO(Pko(RMEMP,
 		OU,
 		 mem[item.iItem].adr,
 		2,	
 		&d.ch[0]	
-		);
+		), 2);
 	mem[item.iItem].dat_new=d.w[0];
 	if(mem[item.iItem].tip=='u') s2.Format("%u",d.h);
 	if(mem[item.iItem].tip=='d') s2.Format("%d",d.h);
@@ -398,12 +398,12 @@ LRESULT CNewmem::OnDis(WPARAM ,LPARAM )
 		case 'w':
 
 			d.w[0]=0;
-		Pko(RMEMP,
+		CHECK_PKO(Pko(RMEMP,
 		OU,
 		 mem[item.iItem].adr,
 		4,	
 		&d.ch[0]	
-		);
+		), 4);
 	mem[item.iItem].dat_new=d.w[0];
 	if(mem[item.iItem].tip=='u') s2.Format("%u",d.w[0]);
 	if(mem[item.iItem].tip=='d') s2.Format("%d",d.w[0]);
@@ -430,12 +430,12 @@ LRESULT CNewmem::OnDis(WPARAM ,LPARAM )
 		case 'f':
 
 			d.w[0]=0;
-		Pko(RMEMP,
+		CHECK_PKO(Pko(RMEMP,
 		OU,
 		 mem[item.iItem].adr,
 		4,	
 		&d.ch[0]	
-		);
+		), 4);
 	mem[item.iItem].dat_new=d.w[0];
 	s2.Format("%e",d.f);
 	s3=" ";
@@ -460,12 +460,12 @@ LRESULT CNewmem::OnDis(WPARAM ,LPARAM )
 		case 'g':
 
 			d.w[0]=0;
-		Pko(RMEMP,
+		CHECK_PKO(Pko(RMEMP,
 		OU,
 		 mem[item.iItem].adr,
 		8,	
 		&d.ch[0]	
-		);
+		), 8);
 	mem[item.iItem].dat_new=d.w[0];
 	s2.Format("%.18g",d.g);
 	s3=" ";
@@ -543,59 +543,59 @@ LRESULT CNewmem::OnDif(WPARAM ,LPARAM )
 	if(mem[a].tip=='f')
 	{
 	d.f=(float)atof(s);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adr,
 		4,	
 		&d.ch[0]	
-		);
+		), 4);
 	}
 
 	if(mem[a].tip=='g')
 	{
 			d.d=dfpere(s);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adr,
 		8,	
 		&d.ch[0]	
-		);
+		), 8);
 	}
 
 	if((mem[a].tip!='g')&&(mem[a].tip!='f'))
 	{
 		d.w=fpere(s);
 		if(mem[a].len=='c')
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adr,
 		1,	
 		&d.ch[0]	
-		);
+		), 1);
 
 		if(mem[a].len=='h')
 		{
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adr,
 		2,	
 		&d.ch[0]	
-		);
-		Pko(WMEMPSET,
+		), 2);
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adr,
 		2,	
 		&d.ch[0]	
-		);
+		), 2);
 		}
 		if(mem[a].len=='w')
 		{
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adr,
 		4,	
 		&d.ch[0]	
-		);
+		), 4);
 		}
 	}
 

@@ -101,6 +101,7 @@ BOOL CLdbgView::PreCreateWindow(CREATESTRUCT& cs)
 #ifdef _DEBUG
 void CLdbgView::AssertValid() const
 {
+	//return; // FIXME!
 	CCrystalEditView::AssertValid();
 }
 

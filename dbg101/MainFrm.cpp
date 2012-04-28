@@ -73,10 +73,10 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND(ID_BR, OnBrea)
 	//}}AFX_MSG_MAP
 	// Global help commands
-	ON_COMMAND(ID_HELP_FINDER, CMDIFrameWnd::OnHelpFinder)
-	ON_COMMAND(ID_HELP, CMDIFrameWnd::OnHelp)
-	ON_COMMAND(ID_CONTEXT_HELP, CMDIFrameWnd::OnContextHelp)
-	ON_COMMAND(ID_DEFAULT_HELP, CMDIFrameWnd::OnHelpFinder)
+	//ON_COMMAND(ID_HELP_FINDER, CMDIFrameWnd::OnHelpFinder)
+	//ON_COMMAND(ID_HELP, CMDIFrameWnd::OnHelp)
+	//ON_COMMAND(ID_CONTEXT_HELP, CMDIFrameWnd::OnContextHelp)
+	//ON_COMMAND(ID_DEFAULT_HELP, CMDIFrameWnd::OnHelpFinder)
 END_MESSAGE_MAP()
 
 static UINT indicators[] =
@@ -161,6 +161,7 @@ void CMainFrame::Dump(CDumpContext& dc) const
 
 #endif //_DEBUG
 
+#include <memory>
 /////////////////////////////////////////////////////////////////////////////
 // CMainFrame message handlers
 int prn=0;
@@ -192,6 +193,14 @@ LRESULT CMainFrame::Onprmdi(WPARAM ,LPARAM )
 	int lnCnt = pV->GetLineCount();
 	int lnLen = pV->m_pTextBuffer->GetLineLength(lnCnt-1);
 
+	//wchar_t* temp_buf = reinterpret_cast<wchar_t*>(strmdi.GetBuffer());
+	//int buf_len = wcslen(temp_buf);
+	//std::auto_ptr<char> s_buf = std::auto_ptr<char>(new char[buf_len + 1]);
+
+	//::MultiByteToWideChar(1251, MB_COMPOSITE,	strmdi.GetBuffer(), strmdi.GetLength(), temp_buf, strmdi.GetLength());
+	//wcstombs(s_buf.get(), temp_buf, buf_len);
+	//swprintf(temp_buf, L"%S", );
+	//pV->m_pTextBuffer->InsertText(pV,lnCnt-1,lnLen ,s_buf.get() /*temp_buf*/, y, x, CE_ACTION_PASTE); //	[JRT]
 	pV->m_pTextBuffer->InsertText(pV,lnCnt-1,lnLen , strmdi, y, x, CE_ACTION_PASTE); //	[JRT]
 	CPoint ptCursorPos(0,y);
 	pV->m_pTextBuffer->SetModified(TRUE);

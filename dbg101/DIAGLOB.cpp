@@ -425,12 +425,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 3:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,
 		 adrt,
 		4,	
 		&d.ch[0]
-		);
+		), 4);
 
 		otl.Format("%s",TabNamegl[it]);
 		s1=otl;
@@ -468,12 +468,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 11:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,	
 		 adrt,
 		1,
 		&d.ch[0]
-		);
+		), 1);
 	otl.Format("%s",TabNamegl[it]); s1=otl;
 	if(dx==0) otl.Format("%u",d.ch[0]);else otl.Format("0x%02X",d.ch[0]);
 	s2=otl; s3=" ";
@@ -508,12 +508,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 5:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,	
 		 adrt,
 		4,	
 		&d.ch[0]
-		);
+		), 4);
 
 	otl.Format("%s",TabNamegl[it]); s1=otl;
 	if(TabDatgl[it].shift) 	s2.Format("0x%08X",d.w[0]);
@@ -549,12 +549,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 6:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,
 		 adrt,	
 		8,	
 		&d.ch[0]
-		);
+		), 8);
 	sprintf(otl.GetBuffer(512),"%s"
 		,TabNamegl[it]);otl.ReleaseBuffer(-1);s1=otl;
 	if(dx==0){sprintf(otl.GetBuffer(512),"%I64d"
@@ -593,12 +593,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 7:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,
 		 adrt,
 		8,	
 		&d.ch[0]
-		);
+		), 8);
 
 			sprintf(s1.GetBuffer(512),"%s"
 		,TabNamegl[it]);
@@ -643,12 +643,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 8:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,
 		 adrt,	
 		2,	
 		&d.ch[0]
-		);
+		), 2);
 
 			s1.Format("%s"
 		,TabNamegl[it]);
@@ -688,12 +688,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 9:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,	
 		 adrt,
 		2,	
 		&d.ch[0]
-		);
+		), 2);
 
 			s1.Format("%s",TabNamegl[it]);
 			if(dx==0) s2.Format("%u",d.h);
@@ -728,12 +728,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 10:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,
 		 adrt,
 		1,	
 		&d.ch[0]	
-		);
+		), 1);
 	s1.Format("%s",(char)d.ch[0]);
 	if (dx==0) s2.Format("%d",(char)d.ch[0]);
 	else  s2.Format("0x%02X",(char)d.ch[0]);
@@ -768,12 +768,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 16:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,	
 		 adrt,
 		4,	
 		&d.ch[0]
-		);
+		),4);
 
 			s1.Format("%s",TabNamegl[it]);
 	s2.Format("%e",d.f);s3=" ";
@@ -809,12 +809,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 18:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,
 		 adrt,
 		8,	
 		&d.ch[0]
-		);
+		), 8);
 
 			s1.Format("%s"
 				,TabNamegl[it]);
@@ -849,12 +849,12 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 		case 19:
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,
 		 adrt,
 		4,	
 		&d.ch[0]
-		);
+		), 4);
 
 			s1.Format("%s",TabNamegl[it]);
 			s2.Format("%08X",d.w);s3=" ";
@@ -888,20 +888,20 @@ int	CDIAGLOB::OnTypeCtrb(UINT adr,Srom* p1,char* p2,int nom,UINT tip)
 			int dat19;
 			adrt=adr+TabDatgl[it].offset;
 			s4.Format("%08X",adrt);
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,
 		 adrt,
 		4,	
 		&d.ch[0]
-		);
+		), 4);
 			dat19=d.w[0];
 			adrt=adrt+4;
-		 Pko(RMEMP,
+		 CHECK_PKO(Pko(RMEMP,
 		OU,	
 		 adrt,
 		4,	
 		&d.ch[0]	
-		);
+		), 4);
 			s1.Format("%s"
 				,TabNamegl[it]);
 			s2.Format("%d	%d"
@@ -1253,7 +1253,7 @@ void	CDIAGLOB::OnTypeSetCtrb(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip
 			dat2=dat2^0xFFFFFFFF;
 			dat=ReadWord(adrt); 
 			dat=dat&dat2;dat=dat|dat1;
-				WdatAdr(adrt,dat);
+				CHECK_MEMOP(WdatAdr(adrt,dat));
 
 			break;
 
@@ -1261,80 +1261,80 @@ void	CDIAGLOB::OnTypeSetCtrb(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip
 		case 3:
 			adrt=adr+TabDatgl[it].offset;
 			dat=(int)fpere(str);
-			WdatAdr(adrt,dat);
+			CHECK_MEMOP(WdatAdr(adrt,dat));
 			break;
 
 		case 2:
 		case 11:
 			adrt=adr+TabDatgl[it].offset;
 			d.ch[0]=(UCHAR)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,	
 		1,
 		&d.ch[0]
-		);
+		), 1);
 			break;
 
 		case 4:
 		case 5:
 			adrt=adr+TabDatgl[it].offset;
 			dat=(UINT)fpere(str);
-			WdatAdr(adrt,dat);
+			CHECK_MEMOP(WdatAdr(adrt,dat));
 			break;
 
 			
 		case 6:
 			adrt=adr+TabDatgl[it].offset;
 			d.g=(LONGLONG)dfpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,	
 		 adrt,
 		8,	
 		&d.ch[0]
-		);
+		), 8);
 			break;
 		
 		case 7:
 			adrt=adr+TabDatgl[it].offset;
 			d.g=(LONGLONG)dfpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		8,	
 		&d.ch[0]	
-		);
+		), 8);
 			break;
 		
 		case 8:
 			adrt=adr+TabDatgl[it].offset;
 			d.h=(short)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		2,	
 		&d.ch[0]	
-		);
+		), 2);
 			break;
 		case 9:
 			adrt=adr+TabDatgl[it].offset;
 			d.h=(USHORT)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		2,	
 		&d.ch[0]
-		);
+		), 2);
 			break;
 		case 10:
 			adrt=adr+TabDatgl[it].offset;
 			d.ch[0]=(char)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		1,	
 		&d.ch[0]
-		);
+		), 1);
 
 			break;
 
@@ -1342,12 +1342,12 @@ void	CDIAGLOB::OnTypeSetCtrb(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip
 		case 16:
 			adrt=adr+TabDatgl[it].offset;
 			d.f=(float)atof(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		4,	
 		&d.ch[0]	
-		);
+		), 4);
 			break;
 		
 		case 13:
@@ -1356,23 +1356,23 @@ void	CDIAGLOB::OnTypeSetCtrb(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip
 		case 18:
 			adrt=adr+TabDatgl[it].offset;
 			d.d=dfpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		8,	
 		&d.ch[0]
-		);
+		), 8);
 			break;
 		
 		case 19:
 			adrt=adr+TabDatgl[it].offset;
 			d.w=fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,	
 		 adrt,
 		4,	
 		&d.ch[0]
-		);
+		), 4);
 			break;
 
 		default:

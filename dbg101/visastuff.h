@@ -112,10 +112,14 @@ public:
 	}
 	
 	~MBaseModule();
+	void HWAutoDetect();
+	bool InitModule(int slot);
 private:	
 	std::string m_Addr;
 	static const int MAX_MEZONINS = 8;
+	
 	MBaseModule(std::string addr);
+
 	ViSession sess;
 	MDSDev* s_pMDS;
 	MFSKDev* s_pMFSK;

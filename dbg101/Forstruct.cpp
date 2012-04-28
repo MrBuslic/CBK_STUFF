@@ -423,7 +423,7 @@ void	OnTypeSet(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip)
 			dat2=dat2^0xFFFFFFFF;
 			dat=ReadWord(adrt); 
 			dat=dat&dat2;dat=dat|dat1;
-				WdatAdr(adrt,dat);
+				CHECK_MEMOP(WdatAdr(adrt,dat));
 
 			break;
 
@@ -431,19 +431,19 @@ void	OnTypeSet(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip)
 		case 3:
 			adrt=adr+TabDat[it].offset;
 			dat=(int)fpere(str);
-			WdatAdr(adrt,dat);
+			CHECK_MEMOP(WdatAdr(adrt,dat));
 			break;
 
 		case 2:
 		case 11:
 			adrt=adr+TabDat[it].offset;
 			d.ch[0]=(UCHAR)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,	
 		1,
 		&d.ch[0]
-		);
+		), 1);
 
 			break;
 
@@ -531,24 +531,24 @@ void	OnTypeSet(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip)
 		case 18:
 			adrt=adr+TabDat[it].offset;
 			d.d=dfpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		8,	
 		&d.ch[0]
-		);
+		), 8);
 
 			break;
 		
 		case 19:
 			adrt=adr+TabDat[it].offset;
 			d.w=fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,	
 		 adrt,
 		4,	
 		&d.ch[0]
-		);
+		), 4);
 			break;
 
 		default:

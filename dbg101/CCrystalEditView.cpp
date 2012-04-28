@@ -70,7 +70,9 @@ public:
 	virtual DROPEFFECT OnDragScroll(CWnd* pWnd, DWORD dwKeyState, CPoint point);
 };
 
-
+//#define AFX_ZERO_INIT_OBJECT(x) ZeroMemory(this, sizeof(x))
+#define AFX_ZERO_INIT_OBJECT(base_class) \
+memset(((base_class*)this)+1, 0, sizeof(*this) - sizeof(class base_class));
 /////////////////////////////////////////////////////////////////////////////
 // CCrystalEditView
 

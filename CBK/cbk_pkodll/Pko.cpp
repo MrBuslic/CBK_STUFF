@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////
+﻿////////////////////////////////////////////////////////////////////
 // Pko.cpp
 
 #include "stdafx.h"
@@ -289,7 +289,7 @@ int CPko::PkoWrFast(ULONG nom,int kol,UCHAR *per,UINT &os2Read)
 //запись на регистр ПКО  (кроме RD)
 int CPko::PkoWr(ULONG nom,int kol,UCHAR *per)
 {
-	MessageOut("#ПКО> Запись в регистр %i (%i байт)", nom, kol);
+	//MessageOut("#ПКО> Запись в регистр %i (%i байт)", nom, kol);
 
 	int res=0;
 
@@ -848,7 +848,7 @@ void CPko::InKzi(int col,UCHAR* per,UCHAR* bufkzi)
 //	Чтение регистра
 int CPko::PkoRr(UINT nom,int kol,UCHAR *pr)
 {
-	MessageOut("#ПКО> Чтение регистра %i (%i байт)", nom, kol);
+	//MessageOut("#ПКО> Чтение регистра %i (%i байт)", nom, kol);
 	int res=0;
 
 	UCHAR bufper[4],bufpr[256];
@@ -1100,6 +1100,15 @@ void CPko::MessageOut(LPCTSTR pstrFormat, ...)
 	vsprintf(pmess,pstrFormat,args);
 	va_end(args);
 
+
+	//static char pmess[16000]; memset(pmess,0,16000);
+	//wchar_t* fmt = (wchar_t*)pstrFormat;
+	//va_list args;
+	//va_start(args, fmt);
+	//vswprintf((wchar_t*)pmess, fmt, args);
+	//va_end(args);
+
+
 	//MessageBeep(0xFFFFFFFF);
 	m_LogProc(pmess);
 	//::SendMessage(m_pOutWnd->m_hWnd,WM_ECHO,(WPARAM)(&pmess[0]),0);
@@ -1134,6 +1143,11 @@ bool CPko::DeInit()
 	}	
 	return true;
 }
+
+eCBK_VM CPko::GetCurrentVM() const
+{
+	return RS422Int->GetCurrentVM();
+};
 
 CPko::CPko(LogProc pLogProc, bool noSwitch) : m_bNoSpeedSwitch(noSwitch)
 { 

@@ -347,13 +347,13 @@ LRESULT CDr::OnDif(WPARAM ,LPARAM )
 	if(((reg_name[NewItem].GetAt(1)!='f')||(reg_name[NewItem]=="$fp"))&&(reg_name[NewItem]!="$csr"))
 				{
 				adr=(reg_data[NewItem].ind *4)+adr_mail+adr_regs;
-	WdatAdr(adr,d.dati);
+	CHECK_MEMOP(WdatAdr(adr,d.dati));
 
 				}
 				else
 				{
 				adr=(reg_data[NewItem].ind *4)+adr_mail+adr_fregs;
-	WdatAdr(adr,d.dati);
+	CHECK_MEMOP(WdatAdr(adr,d.dati));
 
 				}
 		}
@@ -367,15 +367,15 @@ LRESULT CDr::OnDif(WPARAM ,LPARAM )
 	if(((reg_name[NewItem].GetAt(1)!='f')||(reg_name[NewItem]=="$fp"))&&(reg_name[NewItem]!="$csr"))
 				{
 				adr=(reg_data[NewItem].ind *4)+adr_mail+adr_regs;
-	WdatAdr(adr,dg.dati[0]);
-	WdatAdr(adr+4,dg.dati[1]);
+	CHECK_MEMOP(WdatAdr(adr,dg.dati[0]));
+	CHECK_MEMOP(WdatAdr(adr+4,dg.dati[1]));
 
 				}
 				else
 				{
 				adr=(reg_data[NewItem].ind *4)+adr_mail+adr_fregs;
-	WdatAdr(adr,dg.dati[0]);
-	WdatAdr(adr+4,dg.dati[1]);
+	CHECK_MEMOP(WdatAdr(adr,dg.dati[0]));
+	CHECK_MEMOP(WdatAdr(adr+4,dg.dati[1]));
 
 				}
 		}

@@ -1,13 +1,13 @@
 #pragma once
 
-#include "stdafx.h"
-
 #include <windows.h>
 #include <stdio.h>
 #include <conio.h>
 #include <tchar.h>
 #include <assert.h>
 #pragma comment(lib, "user32.lib")
+
+#include <exception>
 
 #define BUF_SIZE 4096
 typedef unsigned int BITFIELD;
@@ -18,10 +18,11 @@ static const TCHAR szTxEventName[] = TEXT("Local\\DbgTx");
 
 enum eRunResult
 {
-	DBG_CLEANRUN = 0,   // нормальное завершение работы интерпретатора, но не обязательно успешное прохождение теста - см. флаг bSuccess в сообщении 
-						// TODO: перенести флаг сюда?
-	DBG_TERM,			// закрытие отладчика
-	DBG_HUP,			// для отправки при "зависании" - бесконечный цикл, отсутствие ответа за определённый интервал 
+	DBG_CLEANRUN = 0,   // РЅРѕСЂРјР°Р»СЊРЅРѕРµ Р·Р°РІРµСЂС€РµРЅРёРµ СЂР°Р±РѕС‚С‹ РёРЅС‚РµСЂРїСЂРµС‚Р°С‚РѕСЂР°, РЅРѕ РЅРµ РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ СѓСЃРїРµС€РЅРѕРµ РїСЂРѕС…РѕР¶РґРµРЅРёРµ С‚РµСЃС‚Р° - СЃРј. С„Р»Р°Рі bSuccess РІ СЃРѕРѕР±С‰РµРЅРёРё 
+						// TODO: РїРµСЂРµРЅРµСЃС‚Рё С„Р»Р°Рі СЃСЋРґР°?
+	DBG_TERM,			// Р·Р°РєСЂС‹С‚РёРµ РѕС‚Р»Р°РґС‡РёРєР°
+	DBG_HUP,			// РґР»СЏ РѕС‚РїСЂР°РІРєРё РїСЂРё "Р·Р°РІРёСЃР°РЅРёРё" - Р±РµСЃРєРѕРЅРµС‡РЅС‹Р№ С†РёРєР», РѕС‚СЃСѓС‚СЃС‚РІРёРµ РѕС‚РІРµС‚Р° Р·Р° РѕРїСЂРµРґРµР»С‘РЅРЅС‹Р№ РёРЅС‚РµСЂРІР°Р» 
+	DBG_KEEPALIVE,
 
 	DBG_USERCODE = 0xF	
 };
@@ -38,18 +39,18 @@ typedef struct MemMessage
 	BITFIELD	bRead	 : 1;
 	BITFIELD	bTermReq : 1;
 
-	char* data[BUF_SIZE];
+	char data[BUF_SIZE];
 
 	MemMessage() : m_code(0), m_dataLen(0) // msgtype(pipeNop), datatype(msgNone) m_magic(MEM_MAGIC), 
 	{
 		ZeroMemory(&data, sizeof(char)*BUF_SIZE);
 		ZeroMemory(&m_dataLen+4, 4); //hackerish way to reset all flags
-	};
+	}
 	void SetMessage(char* msg)
 	{
 		assert(_tcslen(msg)<BUF_SIZE);
 		memcpy(&data, msg, strlen(msg)*sizeof(char));
-	};
+	}
 	void Clear()
 	{
 		ZeroMemory(this, sizeof(MemMessage));
@@ -73,16 +74,15 @@ public:
 			ResetEvent(m_hRxEvent);
 			return true;
 		default:
-			//_tprintf(TEXT("Wait failed.\n"));
-			_tprintf(TEXT("Wait failed.\n"));
+			//throw std::exception("Wait failed");
 			return false;
 		};
-	};
+	}
 	bool PostData()
 	{
 		SetEvent(m_hTxEvent);
 		return true;
-	};
+	}
 protected:
 	HANDLE m_hMapFile, m_hRxEvent, m_hTxEvent;
 	PMEMMSG m_pMsg;
@@ -90,11 +90,11 @@ protected:
 	PMEMMSG GetMsg1() 
 	{
 		return &m_pMsg[0];
-	};
+	}
 	PMEMMSG GetMsg2() 
 	{
 		return &m_pMsg[1];
-	};
+	}
 	//...
 };
 
@@ -104,9 +104,13 @@ public:
 	MemMapServer() : MemMapBase()
 	{
 
-	};
+	}
 	~MemMapServer()
 	{
+		TxMsg()->Clear();
+		TxMsg()->bTermReq = true;
+		PostData();
+
 		if (m_pMsg)
 			UnmapViewOfFile(m_pMsg);
 		if (m_hMapFile)
@@ -115,16 +119,14 @@ public:
 			CloseHandle(m_hRxEvent);
 		if (m_hTxEvent)
 			CloseHandle(m_hTxEvent);
-	};
+	}
 	bool Init()
 	{
 		m_hTxEvent = CreateEvent(NULL, TRUE, FALSE, szTxEventName); 
 		m_hRxEvent = CreateEvent(NULL, TRUE, FALSE, szRxEventName); 
 		if ((m_hRxEvent == NULL) || (m_hTxEvent == NULL))
 		{
-			_tprintf(TEXT("Could not create Tx/Rx event object (%d).\n"),
-				GetLastError());
-			return false;
+			throw std::exception("Could not create Tx/Rx event object.",GetLastError());
 		}
 
 		m_hMapFile = CreateFileMapping(
@@ -137,9 +139,7 @@ public:
 
 		if (m_hMapFile == NULL)
 		{
-			_tprintf(TEXT("Could not create file mapping object (%d).\n"),
-				GetLastError());
-			return false;
+			throw std::exception("Could not create file mapping object.",GetLastError());
 		}
 		m_pMsg = (PMEMMSG) MapViewOfFile(m_hMapFile,   // handle to map object
 			FILE_MAP_ALL_ACCESS, // read/write permission
@@ -149,28 +149,26 @@ public:
 
 		if (m_pMsg == NULL)
 		{
-			_tprintf(TEXT("Could not map view of file (%d).\n"),
-				GetLastError());
 			CloseHandle(m_hMapFile);
-			return false;
+			throw std::exception("Could not map view of file.", GetLastError());
 		}
 
 		ZeroMemory(m_pMsg, sizeof(MEMMSG)*2);
 	
 		return true;
-	};
+	}
 	bool IsValid()
 	{
 		return (m_pMsg != NULL);
-	};
+	}
 	PMEMMSG TxMsg()
 	{
 		return GetMsg1();	
-	};
+	}
 	PMEMMSG RxMsg()
 	{
 		return GetMsg2();	
-	};				  
+	}				  
 };
 
 class MemMapClient : public MemMapBase
@@ -179,7 +177,7 @@ public:
 	MemMapClient() : MemMapBase()
 	{
 
-	};
+	}
 	~MemMapClient()
 	{
 		if (m_pMsg)
@@ -190,7 +188,7 @@ public:
 			CloseHandle(m_hRxEvent);
 		if (m_hTxEvent)
 			CloseHandle(m_hTxEvent);
-	};
+	}
 
 	bool Init()
 	{
@@ -198,9 +196,7 @@ public:
 		m_hRxEvent = OpenEvent(EVENT_ALL_ACCESS, TRUE, szTxEventName);  
 		if ((m_hRxEvent == NULL) || (m_hTxEvent == NULL))
 		{
-			_tprintf(TEXT("Could not open Tx/Rx event object (%d).\n"),
-				GetLastError());
-			return false;
+			throw std::exception("Could not open Tx/Rx event object.",GetLastError());
 		}											  
 
 		m_hMapFile = OpenFileMapping(
@@ -210,9 +206,7 @@ public:
 
 		if (m_hMapFile == NULL)
 		{
-			_tprintf(TEXT("Could not open mapping object (%d).\n"),
-				GetLastError());
-			return false;
+			throw std::exception("Could not open mapping object.",GetLastError());
 		}
 
 		m_pMsg = (PMEMMSG) MapViewOfFile(m_hMapFile, // handle to map object
@@ -223,31 +217,29 @@ public:
 
 		if (m_pMsg == NULL)
 		{
-			_tprintf(TEXT("Could not map view of file (%d).\n"),
-				GetLastError());				   
 			CloseHandle(m_hMapFile);				   
-			return false;
+			throw std::exception("Could not map view of file.", GetLastError());				   
 		}
 
 		ZeroMemory(m_pMsg, sizeof(MEMMSG)*2);
 		return true;
-	};
+	}
 
 	bool IsValid()
 	{
 		return (m_pMsg != NULL);
-	};
+	}
 	void Msg()
 	{
 		//MessageBox(NULL, m_pMsg->data, TEXT("Process2"), MB_OK);
-	};
+	}
 	PMEMMSG TxMsg()
 	{
 		return GetMsg2();	
-	};
+	}
 	PMEMMSG RxMsg()
 	{
 		return GetMsg1();	
-	};				  
+	}				  
 };
 

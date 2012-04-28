@@ -1375,19 +1375,19 @@ LRESULT Cdisloc::OnDif(WPARAM ,LPARAM )
 	
 		{
 		d.datf=(float)dfpere(NewLabel);
-		WdatAdr(dat_loc[NewItem].adr,d.dati);
+		CHECK_MEMOP(WdatAdr(dat_loc[NewItem].adr,d.dati));
 	}
 	if(dat_loc[NewItem].format==13)
 	
 		{
 		dg.datg=dfpere(NewLabel);
-		WdatAdr(dat_loc[NewItem].adr-4,dg.dati[0]);
-		WdatAdr(dat_loc[NewItem].adr,dg.dati[1]);
+		CHECK_MEMOP(WdatAdr(dat_loc[NewItem].adr-4,dg.dati[0]));
+		CHECK_MEMOP(WdatAdr(dat_loc[NewItem].adr,dg.dati[1]));
 	}
 	if((dat_loc[NewItem].format!=12)&&(dat_loc[NewItem].format!=13))
 	{
 		d.dati=fpere(NewLabel);
-		WdatAdr(dat_loc[NewItem].adr,d.dati);
+		CHECK_MEMOP(WdatAdr(dat_loc[NewItem].adr,d.dati));
 	}
 		adr=ReadWord(adr_mail + adr_pc);
 		OnDis(adr,0); return 0;
@@ -1512,7 +1512,7 @@ void	Cdisloc::OnTypeSetCtrl(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip,
 			dat2=dat2^0xFFFFFFFF;
 			dat=ReadWord(adrt); 
 			dat=dat&dat2;dat=dat|dat1;
-				WdatAdr(adrt,dat);
+				CHECK_MEMOP(WdatAdr(adrt,dat));
 
 			break;
 
@@ -1520,80 +1520,80 @@ void	Cdisloc::OnTypeSetCtrl(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip,
 		case 3:
 			adrt=adr+TabDatloc[it].offset;
 			dat=(int)fpere(str);
-			WdatAdr(adrt,dat);
+			CHECK_MEMOP(WdatAdr(adrt,dat));
 			break;
 
 		case 2:
 		case 11:
 			adrt=adr+TabDatloc[it].offset;
 			d.ch[0]=(UCHAR)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,	
 		1,
 		&d.ch[0]
-		);
+		), 1);
 			break;
 
 		case 4:
 		case 5:
 			adrt=adr+TabDatloc[it].offset;
 			dat=(UINT)fpere(str);
-			WdatAdr(adrt,dat);
+			CHECK_MEMOP(WdatAdr(adrt,dat));
 			break;
 
 			
 		case 6:
 			adrt=adr+TabDatloc[it].offset;
 			d.g=(LONGLONG)dfpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,	
 		 adrt,
 		8,	
 		&d.ch[0]
-		);
+		), 8);
 			break;
 		
 		case 7:
 			adrt=adr+TabDatloc[it].offset;
 			d.g=(LONGLONG)dfpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		8,	
 		&d.ch[0]	
-		);
+		), 8);
 			break;
 		
 		case 8:
 			adrt=adr+TabDatloc[it].offset;
 			d.h=(short)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		2,	
 		&d.ch[0]	
-		);
+		), 2);
 			break;
 		case 9:
 			adrt=adr+TabDatloc[it].offset;
 			d.h=(USHORT)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		2,	
 		&d.ch[0]
-		);
+		), 2);
 			break;
 		case 10:
 			adrt=adr+TabDatloc[it].offset;
 			d.ch[0]=(char)fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		1,	
 		&d.ch[0]
-		);
+		), 1);
 
 			break;
 
@@ -1601,12 +1601,12 @@ void	Cdisloc::OnTypeSetCtrl(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip,
 		case 16:
 			adrt=adr+TabDatloc[it].offset;
 			d.f=(float)atof(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		4,	
 		&d.ch[0]	
-		);
+		), 4);
 			break;
 		
 		case 13:
@@ -1615,24 +1615,24 @@ void	Cdisloc::OnTypeSetCtrl(UINT adr,Srom* p1,char* p2,CString str,UINT air_tip,
 		case 18:
 			adrt=adr+TabDatloc[it].offset;
 			d.d=dfpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,
 		 adrt,
 		8,	
 		&d.ch[0]
-		);
+		), 8);
 
 			break;
 		
 		case 19:
 			adrt=adr+TabDatloc[it].offset;
 			d.w=fpere(str);
-		Pko(WMEMPSET,
+		CHECK_PKO(Pko(WMEMPSET,
 		OU,	
 		 adrt,
 		4,	
 		&d.ch[0]
-		);
+		), 4);
 			break;
 
 		default:
@@ -1685,8 +1685,7 @@ if(TermLoc)
 void Cdisloc::OnDCopy() 
 {
 	CEdit*	Focused	=	(CEdit*)GetFocus();
-	Focused->Copy();
-	
+	Focused->Copy();	
 }
 
 void Cdisloc::OnDCut() 

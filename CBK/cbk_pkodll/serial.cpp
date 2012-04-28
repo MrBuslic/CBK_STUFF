@@ -67,12 +67,12 @@ bool RS422::IsInitialized()
 	return (m_iHandle!=0);
 }
 
-eCBK_VM RS422::GetCurrentVM()
+eCBK_VM RS422::GetCurrentVM()  const
 {
 	return m_eCurVM;
 }
 
-bool RS422::SwitchVM(eCBK_VM vm)
+bool RS422::SwitchVM(eCBK_VM vm) 
 {
 	//ReadDataToQueue();
 	DbgLog((boost::format("VM switch request: %i->%i") % m_eCurVM % vm).str(), logInfo);

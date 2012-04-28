@@ -31,4 +31,19 @@
 //{{AFX_INSERT_LOCATION}}
 // Microsoft Developer Studio will insert additional declarations immediately before the previous line.
 
+#include <exception>
+class SerialError : public std::exception
+{
+public:
+	SerialError(int code, char* file=NULL, int line=0) { errmsg.Format("%u: Ошибка при обмене @ (%s:%d)", code, file, line); };
+	virtual const char* what() const 
+	{
+		return errmsg;
+	};
+private:
+	CString errmsg;
+};
+
+#define CHECK_PKO(op, x) if (op != 0) throw SerialError(0, __FILE__, __LINE__); // !!
+#define CHECK_MEMOP(op) if (op != 0) throw SerialError(1, __FILE__, __LINE__); // !!
 #endif // !defined(AFX_STDAFX_H__4A5C1AF9_1E44_11D3_8FE1_00605204D67A__INCLUDED_)

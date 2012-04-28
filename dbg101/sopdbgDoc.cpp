@@ -101,8 +101,14 @@ CDocument::OnFileSaveAs();
 extern CString SystemDir, StartTimestamp;
 CString CLdbgDoc::SaveLog()
 {
- 	if (m_xTextBuffer.GetLineCount()<2)
+	CString startlines;
+	if (m_xTextBuffer.GetLineCount()<2) 
 		return "";
+
+	m_xTextBuffer.GetText(0, 0, min(m_xTextBuffer.GetLineCount(), 1), 0, startlines);
+    if (startlines.Find("Протокол") == -1)
+		return "";
+
 	CString fname = SystemDir+"\\Logs\\"+StartTimestamp;
 	m_xTextBuffer.SaveToFile(fname);
 	//MessageBox(NULL, fname.GetBuffer(), "Saved!", 32);

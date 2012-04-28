@@ -14,46 +14,17 @@ extern "C"
 
 /////////////////////////////////// MBase
 
-MBaseModule::MBaseModule(std::string addr) : s_pMDS(NULL), s_pMFSK(NULL)
+MBaseModule::MBaseModule(std::string addr) : m_Addr(addr), s_pMDS(NULL), s_pMFSK(NULL)
 {
 	//mezonines.clear();
 	CString Log("Носитель %s");
-	Log.Format(addr.c_str());
+	Log.Format(m_Addr.c_str());
 	prmdier(Log);
 
-	int err = unmbase_init(ViRsrc(addr.c_str()), 1, 1, &sess);
+	int err = unmbase_init(ViRsrc(m_Addr.c_str()), 1, 1, &sess);
 
-	if(err)
+	if(err & 0x80000000)
 		throw VISA_Err("модуль Носитель Мезонинов: инициализация завершилась с ошибкой", err);
-	for (int i = 1; i<= MAX_MEZONINS; i++)
-	{
-		ViInt16 model_type, present;
-		unmbase_m_type_q (sess, i, &present, &model_type);
-		if (present)
-		{
-			switch (model_type)
-			{
-			case UNMDS32_MODEL_CODE:
-				{
-					s_pMDS = new MDSDev(addr, sess, i);
-					prmdier("МДС32 обнаружен");
-					break;
-				}
-			case UNMFSK24_MODEL_CODE:
-				{
-					s_pMFSK = new MFSKDev(addr, sess, i);
-					prmdier("МФСК24 обнаружен");
-					break;
-				}
-			default:
-				break;
-			}
-			//CString log;
-			//log.Format("Мезонин %i, модель %i", i, model_type);
-			////mezonines[model_type&0x0FFF].push_back(i);
-			//prmdier(log);
-		}
-	}
 }
 
 MBaseModule::~MBaseModule()
@@ -65,16 +36,53 @@ MBaseModule::~MBaseModule()
 		delete s_pMFSK;
 }
 
+void MBaseModule::HWAutoDetect()
+{
+	for (int i = 1; i<= MAX_MEZONINS; i++)
+		InitModule(i);
+};
+
+bool MBaseModule::InitModule(int slot)
+{
+	ViInt16 model_type, present;
+	unmbase_m_type_q (sess, slot, &present, &model_type);
+	if (present)
+	{
+		switch (model_type)
+		{
+		case UNMDS32_MODEL_CODE:
+			{
+				s_pMDS = new MDSDev(m_Addr.c_str(), sess, slot);
+				prmdier("МДС32 обнаружен");
+				return true;
+			}
+		case UNMFSK24_MODEL_CODE:
+			{
+				s_pMFSK = new MFSKDev(m_Addr.c_str(), sess, slot);
+				prmdier("МФСК24 обнаружен");
+				return true;
+			}
+		default:
+			return false;
+		}
+		//CString log;
+		//log.Format("Мезонин %i, модель %i", i, model_type);
+		////mezonines[model_type&0x0FFF].push_back(i);
+		//prmdier(log);
+	}
+	return false;
+};
+
 /////////////////////////////////// FOIModule
 
-FOIModule::FOIModule(std::string addr)
+FOIModule::FOIModule(std::string addr) : m_Addr(addr)
 {
 	CString Log;
 	Log.Format("ФОИ %s", addr.c_str());
 	prmdier(Log);
 
 	int err = unfoi_init(ViRsrc(addr.c_str()), 1, 1, &sess);
-	if(err)
+	if(err & 0x80000000)
 		throw VISA_Err("модуль ФОИ: Ошибка инициализации", err);
 };
 
@@ -90,11 +98,11 @@ MFSKDev::MFSKDev(std::string addr, ViSession host, int slot) : MezzanineDev(addr
 	host_handle = host;
 
 	stat = unmfsk24_init(ViRsrc(addr.c_str()), 1/*производить идентификацию*/, 1/*сбрасывать настройки при инициализации*/, &handler);
-	if(stat)
+	if(stat & 0x80000000)
 		throw VISA_Err("Ошибка инициализации МФСК24", stat);
 
 	stat = unmfsk24_connect(handler, host, slot, VI_TRUE, VI_TRUE);
-	if(stat)
+	if(stat & 0x80000000)
 		throw VISA_Err("Мезонин МФСК24: Ошибка соединения с носителем", stat);
 }
 
@@ -130,11 +138,11 @@ bool MFSKDev::PulseChannels(int channelMask, int time)
 	}
 	
 	stat = unmfsk24_manual_group_cmd (handler, 1, channelBuf);
-	if(stat)
+	if(stat & 0x80000000)
 		throw VISA_Err("Мезонин МФСК24: Ошибка замыкания группы каналов", stat);
 	Sleep(time);
 	stat = unmfsk24_manual_group_cmd (handler, 0, channelBuf);
-	if(stat)
+	if(stat & 0x80000000)
 		throw VISA_Err("Мезонин МФСК24: Ошибка размыкания группы каналов", stat);
 
 	return true;
@@ -192,15 +200,15 @@ MDSDev::MDSDev(std::string addr, ViSession host, int slot) : MezzanineDev(addr, 
 {
 	host_handle = host;
 	stat = unmds32_init(ViRsrc(addr.c_str()), 1/*производить идентификацию*/, 1/*сбрасывать настройки при инициализации*/, &handler);
-	if(stat)
+	if(stat & 0x80000000)
 		throw VISA_Err("Ошибка инициализации МДС32", stat);
 
 	stat = unmds32_connect(handler, host, slot, VI_TRUE, VI_TRUE);
-	if(stat)
+	if(stat & 0x80000000)
 		throw VISA_Err("Мезонин МДС32: Ошибка соединения с носителем", stat);
 
 	stat = unmds32_alloc(handler, 1); //объем в кадрах >=1
-	if(stat)
+	if(stat & 0x80000000)
 		throw VISA_Err("Мезонин МДС32: Ошибка выделения памяти ", stat);
 }
 MDSDev::~MDSDev()
@@ -252,7 +260,7 @@ DevList EnumSlots()
 	ViFindList dev_list;
 
 	stat = viOpenDefaultRM(&session);
-	if(stat)
+	if(stat & 0x80000000)
 		throw VISA_Err("Ошибка VISA: ошибка при установлении соединения с менеджером ресурсов", stat);
 
 	try

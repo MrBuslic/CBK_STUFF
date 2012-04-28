@@ -89,9 +89,39 @@ class VisaWrapper
 			return InterruptChans[interrupt];
 		};
 	};
+
 private:
 	VisaWrapper();
+	bool InitFromConfig();
 public:
+	struct DeviceLocation
+	{
+		char m_sVXIAddr[255];
+		char m_iSlot;
+		DeviceLocation() : m_iSlot(0) 
+		{
+			sprintf(m_sVXIAddr, "\0");
+		};
+		DeviceLocation(const char* addr, int slot = 0)
+		{
+			Init(addr, slot);
+		};
+		void Init(const char* addr, int slot)
+		{
+			m_iSlot = slot;
+			sprintf(m_sVXIAddr, "%s", addr);
+		};
+		void Init(int packedAddr)
+		{
+			int vxiMaster = packedAddr & 0xFF;
+			int vxiId	  = (packedAddr & 0xFF00) >> 8;
+			int slotId    = (packedAddr & 0xFF0000) >> 16;
+
+			sprintf(m_sVXIAddr, "VXI%i::%i::INSTR\0", vxiMaster, vxiId);
+			m_iSlot = slotId;
+		};
+	};
+
 	~VisaWrapper();
 	static const int ControlDelay = 2000; // задержка в мс при замыкании управл€ющих цепей ÷Ѕ 
 
@@ -131,11 +161,14 @@ public:
 	static const float default_duration;
 
 	// конфигураци€ - VXI-адреса устройств
-	static char PkoDev[255], MezDev[255], FoiDev[255];
+	static DeviceLocation s_PkoDev, s_MezDev_MFSK, s_MezDev_MDS, s_FoiDev;
+	//static char PkoDev[255], MezDev[255], FoiDev[255];
 	static bool s_bUseAutodetect;
 
 protected:
-	FOIFabric::OBJ_PTR m_FoiDev;
-	MBaseFabric::OBJ_PTR m_MezDev;
-	CPko* m_pPKO;
+	bool				 m_bValid;
+	FOIFabric::OBJ_PTR   m_FoiDev;
+	MBaseFabric::OBJ_PTR m_MezDev_MDS;
+	MBaseFabric::OBJ_PTR m_MezDev_MFSK;
+	CPko*				 m_pPKO;
 };

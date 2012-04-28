@@ -332,7 +332,6 @@ BEGIN
     BUTTON      ID_STOP
     BUTTON      ID_GO
     BUTTON      ID_APP_ABOUT
-    BUTTON      ID_CONTEXT_HELP
 END
 
 
@@ -385,12 +384,12 @@ BEGIN
         MENUITEM "Stop ",                       ID_STOP
         MENUITEM "Go",                          ID_GO
     END
-    POPUP "&Help"
-    BEGIN
-        MENUITEM "&Help Topics",                ID_HELP_FINDER
-        MENUITEM SEPARATOR
-        MENUITEM "&About Ldbg...",              ID_APP_ABOUT
-    END
+    //POPUP "&Help"
+    //BEGIN
+    //    MENUITEM "&Help Topics",                ID_HELP_FINDER
+    //    MENUITEM SEPARATOR
+    //    MENUITEM "&About Ldbg...",              ID_APP_ABOUT
+    //END
 END
 
 IDR_LDBGTYPE MENU 
@@ -466,12 +465,12 @@ BEGIN
         MENUITEM "&Tile",                       ID_WINDOW_TILE_HORZ
         MENUITEM "&Arrange Icons",              ID_WINDOW_ARRANGE
     END
-    POPUP "&Help"
-    BEGIN
-        MENUITEM "&Help Topics",                ID_HELP_FINDER
-        MENUITEM SEPARATOR
-        MENUITEM "&About Ldbg...",              ID_APP_ABOUT
-    END
+    //POPUP "&Help"
+    //BEGIN
+    //    MENUITEM "&Help Topics",                ID_HELP_FINDER
+    //    MENUITEM SEPARATOR
+    //    MENUITEM "&About Ldbg...",              ID_APP_ABOUT
+    //END
 END
 
 IDR_EDIT_MENU MENU 
@@ -507,8 +506,8 @@ BEGIN
     "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL, NOINVERT
     VK_BACK,        ID_EDIT_UNDO,           VIRTKEY, ALT, NOINVERT
     VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
-    VK_F1,          ID_HELP,                VIRTKEY, NOINVERT
-    VK_F1,          ID_CONTEXT_HELP,        VIRTKEY, SHIFT, NOINVERT
+//    VK_F1,          ID_HELP,                VIRTKEY, NOINVERT
+//    VK_F1,          ID_CONTEXT_mHELP,        VIRTKEY, SHIFT, NOINVERT
     VK_F10,         ID_NEXT_AC,             VIRTKEY, NOINVERT
     VK_F10,         ID_GOCURAC,             VIRTKEY, CONTROL, NOINVERT
     VK_F10,         ID_TBR,                 VIRTKEY, ALT, NOINVERT
@@ -640,9 +639,9 @@ STRINGTABLE
 BEGIN
     ID_APP_ABOUT            "Display program information, version number and copyright\nAbout"
     ID_APP_EXIT             "Quit the application; prompts to save documents\nExit"
-    ID_HELP_INDEX           "Opens Help\nHelp Topics"
-    ID_HELP_FINDER          "List Help topics\nHelp Topics"
-    ID_HELP_USING           "Display instructions about how to use help\nHelp"
+//    ID_HELP_INDEX           "Opens Help\nHelp Topics"
+//    ID_HELP_FINDER          "List Help topics\nHelp Topics"
+//    ID_HELP_USING           "Display instructions about how to use help\nHelp"
     ID_CONTEXT_HELP         "Display help for clicked on buttons, menus and windows\nHelp"
     ID_HELP                 "Display help for current task or command\nHelp"
 END

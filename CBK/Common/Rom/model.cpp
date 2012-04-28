@@ -85,7 +85,7 @@ BOOL CModel::ModelNew(LPCTSTR pFullName)
 	// write to magazine
 		CString mess;
 		mess.Format( "------------------------------------------------"
-					"\nРЎРѕР·РґР°РЅРёРµ РјРѕРґРµР»Рё РџР—РЈ");
+					"\nСоздание модели ПЗУ");
 		MessageToMag(mess);
 		MessageOut(mess);
 	//------------------------------------------------------------------------------
@@ -180,7 +180,7 @@ BOOL CModel::ModelOpen(LPCTSTR pFullName)
 	// write to magazine
 		CString mess;
 		mess.Format( "------------------------------------------------"
-					"\nРћС‚РєСЂС‹С‚РёРµ РјРѕРґРµР»Рё РџР—РЈ: %s ",m_name);
+					"\nОткрытие модели ПЗУ: %s ",m_name);
 		MessageToMag(mess);
 		MessageOut(mess);
 	//------------------------------------------------------------------------------
@@ -260,12 +260,12 @@ BOOL CModel::ModelSave()
 
 	// clean model
 		CString str;
-		str.Format("Р—Р°РїРѕР»РЅРёС‚СЊ Р±Р°Р№С‚Р°РјРё С„РѕРЅР° РїСѓСЃС‚РѕС‚С‹ РІ РјРѕРґРµР»Рё РџР—РЈ\n%s?",m_name);
-		if(MessageBox(NULL,str,"РЎРѕРѕР±С‰РµРЅРёРµ",MB_ICONQUESTION|MB_YESNO)==IDYES) ModelClean();
+		str.Format("Заполнить байтами фона пустоты в модели ПЗУ\n%s?",m_name);
+		if(MessageBox(NULL,str,"Сообщение",MB_ICONQUESTION|MB_YESNO)==IDYES) ModelClean();
 			
 	//------------------------------------------------------------------------------
 	// write to magazine
-		mess.Format("РЎРѕС…СЂР°РЅРµРЅРёРµ РјРѕРґРµР»Рё РџР—РЈ");
+		mess.Format("Сохранение модели ПЗУ");
 		MessageToMag(mess);
 		MessageOut(mess);
 	//------------------------------------------------------------------------------
@@ -354,11 +354,11 @@ BOOL CModel::ModelSaveAs(LPCTSTR pFullName)
 	
 	// clean model
 		CString str;
-		str.Format("Р—Р°РїРѕР»РЅРёС‚СЊ Р±Р°Р№С‚Р°РјРё С„РѕРЅР° РїСѓСЃС‚РѕС‚С‹ РІ РјРѕРґРµР»Рё РџР—РЈ\n%s?",m_name);
-		if(MessageBox(NULL,str,"РЎРѕРѕР±С‰РµРЅРёРµ",MB_ICONQUESTION|MB_YESNO)==IDYES) ModelClean();
+		str.Format("Заполнить байтами фона пустоты в модели ПЗУ\n%s?",m_name);
+		if(MessageBox(NULL,str,"Сообщение",MB_ICONQUESTION|MB_YESNO)==IDYES) ModelClean();
 	//------------------------------------------------------------------------------
 	// write to magazine
-		mess.Format("РЎРѕС…СЂР°РЅРµРЅРёРµ РјРѕРґРµР»Рё РџР—РЈ");
+		mess.Format("Сохранение модели ПЗУ");
 		MessageToMag(mess);
 		MessageOut(mess);
 	//------------------------------------------------------------------------------
@@ -487,12 +487,12 @@ BOOL CModel::ModelForPrint(LPCTSTR pFullName)
 		file.WriteString(str);
 	// write address in rom
 		file.WriteString("\n\n--------------------------------------------------------------");
-		str.Format("\n0x%.8X (РђРґСЂРµСЃ РўРћРџРЎР•Р“ РІ РџР—РЈ)",m_set.AdrTsInRom);
+		str.Format("\n0x%.8X (Адрес ТОПСЕГ в ПЗУ)",m_set.AdrTsInRom);
 		file.WriteString(str);
 
 	// write intervals
 		file.WriteString("\n\n--------------------------------------------------------------");
-		file.WriteString("\nРРЅС‚РµСЂРІР°Р»С‹\n");
+		file.WriteString("\nИнтервалы\n");
 				
 		UINT count = m_intList.m_count;
 		UINT i;
@@ -506,7 +506,7 @@ BOOL CModel::ModelForPrint(LPCTSTR pFullName)
 
 	// write opsegs
 		file.WriteString("\n\n--------------------------------------------------------------");
-		file.WriteString("\nРџСЂРѕРіСЂР°РјРјС‹");
+		file.WriteString("\nПрограммы");
 		
 		count = m_progList.m_count;
 		for(i=0; i<count; i++)
@@ -546,7 +546,7 @@ BOOL CModel::IntervalAdd(CInterval *pint)
 	//------------------------------------------------------------------------------
 	// write to magazine
 		CString mess;
-		mess.Format("Р”РѕР±Р°РІР»РµРЅРёРµ РёРЅС‚РµСЂРІР°Р»Р°:\n%s",pint->ToStr());
+		mess.Format("Добавление интервала:\n%s",pint->ToStr());
 		MessageToMag(mess);
 		MessageOut(mess);
 	//------------------------------------------------------------------------------
@@ -583,7 +583,7 @@ BOOL CModel::IntervalDel(int index)
 	//------------------------------------------------------------------------------
 	// write to magazine
 		CString mess;
-		mess.Format("РЈРґР°Р»РµРЅРёРµ РёРЅС‚РµСЂРІР°Р»Р°:\n%s", s_int);
+		mess.Format("Удаление интервала:\n%s", s_int);
 		MessageToMag(mess);
 		mess_out += mess; MessageOut(mess_out);
 	//------------------------------------------------------------------------------
@@ -614,7 +614,7 @@ BOOL CModel::IntervalEdit(int index, CInterval *pint)
 	//------------------------------------------------------------------------------
 	// write to magazine
 		CString mess;
-		mess.Format( "Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ РёРЅС‚РµСЂРІР°Р»Р°:\n"
+		mess.Format( "Редактирование интервала:\n"
 				 "%s\n   -->\n%s", old_int.ToStr(),pint->ToStr());
 		MessageToMag(mess);
 		mess_out += mess; MessageOut(mess_out);
@@ -731,7 +731,7 @@ BOOL CModel::SegmentAdd(CProgram *pprog)
 	{
 
 	// test program
-		mess.Format("РџСЂРѕРІРµСЂРєР° СЃРµРіРјРµРЅС‚Р° %s\n",pprog->m_name);
+		mess.Format("Проверка сегмента %s\n",pprog->m_name);
 
 	// test address in ROM with global rom borders	
 		ULONG ph_adr, ph_beg, ph_end;
@@ -742,7 +742,7 @@ BOOL CModel::SegmentAdd(CProgram *pprog)
 		if((ph_adr < ph_beg) || (ph_adr >= ph_end))
 		{	
 			CString str;
-			str.Format("   %s РђРґСЂРµСЃ РІ РџР—РЈ РІС‹С…РѕРґРёС‚ Р·Р° РіСЂР°РЅРёС†С‹ РџР—РЈ\n",ERR_MESS);
+			str.Format("   %s Адрес в ПЗУ выходит за границы ПЗУ\n",ERR_MESS);
 			mess += str;
 
 			MessageOut( mess);
@@ -771,7 +771,7 @@ BOOL CModel::SegmentAdd(CProgram *pprog)
 //-----------------------------------------------------------------
 // write to magazine
 	CString str = pprog->ToStr();
-	str = "Р”РѕР±Р°РІР»РµРЅРёРµ СЃРµРіРјРµРЅС‚Р°:\n" + str;
+	str = "Добавление сегмента:\n" + str;
 	MessageToMag(str);
 	mess += str;
 	MessageOut(mess);
@@ -794,8 +794,8 @@ BOOL CModel::SegmentDown(int index)
 		//------------------------------------------------------------------------------
 		// write to magazine
 			CString str;
-			str.Format( "РџРµСЂРµРјРµС‰РµРЅРёРµ СЃРµРіРјРµРЅС‚Р° %s\n"
-						"   РёР· РїРѕР·РёС†РёРё %d ---> %d\n",
+			str.Format( "Перемещение сегмента %s\n"
+						"   из позиции %d ---> %d\n",
 						prog.m_name, index, index+1);
 			MessageToMag(str);
 			MessageOut(str);
@@ -821,8 +821,8 @@ BOOL CModel::SegmentUp(int index)
 		//------------------------------------------------------------------------------
 		// write to magazine
 			CString str;
-			str.Format( "РџРµСЂРµРјРµС‰РµРЅРёРµ СЃРµРіРјРµРЅС‚Р° %s\n"
-						"   РёР· РїРѕР·РёС†РёРё %d ---> %d\n",
+			str.Format( "Перемещение сегмента %s\n"
+						"   из позиции %d ---> %d\n",
 						prog.m_name, index, index-1);
 			MessageToMag(str);
 			MessageOut(str);
@@ -847,7 +847,7 @@ BOOL CModel::SegmentAddRes()
 	{
 	//-----------------------------------------------------------------
 	// write to magazine
-		CString str("Р”РѕР±Р°РІР»РµРЅРёРµ СЂРµР·РµСЂРІР°");
+		CString str("Добавление резерва");
 		MessageToMag(str);
 		MessageOut(str);
 	//-----------------------------------------------------------------
@@ -875,7 +875,7 @@ BOOL CModel::SegmentDel(int index)
 	//------------------------------------------------------------------------------
 	// write to magazine
 		CString mess;
-		mess.Format("РЈРґР°Р»РµРЅРёРµ СЃРµРіРјРµРЅС‚Р°:\n%s", s_prog);
+		mess.Format("Удаление сегмента:\n%s", s_prog);
 		MessageToMag(mess);
 		MessageOut(mess);
 	//------------------------------------------------------------------------------
@@ -894,7 +894,7 @@ BOOL CModel::SegmentEdit(int index, CProgram *pprog)
 
 // test program
 	CString mess;
-	mess.Format("РџСЂРѕРІРµСЂРєР° СЃРµРіРјРµРЅС‚Р° %s\n",pprog->m_name);
+	mess.Format("Проверка сегмента %s\n",pprog->m_name);
 
 // test address in ROM with global rom borders	
 	ULONG ph_adr, ph_beg, ph_end;
@@ -905,7 +905,7 @@ BOOL CModel::SegmentEdit(int index, CProgram *pprog)
 	if((ph_adr < ph_beg) || (ph_adr >= ph_end))
 	{	
 		CString str;
-		str.Format("   %s РђРґСЂРµСЃ РІ РџР—РЈ РІС‹С…РѕРґРёС‚ Р·Р° РіСЂР°РЅРёС†С‹ РџР—РЈ\n",ERR_MESS);
+		str.Format("   %s Адрес в ПЗУ выходит за границы ПЗУ\n",ERR_MESS);
 		mess += str;
 		MessageOut(mess);
 		return FALSE;
@@ -934,7 +934,7 @@ BOOL CModel::SegmentEdit(int index, CProgram *pprog)
 	CProgram old_prog(m_progList.GetSegment(index));	//edited element
 	
 	if(old_prog.m_opseg.m_csopseg == pprog->m_opseg.m_csopseg)	// nothing changed
-	{	CString str; str.Format("РЎРµРіРјРµРЅС‚ %s РЅРµ РёР·РјРµРЅРёР»СЃСЏ\n",old_prog.m_name);
+	{	CString str; str.Format("Сегмент %s не изменился\n",old_prog.m_name);
 		mess += str;
 		MessageOut(mess);
 		return TRUE;
@@ -946,7 +946,7 @@ BOOL CModel::SegmentEdit(int index, CProgram *pprog)
 		//------------------------------------------------------------------------------
 		// write to magazine
 			CString str;
-			str.Format("Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ СЃРµРіРјРµРЅС‚Р°:\n   %s\n",old_prog.m_name);
+			str.Format("Редактирование сегмента:\n   %s\n",old_prog.m_name);
 			str += pprog->Compare(&old_prog);					
 			MessageToMag(str);
 			mess += str;
@@ -967,7 +967,7 @@ BOOL CModel::SegmentChange(int index, CProgram *pprog)
 
 // test program
 	CString mess;
-	mess.Format("РџСЂРѕРІРµСЂРєР° СЃРµРіРјРµРЅС‚Р° %s\n",pprog->m_name);
+	mess.Format("Проверка сегмента %s\n",pprog->m_name);
 
 // test address in ROM with global rom borders	
 	ULONG ph_adr, ph_beg, ph_end;
@@ -978,7 +978,7 @@ BOOL CModel::SegmentChange(int index, CProgram *pprog)
 	if((ph_adr < ph_beg) || (ph_adr >= ph_end))
 	{	
 		CString str;
-		str.Format("   %s РђРґСЂРµСЃ РІ РџР—РЈ РІС‹С…РѕРґРёС‚ Р·Р° РіСЂР°РЅРёС†С‹ РџР—РЈ\n",ERR_MESS);
+		str.Format("   %s Адрес в ПЗУ выходит за границы ПЗУ\n",ERR_MESS);
 		mess += str;
 		MessageOut(mess);
 		return FALSE;
@@ -1013,7 +1013,7 @@ BOOL CModel::SegmentChange(int index, CProgram *pprog)
 		//------------------------------------------------------------------------------
 		// write to magazine
 			CString str;
-			str.Format("Р—Р°РјРµРЅР° СЃРµРіРјРµРЅС‚Р°:\n%s\nРЅР°\n%s",old_prog.ToStr(), pprog->ToStr());
+			str.Format("Замена сегмента:\n%s\nна\n%s",old_prog.ToStr(), pprog->ToStr());
 			MessageToMag(str);
 			mess += str;
 			MessageOut(mess);
@@ -1052,7 +1052,7 @@ Test:
 		if(pprog==NULL) continue;
 		
 		CString buf;
-		buf.Format("РџСЂРѕРІРµСЂРєР° СЃРµРіРјРµРЅС‚Р° %s\r\n",pprog->m_name);
+		buf.Format("Проверка сегмента %s\r\n",pprog->m_name);
 		mess_out += buf;
 		
 		//------------------------------------------------------------------------------------------
@@ -1077,7 +1077,7 @@ Test:
 		{
 			res = FALSE;
 			CString buf;
-			buf.Format("   РЈРґР°Р»РµРЅРёРµ СЃРµРіРјРµРЅС‚Р° %s РёР· СЃРїРёСЃРєР° РѕР±РЅРѕРІР»СЏРµРјС‹С…\r\n",pprog->m_name);
+			buf.Format("   Удаление сегмента %s из списка обновляемых\r\n",pprog->m_name);
 			mess_out += buf;
 		// correct black list
 			RemoveFromArray( pprog->index,&black_list);
@@ -1100,7 +1100,7 @@ Test:
 			
 		CProgram old_prog(m_progList.GetSegment(pNode->index));
 		CString buf;
-		buf.Format( "РћР±РЅРѕРІР»РµРЅРёРµ СЃРµРіРјРµРЅС‚Р°:\n   %s\n",pNode->m_name);
+		buf.Format( "Обновление сегмента:\n   %s\n",pNode->m_name);
 		buf += pNode->Compare(&old_prog);
 		mess += buf;
 		
@@ -1184,7 +1184,7 @@ BOOL CModel::SettingsEdit(CSettings *pset)
 {
 	if( m_mode == CModel::modeView) return FALSE;
 	
-	CString mess("Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ РЅР°СЃС‚СЂРѕРµРє:\n");
+	CString mess("Редактирование настроек:\n");
 	if(pset->Compare(&m_set, mess))
 	{
 		return TRUE;
@@ -1209,7 +1209,7 @@ BOOL CModel::CheckTopSeg(CString &mess)
 	ULONG tsBeg = PtoF(m_set.AdrTsInRom);
 	ULONG tsEnd = tsBeg + tsSize;	//>>
 //----------------------------------------------------------
-	// РїСЂРѕРІРµСЂРєР° РЅР° РїРѕРїР°РґР°РЅРёРµ РІ РёРЅС‚РµСЂРІР°Р»С‹
+	// проверка на попадание в интервалы
 	BOOL ok = FALSE;
 	POSITION pos = m_intList.GetHeadPosition();
 	while(pos)
@@ -1221,21 +1221,21 @@ BOOL CModel::CheckTopSeg(CString &mess)
 	}
 	if(!ok)
 	{
-		mess.Format("   %s РўРћРџРЎР•Р“ РЅРµ РїРѕРїР°РґР°РµС‚ РЅРё РІ РѕРґРёРЅ РёРЅС‚РµСЂРІР°Р»",ERR_MESS);
+		mess.Format("   %s ТОПСЕГ не попадает ни в один интервал",ERR_MESS);
 		return FALSE;
 	}
 //----------------------------------------------------------
 	ok = TRUE;
-	// РїСЂРѕРІРµСЂРєР° РЅР° РїРµСЂРµСЃРµС‡РµРЅРёРµ СЃ РїСЂРѕРіСЂР°РјРјР°РјРё
+	// проверка на пересечение с программами
 	pos = m_progList.GetHeadPosition();
 	while(pos)
 	{	CProgram *pNode = (CProgram*)m_progList.GetNext(pos);
 		ULONG prog_beg = PtoF(pNode->m_opseg.m_flash);
 		ULONG prog_end = prog_beg + pNode->GetTextDataSize();	//>>
-		//РїСЂРѕРІРµСЂРєР° РЅР° РїРµСЂРµСЃРµС‡РµРЅРёРµ
+		//проверка на пересечение
 		if(Intersection(tsBeg,tsEnd,prog_beg,prog_end))
 		{	CString str;
-			str.Format("   %s РџРµСЂРµСЃРµС‡РµРЅРёРµ РўРћРџРЎР•Р“ СЃ %s\r\n",ERR_MESS,pNode->m_name);
+			str.Format("   %s Пересечение ТОПСЕГ с %s\r\n",ERR_MESS,pNode->m_name);
 			mess += str;
 			ok = FALSE;
 		}

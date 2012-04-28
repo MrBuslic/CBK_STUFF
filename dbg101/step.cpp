@@ -185,13 +185,13 @@ int step_tag(UINT& nadr, UINT& ncom)
 	}
 	cb1=ReadWord(ab1);
 		if(ab2!=1) cb2=ReadWord(ab2);
-	WdatAdr(ab1,K_BREAK);
-	if(ab2!=1) WdatAdr(ab2,K_BREAK);
+	CHECK_MEMOP(WdatAdr(ab1,K_BREAK));
+	if(ab2!=1) CHECK_MEMOP(WdatAdr(ab2,K_BREAK));
 	s.Format("*%08X",adr);
 	int r=fjmp(s,1);
 
-		WdatAdr(ab1,cb1);
-	if(ab2!=1) WdatAdr(ab2,cb2);	// восстановление
+		CHECK_MEMOP(WdatAdr(ab1,cb1));
+	if(ab2!=1) CHECK_MEMOP(WdatAdr(ab2,cb2));	// восстановление
 
 	caus=ReadWord(adr_mail + adr_cause);
 	adr=ReadWord(adr_mail + adr_pc);
@@ -221,13 +221,13 @@ int nexti_tag(UINT& nadr, UINT& ncom)
 	}
 	cb1=ReadWord(ab1);
 		if(ab2!=1) cb2=ReadWord(ab2);
-	WdatAdr(ab1,K_BREAK);
-	if(ab2!=1) WdatAdr(ab2,K_BREAK);
+	CHECK_MEMOP(WdatAdr(ab1,K_BREAK));
+	if(ab2!=1) CHECK_MEMOP(WdatAdr(ab2,K_BREAK));
 	s.Format("*%08X",adr);
 	int r=fjmp(s,1);
 
-		WdatAdr(ab1,cb1);
-	if(ab2!=1) WdatAdr(ab2,cb2);	// восстановление
+		CHECK_MEMOP(WdatAdr(ab1,cb1));
+	if(ab2!=1) CHECK_MEMOP(WdatAdr(ab2,cb2));	// восстановление
 
 	caus=ReadWord(adr_mail + adr_cause);
 	adr=ReadWord(adr_mail + adr_pc);

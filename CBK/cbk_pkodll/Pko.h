@@ -69,6 +69,7 @@ public:
 	BOOL InitPko(const char* portname);
 	BOOL InitVM(eCBK_VM vm);
 	BOOL SwitchVM(eCBK_VM vm);
+	eCBK_VM GetCurrentVM() const;
 	BOOL ChangeRate(DWORD BaudRate);
 	int RdatAdr(ULONG prog_adr, ULONG &word);
 	int WdatAdr(ULONG prog_adr, ULONG word);

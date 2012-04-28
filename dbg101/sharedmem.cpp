@@ -6,13 +6,19 @@
 MemMapClient* mclient = NULL;
 bool bCleanRun = false;
 
-void BuildVXIAddr(short* ptr, int idx, char* dest)
-{	
-	short devInfo = ptr[idx];
-	short vxiMaster = devInfo & 0xFF;
-	short vxiId		= (devInfo & 0xFF00) >> 8;
-	sprintf(dest, "VXI%i::%i::INSTR\0", vxiMaster, vxiId);
-	//MessageBox(0, dest, "Device", 32);
+DWORD WINAPI KeepAliveThread(LPVOID)
+{
+	while(1)
+	{
+		if (mclient->IsValid())
+		{
+			mclient->TxMsg()->Clear();
+			mclient->TxMsg()->m_code = DBG_KEEPALIVE;
+			mclient->PostData();			
+		};
+		Sleep(1000);
+	};
+	return 0;
 };
 
 void MemInit()
@@ -21,7 +27,10 @@ void MemInit()
 	try
 	{
 		if (!mclient->Init())
+		{
+			MessageBox(NULL, "Не установлена связь", "Автономный режим", 32); //
 			return;
+		}
 	}
 	catch(std::exception e)
 	{
@@ -39,10 +48,15 @@ void MemInit()
 		if (mclient->GetData(4000))
 		{
 			VisaWrapper::s_bUseAutodetect = false;
-			short* sptr = (short* ) &mclient->RxMsg()->data;
-			BuildVXIAddr(sptr, 0, VisaWrapper::PkoDev);
-			BuildVXIAddr(sptr, 1, VisaWrapper::FoiDev);
-			BuildVXIAddr(sptr, 2, VisaWrapper::MezDev);
+			int* sptr = (int*) &mclient->RxMsg()->data;
+			VisaWrapper::s_PkoDev.Init(sptr[0]);
+			VisaWrapper::s_FoiDev.Init(sptr[1]);
+			VisaWrapper::s_MezDev_MFSK.Init(sptr[2]);
+			VisaWrapper::s_MezDev_MDS.Init(sptr[3]);
+			//BuildVXIAddr(sptr, 0, VisaWrapper::s_PkoDev);
+			//BuildVXIAddr(sptr, 1, VisaWrapper::s_FoiDev);
+			//BuildVXIAddr(sptr, 2, VisaWrapper::s_MezDev_MFSK);
+			//BuildVXIAddr(sptr, 3, VisaWrapper::s_MezDev_MDS);
 			valid = true;
 			break;
 		};
@@ -57,6 +71,8 @@ void MemInit()
 		mclient->TxMsg()->Clear();
 		mclient->TxMsg()->bSuccess = true;
 		mclient->PostData();
+
+		CreateThread(NULL, NULL, &KeepAliveThread, NULL, NULL, NULL);
 	};
 };
 
@@ -73,9 +89,4 @@ void MemDeInit()
 		mclient->PostData();
 		delete mclient;
 	}
-};
-
-void Ping()
-{
-
 };

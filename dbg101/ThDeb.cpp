@@ -127,6 +127,10 @@ extern UINT adr_pc;
 extern UINT adr_cause;
 extern UINT adr_fregs;
 extern UINT mk_print;
+
+BOOL globError = FALSE;
+extern int jarus;
+
 //////////////////////
 extern void printkl(CString str);
 extern void	OnTypeForGetadrT(UINT adr,Srom* p1,char* p2);
@@ -242,766 +246,767 @@ extern BOOL stopVis;
 	UINT bpadr;
 ////////////////////////////////////////////////
 
-void ThreaDeb(LPDWORD )
-{
-	int l,ls,i,t,it=0;
-	CString otl,ss,s1,s2,s3,s,longstr;
-	UINT bpadr;
-
-	for(;;)
+	void ThreaDeb(LPDWORD )
 	{
-	 prcommand=0;
-
-		if(!prkom)
+		try
 		{
-		dirVis = TRUE;
-		lineVis = TRUE;
-		stopVis = FALSE;
-		::SendMessage(hCom,WM_MDI191,1,1);
-		if(pBp)
-	{
-	HWND p2=GetDlgItem(hBp,IDC_BP);//->
-	::EnableWindow(p2,TRUE);
-	HWND p3=GetDlgItem(hBp,IDC_TBP);//->
-	::EnableWindow(p3,TRUE);
-	HWND p4=GetDlgItem(hBp,IDC_DELBP);//->
-	::EnableWindow(p4,TRUE);
-	HWND p5=GetDlgItem(hBp,IDC_DELALL);//->
-	::EnableWindow(p5,TRUE);
+			int l,ls,i,t,it=0;
+			CString otl,ss,s1,s2,s3,s,longstr;
+			UINT bpadr;
 
-		
-	}
-		}
-	///////////////////////////////////////////////////
-		if((prkom)&&!prT)
-		{
-			prT=1;SetEvent(kDirective);//PulseEvent(kDirective);
-		}
-		m_ActivAc=TRUE;		
-		WaitForSingleObject(eDirective, INFINITE);
-	  	 ResetEvent(eDirective);
-
-		 prcommand=1;
-	prT=0;
-	if(pBp)
-	{
-		HWND p2=GetDlgItem(hBp,IDC_BP);//->
-	::EnableWindow(p2,FALSE);
-	HWND p3=GetDlgItem(hBp,IDC_TBP);//->
-	::EnableWindow(p3,FALSE);
-	HWND p4=GetDlgItem(hBp,IDC_DELBP);//->
-	::EnableWindow(p4,FALSE);
-	HWND p5=GetDlgItem(hBp,IDC_DELALL);//->
-	::EnableWindow(p5,FALSE);
-	}
-	longstr=direct;
-	while(longstr!="")
-	{
-
-	l=longstr.Find(';');
-	if(l==(-1))
-	{
-		direct=longstr; longstr="";
-	}
-	else
-	{
-		direct=longstr.Left(l);
-		for(i=0;i<=l;i++) longstr.SetAt(i,' ');
-		longstr.TrimLeft();
-	}
-
-	Errs="# "+direct+" - "+"Ошибка";
-	s=direct;
-	s1=""; s2=""; s3="";
-
-	s.TrimLeft(); s.TrimRight();
-	if(s.IsEmpty()) 
-	{
-		prmdier(Errs);  continue;
-	}
-
-	i=s.Find(' ');t=s.Find('\t');
-	if((i==(-1)) && (t==(-1)))
-	{
-		s1=s; s="";
-	}
-	else
-	{
-				if(i==(-1)) it=t;
-		else if(t==(-1)) it=i;
-		else
-		{
-			if((i!=(-1)) && (t!=(-1)))
+			for(;;)
 			{
-				if(i>t) it=t;
-				else it=i;
-			}
-		}
-	s1=s.Left(it);
-	ls=s1.GetLength();
-	for(i=0;i<ls; i++) s.SetAt(i,' ');
-	s.TrimLeft();s.TrimRight();
-	}
-	s1.MakeUpper();
-	//////////////////////
-	if(s1=="SHELL")
-	{
-		system(s);
-		prmdi(direct);  continue;
-	}
-	///////////////////////////////////////// s2
-	if(!s.IsEmpty() && ((s1!="LOAD") &&(s1!="KILL") &&(s1!="ATTACH") &&(s1!="COMMAND") ))
-{
-	i=s.Find(' ');t=s.Find('\t');
-	if((i==(-1)) && (t==(-1)))
-	{
-		s2=s; s="";
-	}
-	else
-	{
-				if(i==(-1)) it=t;
-		else if(t==(-1)) it=i;
-		else
-		{
-			if((i!=(-1)) && (t!=(-1)))
-			{
-				if(i>t) it=t;
-				else it=i;
-			}
-		}
-	s2=s.Left(it);
-	ls=s2.GetLength();
-	for(i=0;i<ls; i++) s.SetAt(i,' ');
-	s.TrimLeft();s.TrimRight();
-	}
-}
-	if((s1=="LOAD") ||(s1=="KILL") ||(s1=="ATTACH") ||(s1=="COMMAND") )
-	{ s2=s; s="";s2.TrimLeft(); s2.TrimRight();}
-	////////////////////////////////////////// s3
-	if(!s.IsEmpty() && ((s1!="LOAD")&&(s1!="KILL")&&(s1!="ATTACH")&&(s1!="COMMAND")))
-{
-	i=s.Find(' ');t=s.Find('\t');
+				prcommand=0;
 
-	if((i==(-1)) && (t==(-1)))
-	{
-		s3=s; s="";
-	}
-	else
-	{
-				if(i==(-1)) it=t;
-		else if(t==(-1)) it=i;
-		else
-		{
-			if((i!=(-1)) && (t!=(-1)))
-			{
-				if(i>t) it=t;
-				else it=i;
-			}
-		}
-	s3=s.Left(it);
-	ls=s3.GetLength();
-	for(i=0;i<ls; i++) s.SetAt(i,' ');
-	s.TrimLeft();s.TrimRight();
-	}
-}
-	///////////////////////////////////////// анализ директшвы
-//////////////////////////////////////////
-// Вставка функций для КИА ЦВМ101
-	//prmdier(s1);
+				if(!prkom)
+				{
+					dirVis = TRUE;
+					lineVis = TRUE;
+					stopVis = FALSE;
+					::SendMessage(hCom,WM_MDI191,1,1);
+					if(pBp)
+					{
+						HWND p2=GetDlgItem(hBp,IDC_BP);//->
+						::EnableWindow(p2,TRUE);
+						HWND p3=GetDlgItem(hBp,IDC_TBP);//->
+						::EnableWindow(p3,TRUE);
+						HWND p4=GetDlgItem(hBp,IDC_DELBP);//->
+						::EnableWindow(p4,TRUE);
+						HWND p5=GetDlgItem(hBp,IDC_DELALL);//->
+						::EnableWindow(p5,TRUE);
+
+
+					}
+				}
+				///////////////////////////////////////////////////
+				if((prkom)&&!prT)
+				{
+					prT=1;SetEvent(kDirective);//PulseEvent(kDirective);
+				}
+				m_ActivAc=TRUE;		
+				WaitForSingleObject(eDirective, INFINITE);
+				ResetEvent(eDirective);
+
+				prcommand=1;
+				prT=0;
+				if(pBp)
+				{
+					HWND p2=GetDlgItem(hBp,IDC_BP);//->
+					::EnableWindow(p2,FALSE);
+					HWND p3=GetDlgItem(hBp,IDC_TBP);//->
+					::EnableWindow(p3,FALSE);
+					HWND p4=GetDlgItem(hBp,IDC_DELBP);//->
+					::EnableWindow(p4,FALSE);
+					HWND p5=GetDlgItem(hBp,IDC_DELALL);//->
+					::EnableWindow(p5,FALSE);
+				}
+				longstr=direct;
+				while(longstr!="")
+				{
+
+					l=longstr.Find(';');
+					if(l==(-1))
+					{
+						direct=longstr; longstr="";
+					}
+					else
+					{
+						direct=longstr.Left(l);
+						for(i=0;i<=l;i++) longstr.SetAt(i,' ');
+						longstr.TrimLeft();
+					}
+
+					Errs="# "+direct+" - "+"Ошибка";
+					s=direct;
+					s1=""; s2=""; s3="";
+
+					s.TrimLeft(); s.TrimRight();
+					if(s.IsEmpty()) 
+					{
+						prmdier(Errs);  continue;
+					}
+
+					i=s.Find(' ');t=s.Find('\t');
+					if((i==(-1)) && (t==(-1)))
+					{
+						s1=s; s="";
+					}
+					else
+					{
+						if(i==(-1)) it=t;
+						else if(t==(-1)) it=i;
+						else
+						{
+							if((i!=(-1)) && (t!=(-1)))
+							{
+								if(i>t) it=t;
+								else it=i;
+							}
+						}
+						s1=s.Left(it);
+						ls=s1.GetLength();
+						for(i=0;i<ls; i++) s.SetAt(i,' ');
+						s.TrimLeft();s.TrimRight();
+					}
+					s1.MakeUpper();
+					//////////////////////
+					if(s1=="SHELL")
+					{
+						system(s);
+						prmdi(direct);  continue;
+					}
+					///////////////////////////////////////// s2
+					if(!s.IsEmpty() && ((s1!="LOAD") &&(s1!="KILL") &&(s1!="ATTACH") &&(s1!="COMMAND") ))
+					{
+						i=s.Find(' ');t=s.Find('\t');
+						if((i==(-1)) && (t==(-1)))
+						{
+							s2=s; s="";
+						}
+						else
+						{
+							if(i==(-1)) it=t;
+							else if(t==(-1)) it=i;
+							else
+							{
+								if((i!=(-1)) && (t!=(-1)))
+								{
+									if(i>t) it=t;
+									else it=i;
+								}
+							}
+							s2=s.Left(it);
+							ls=s2.GetLength();
+							for(i=0;i<ls; i++) s.SetAt(i,' ');
+							s.TrimLeft();s.TrimRight();
+						}
+					}
+					if((s1=="LOAD") ||(s1=="KILL") ||(s1=="ATTACH") ||(s1=="COMMAND") )
+					{ s2=s; s="";s2.TrimLeft(); s2.TrimRight();}
+					////////////////////////////////////////// s3
+					if(!s.IsEmpty() && ((s1!="LOAD")&&(s1!="KILL")&&(s1!="ATTACH")&&(s1!="COMMAND")))
+					{
+						i=s.Find(' ');t=s.Find('\t');
+
+						if((i==(-1)) && (t==(-1)))
+						{
+							s3=s; s="";
+						}
+						else
+						{
+							if(i==(-1)) it=t;
+							else if(t==(-1)) it=i;
+							else
+							{
+								if((i!=(-1)) && (t!=(-1)))
+								{
+									if(i>t) it=t;
+									else it=i;
+								}
+							}
+							s3=s.Left(it);
+							ls=s3.GetLength();
+							for(i=0;i<ls; i++) s.SetAt(i,' ');
+							s.TrimLeft();s.TrimRight();
+						}
+					}
+					///////////////////////////////////////// анализ директшвы
+					//////////////////////////////////////////
+					// Вставка функций для КИА ЦВМ101
+					//prmdier(s1);
 #include "Dima_Files\Add_to_ThDeb.cpp"
-//////////////////////////////////////////
-	s1.MakeUpper();
-	if(s1=="SET") {
-			fSet(s2);
-				OnDisplay();	// In windows Display registers and memory
-				continue;};
-//////////////////////////////////
-			if(s1=="X") {
-		if((!s2.IsEmpty())&&(!s2.IsEmpty()))
-		{
-			if(s2.GetAt(0)!='/')
-			{
-				prmdier(Errs); continue;
+					//////////////////////////////////////////
+					s1.MakeUpper();
+					if(s1=="SET") {
+						fSet(s2);
+						OnDisplay();	// In windows Display registers and memory
+						continue;};
+						//////////////////////////////////
+						if(s1=="X") {
+							if((!s2.IsEmpty())&&(!s2.IsEmpty()))
+							{
+								if(s2.GetAt(0)!='/')
+								{
+									prmdier(Errs); continue;
+								}
+							}
+							fx(s2,s3); continue;}
+						/////////////////////////////////////////////////////////////
+
+						if(s1=="ATTACH")
+						{
+							if(s2.IsEmpty())
+							{
+								prmdier(Errs); continue;
+							}
+							if(s3!="")
+							{
+								prmdier(Errs); continue;
+							}
+							if(AttachRom(s2))
+							{
+								prmdier("# Команда  не выполнена"); continue;
+							}
+							else
+							{
+								prmdi("# Команда выполнена"); continue;
+							}
+						}
+						////////////////////////////////////////////////////////////
+						if(s1=="LOAD")
+						{
+							if(s2.IsEmpty())
+							{
+								prmdier(Errs); continue;
+							}
+							if(s3!="")
+							{
+								prmdier(Errs); continue;
+							}
+
+							if(LoadRom(s2))
+							{
+								prmdier("# Загрузка не выполнена"); continue;
+							}
+							else
+							{
+								Sleep(56);
+								OnDisplay();	// In windows Display registers and memory
+								prmdi("# Загрузка выполнена"); continue;
+							}
+						}
+						//////////////////////////////////////////////////////////
+						if(s1=="SCD")
+						{
+							if(s2=="*")
+							{
+								SetCurrentDirectory( LPCTSTR (DefaultDir ));
+								s1=s1+" * #" +DefaultDir;
+								prmdi(s1); continue;
+							}
+							if(!SetCurrentDirectory( LPCTSTR (s2 )))
+							{
+								prmdier(Errs); continue;
+							}
+							s1=s1+" "+s2;
+							prmdi(s1); continue;
+						}
+						/////////////////////////////////////////////////////
+						if(s1=="SSD")
+						{
+							if(!SetCurrentDirectory( LPCTSTR (SystemDir )))
+							{
+								prmdier(Errs); continue;
+							}
+							prmdi(s1); continue;
+						}
+						///////////////////////////////////////////
+						if(s1=="PCD")
+						{char bufp[1000];
+
+						GetCurrentDirectory(1000, &bufp[0]);  // найти текущую директорию
+						s2=(char*)bufp;
+						s2=s1+" # "+s2;
+
+						prmdi(s2); continue;
+						}
+						/////////////////////////////////////////////////////////////
+						if(s1=="KILL")
+						{
+							if(s2.IsEmpty())
+							{
+								prmdier(Errs); continue;
+							}
+							s3=s2;s3.MakeUpper();
+							if(s3=="ALL")
+							{
+								KillAll(); continue;
+							}
+							else
+
+							{prmdi(direct);KillRom(s2); continue;}
+						}
+						/////////////////////////////////////////////////
+						if(s1=="JUMP")
+						{
+							if(s3!="")
+							{
+								prmdier(Errs); continue;
+							}
+							if(s2.IsEmpty())
+							{
+								prmdier(Errs); continue;
+							}
+							if(fjmp(s2,0))
+							{
+								prmdier("# команда не выполнена 3");
+								continue;
+							}
+							OnDisplay();	// In windows Display registers and memory
+							OnDisLoc();	 continue;
+						}
+						////////////////////////////////////
+						/*	if(s1=="GETADR")
+						{
+						if(s3!="")
+						{
+						prmdier(Errs); continue;
+						}
+						if(s2.Find('/')==s2.Find('\\'))
+						{
+						if(AdrFromIdent( s2, M_adr, Me_im))
+						{
+						prmdier(Errs);
+						prmdier("# невозможно определить адрес");
+						continue;
+						}
+						ss.Format("%08X",M_adr);
+						direct="GetAdr  "+Me_im;
+						prmdi(direct);
+						ss="# Адрес="+ss;
+						prmdi(ss);
+						gruppa[0]=M_adr;
+						continue;
+						}
+						if( NomToAdr( s2, bpadr))	
+						{
+						prmdier(Errs);
+						prmdier("# невозможно определить адрес");
+						continue;
+						}
+						ss.Format("%08X",bpadr);
+						gruppa[0]=bpadr;
+						prmdi(direct);
+						ss="# Адрес="+ss;
+						prmdi(ss);
+						continue;
+						}
+						*/
+						////////////////////////////////////
+						if(s1=="GETADR")
+						{
+							if(s3!="")
+							{
+								prmdier(Errs); continue;
+							}
+							OnPrintForGetadr(s2,s2);
+							continue;
+						}
+						///////////////////////////////////////////////////////////
+						////////////////////////////////////
+						if(s1=="BREAK")
+						{
+							if(s3!="")
+							{
+								prmdier(Errs); continue;
+							}
+							if(s2.GetAt(0)=='*')
+							{
+								AddBreak(0,"",s2);	// добавление новой breakpoint
+								continue;
+							}
+							if(s2.Find('/')==s2.Find('\\'))
+							{
+								if(AdrFromIdent( s2, M_adr, Me_im))
+								{
+									prmdier(Errs);
+									prmdier("# невозможно определить адрес");
+									continue;
+								}
+								ss.Format("*%08X",M_adr);
+								direct="break  "+Me_im;
+								AddBreak(0,Me_im,ss);	// добавление новой breakpoint
+								continue;
+							}
+							if( NomToAdr( s2, bpadr))	
+							{
+								prmdier(Errs);
+								prmdier("# невозможно определить адрес");
+								continue;
+							}
+							ss.Format("*%08X",bpadr);
+							AddBreak(0,s2,ss);	// добавление новой breakpoint
+							::SendMessage(m_W,WM_MDI188,0,0);
+							continue;
+						}
+						///////////////////////////////////////////////////////////
+						if(s1=="TBREAK")
+						{
+							if(s3!="")
+							{
+								prmdier(Errs); continue;
+							}
+							if(s2.GetAt(0)=='*')
+							{
+								AddBreak(1,"",s2);	// добавление новой breakpoint
+								continue;
+							}
+							if(s2.Find('/')==s2.Find('\\'))
+							{
+								if(AdrFromIdent( s2, M_adr, Me_im))
+								{
+									prmdier(Errs);
+									prmdier("# невозможно определить адрес");
+									continue;
+								}
+								ss.Format("*%08X",M_adr);
+								direct="tbreak  "+Me_im;
+								AddBreak(1,Me_im,ss);	// добавление новой breakpoint
+								continue;
+							}
+
+							if( NomToAdr( s2, bpadr))		//BpAdr(s2,&bpadr))
+							{
+								prmdier(Errs);
+								prmdier("# невозможно определить адрес");
+								continue;
+							}
+							ss.Format("*%08X",bpadr);
+							AddBreak(1,s2,ss);	// добавление новой breakpoint
+							::SendMessage(m_W,WM_MDI188,0,0);
+							continue;
+						}
+						/////////////////////////////////////////////////////////
+						if(s1=="DELETE")
+						{
+							if(s2.IsEmpty()) 
+							{
+								DelAll(); continue;
+							}
+							DelBreak(s2);	// delete breakpoint
+
+
+							continue;
+						}
+						/////////////////////////////////////////////////
+						if(s1=="INFO")
+						{
+							s2.MakeUpper();
+
+							if(s2=="LOCALS") 
+							{
+
+								//			fLocInRes();
+								continue;
+							}
+							else
+								VivRegs(s2,s3);
+							continue;
+						}
+						////////////////////////////////////////////////
+						if(s1=="STEPI")
+						{
+							fstepi();
+							OnDisplay();OnDisLoc();	// In windows Display registers and memory
+							continue;
+						}
+						////////////////////////////////////////////////
+						if(s1=="NEXTI")
+						{
+							fnexti();
+							OnDisplay();OnDisLoc();	// In windows Display registers and memory
+							continue;
+						}
+
+						////////////////////////////////////////////////
+						////////////////////////////////////////////////
+						if(s1=="STEP")
+						{
+							fstep();
+							OnDisplay();OnDisLoc();	// In windows Display registers and memory
+							continue;
+						}
+
+						////////////////////////////////////////////////
+						////////////////////////////////////////////////
+						if(s1=="NEXT")
+						{
+							fnext();
+							OnDisplay();OnDisLoc();	// In windows Display registers and memory
+							continue;
+						}
+
+						////////////////////////////////////////////////
+						if((s1=="CONTINUE") || (s1=="CONTIN"))
+						{
+							fcontin();
+							OnDisplay();	OnDisLoc();// In windows Display registers and memory
+							continue;
+						}
+						////////////////////////////////////////////////
+						if ((s1=="DISASSEMBLE") || (s1=="DIS"))
+						{
+							OnDis(s2,s3);
+							continue;
+						}
+						///////////////////////////////////
+						/*
+						if(s1=="PAUSE")
+						{
+						::MessageBox(NULL,"Для продолжения нажми кнопку ОК или клавишу Enter","Приостанов" , 
+						MB_OK|MB_ICONINFORMATION);
+						continue;
+						}
+						*/
+
+						if(s1=="DUMP")
+						{
+
+							if(s3=="") {prmdier(Errs); continue;}
+							if(s2=="") {prmdier(Errs); continue;}
+							if(s2.GetAt(0)!='/') {prmdier(Errs); continue;}
+
+							if(OnDump(s2,s3))
+							{
+								prmdier("# команда не выполнена 4");
+							}
+							continue;
+						}
+						//////////////////////////////////////////////////////////
+
+						if(s1=="COMMAND")
+						{
+							OnSou(s2);
+							continue;
+						}
+						//////////////////////////////////
+						if(s1=="RESET")
+						{
+							union {
+								UINT w;
+								UCHAR ch[4];
+							}buf;
+							s2.MakeLower();
+							if(s2=="")
+							{
+								buf.w=0x025;
+								CHECK_PKO(Pko(WREG,
+									OU,	
+									RReset,
+									1,	
+									&buf.ch[0]
+								), 1);
+								prmdi("Reset");
+								continue;
+							}
+							buf.w=0x2A;
+							if(s2.Find("f")!=(-1))
+							{
+
+								buf.w=buf.w&0x33;buf.w=buf.w|0x4;
+							}
+							if(s2.Find("p")!=(-1))
+							{
+
+								buf.w=buf.w&0x3C;buf.w=buf.w|0x1;
+							}
+
+							if(buf.w!=0x2A)
+							{
+								CHECK_PKO(Pko(WREG,
+									OU,	
+									RReset,
+									1,	
+									&buf.ch[0]
+								), 1);
+								prmdi("Reset");
+								continue;
+							}
+							continue;
+						}
+						/////////////////////////////////
+						if(s1=="STARTROM")
+						{
+							union {
+								UINT w;
+								UCHAR ch[4];
+							}buf;
+							buf.w=0x0000000;
+							CHECK_PKO(Pko(WREG,
+								OU,	
+								7,
+								4,	
+								&buf.ch[0]
+							), 4);
+							prmdi("StartRom");
+							continue;
+						}
+						//////////////////////////////////
+						/////////////////////////////////
+						if(s1=="STARTRAM")
+						{
+							union {
+								UINT w;
+								UCHAR ch[4];
+							}buf;
+							buf.w=0x0000004;
+							CHECK_PKO(Pko(WREG,
+								OU,	
+								7,
+								4,	
+								&buf.ch[0]
+							), 4);
+							prmdi("StartRam");
+							continue;
+						}
+						//////////////////////////////////
+						if(s1=="STOP")
+						{
+							union {
+								UINT w;
+								UCHAR ch[4];
+							}buf;
+							s2.MakeLower();
+							if(s2=="")
+							{
+								buf.w=0x00800044;
+								CHECK_PKO(Pko(WREG,
+									OU,	
+									RAcCh,
+									1,	
+									&buf.ch[0]
+								), 1);
+								prmdi("Stop");
+								continue;
+							}
+							buf.w=0x00800088;
+							if(s2.Find("t")!=(-1))
+							{
+								//останов времени
+								buf.w=buf.w&0x008000C0;
+								buf.w=buf.w|0x4;
+							}
+
+							if(s2.Find("p")!=(-1))
+							{
+								//останов CPU
+								//buf.w=buf.w&0x0080000C;buf.w=buf.w|0x40;
+								buf.w=buf.w&0x0080004C;
+								buf.w=buf.w|0x40;//&&&&
+							}
+
+							if(buf.w!=0x00800088)
+							{
+								CHECK_PKO(Pko(WREG,
+									OU,	
+									RAcCh,
+									1,	
+									&buf.ch[0]
+								), 1);
+								prmdi(direct);
+								continue;
+							}
+							continue;
+						}
+						//////////////////////////////////
+						if(s1=="GO")
+						{
+							union {
+								UINT w;
+								UCHAR ch[4];
+							}buf;
+
+							s2.MakeLower();
+
+							if(s2=="")
+							{
+								buf.w=0x00800000;
+
+								CHECK_PKO(Pko(WREG,
+									OU,	
+									RAcCh,
+									1,	
+									&buf.ch[0]
+								), 1);
+
+								prmdi(direct);
+								continue;
+							}
+
+							buf.w=0x00800088;
+
+							if(s2.Find("t")!=(-1))
+							{
+								//buf.w=buf.w&0x008000C0;buf.w=buf.w|0x0;		
+								buf.w=buf.w&0x0080000C4;
+								//			buf.w=buf.w|0x0;//???
+							}
+
+							if(s2.Find("p")!=(-1))
+							{
+								///buf.w=buf.w&0x0080000C;buf.w=buf.w|0x00;		
+								buf.w=buf.w&0x0080004C;
+								//			buf.w=buf.w|0x00;//???
+							}
+
+							if(buf.w!=0x00800088)
+							{
+								CHECK_PKO(Pko(WREG,
+									OU,	
+									RAcCh,
+									1,	
+									&buf.ch[0]
+								), 1);
+
+								prmdi(direct);
+								continue;
+							}
+
+							continue;
+						}
+						/////////////////////////////////
+						//////////////////////////////////
+						/*
+						if(s1=="TYPE")
+						{
+
+						if(s2=="") 
+						{prmdier(Errs); continue;}
+						OnTypeT(s2); continue;
+						}
+						*/
+						//////////////////////////////////
+						if(s1=="PRINT")
+						{
+
+							if(s2=="") 
+							{prmdier(Errs); continue;}
+							OnPrintR(s2,s2); continue;
+						}
+						if(s1=="WRITE")
+						{
+
+							if(s3=="") {prmdier(Errs); continue;}
+							if(s2=="") {prmdier(Errs); continue;}
+							if(s2.GetAt(0)!='/') {prmdier(Errs); continue;}
+
+							if(OnWrite(s2,s3))
+							{
+								prmdier("# команда не выполнена 5");
+							}
+							Sleep(46);
+							OnDisplay();	// In windows Display registers and memory
+							continue;
+						}
+						//////////////////////////////////////////////
+						//	#include "Add_to_Thdeb.cpp"
+
+						prmdier(Errs);bib(); continue;
+				}
 			}
 		}
-		fx(s2,s3); continue;}
-/////////////////////////////////////////////////////////////
-
-	if(s1=="ATTACH")
-	{
-		if(s2.IsEmpty())
+		catch(const SerialError& e)
 		{
-			prmdier(Errs); continue;
-		}
-	if(s3!="")
-		{
-			prmdier(Errs); continue;
-		}
-		if(AttachRom(s2))
-	{
-		prmdier("# Команда  не выполнена"); continue;
+			prmdier("# Исключительная ситуация при валидации обменов по ПКО");
+			prmdier(e.what());
+            globError = TRUE;
+            jarus = 1;
+            SetEvent(kDirective);
+		};
+		ExitThread(TRUE);
 	}
-	else
-	{
-	prmdi("# Команда выполнена"); continue;
-	}
-	}
-////////////////////////////////////////////////////////////
-	if(s1=="LOAD")
-	{
-		if(s2.IsEmpty())
-		{
-			prmdier(Errs); continue;
-		}
-	if(s3!="")
-		{
-			prmdier(Errs); continue;
-		}
-		
-		if(LoadRom(s2))
-	{
-		prmdier("# Загрузка не выполнена"); continue;
-	}
-	else
-	{
-		Sleep(56);
-	OnDisplay();	// In windows Display registers and memory
-	prmdi("# Загрузка выполнена"); continue;
-	}
-	}
-	//////////////////////////////////////////////////////////
-	if(s1=="SCD")
-	{
-		if(s2=="*")
-		{
-		SetCurrentDirectory( LPCTSTR (DefaultDir ));
-			s1=s1+" * #" +DefaultDir;
-	prmdi(s1); continue;
-		}
-		if(!SetCurrentDirectory( LPCTSTR (s2 )))
-		{
-			prmdier(Errs); continue;
-		}
-		s1=s1+" "+s2;
-			prmdi(s1); continue;
-	}
-/////////////////////////////////////////////////////
-	if(s1=="SSD")
-	{
-		if(!SetCurrentDirectory( LPCTSTR (SystemDir )))
-		{
-			prmdier(Errs); continue;
-		}
-			prmdi(s1); continue;
-	}
-///////////////////////////////////////////
-	if(s1=="PCD")
-	{char bufp[1000];
-
-			 GetCurrentDirectory(1000, &bufp[0]);  // найти текущую директорию
-	s2=(char*)bufp;
-	s2=s1+" # "+s2;
-
-			prmdi(s2); continue;
-	}
-/////////////////////////////////////////////////////////////
-	if(s1=="KILL")
-	{
-		if(s2.IsEmpty())
-		{
-			prmdier(Errs); continue;
-		}
-		s3=s2;s3.MakeUpper();
-		if(s3=="ALL")
-		{
-			KillAll(); continue;
-		}
-		else
-
-		{prmdi(direct);KillRom(s2); continue;}
-	}
-	/////////////////////////////////////////////////
-	if(s1=="JUMP")
-	{
-	if(s3!="")
-		{
-			prmdier(Errs); continue;
-		}
-		if(s2.IsEmpty())
-		{
-			prmdier(Errs); continue;
-		}
-	if(fjmp(s2,0))
-	{
-		prmdier("# команда не выполнена 3");
-		continue;
-	}
-	OnDisplay();	// In windows Display registers and memory
-		OnDisLoc();	 continue;
-	}
-////////////////////////////////////
-/*	if(s1=="GETADR")
-	{
-	if(s3!="")
-		{
-			prmdier(Errs); continue;
-		}
-		if(s2.Find('/')==s2.Find('\\'))
-		{
-			if(AdrFromIdent( s2, M_adr, Me_im))
-			{
-			prmdier(Errs);
-			prmdier("# невозможно определить адрес");
-			continue;
-			}
-	ss.Format("%08X",M_adr);
-	direct="GetAdr  "+Me_im;
-	prmdi(direct);
-	ss="# Адрес="+ss;
-	prmdi(ss);
-	gruppa[0]=M_adr;
-			 continue;
-	}
-	if( NomToAdr( s2, bpadr))	
-	{
-		prmdier(Errs);
-		prmdier("# невозможно определить адрес");
-		continue;
-	}
-	ss.Format("%08X",bpadr);
-	gruppa[0]=bpadr;
-	prmdi(direct);
-	ss="# Адрес="+ss;
-	prmdi(ss);
-			 continue;
-	}
-*/
-////////////////////////////////////
-	if(s1=="GETADR")
-	{
-	if(s3!="")
-		{
-			prmdier(Errs); continue;
-		}
-	OnPrintForGetadr(s2,s2);
-	continue;
-	}
-  ///////////////////////////////////////////////////////////
-  ////////////////////////////////////
-	if(s1=="BREAK")
-	{
-	if(s3!="")
-		{
-			prmdier(Errs); continue;
-		}
-		if(s2.GetAt(0)=='*')
-		{
-			AddBreak(0,"",s2);	// добавление новой breakpoint
-			 continue;
-		}
-		if(s2.Find('/')==s2.Find('\\'))
-		{
-			if(AdrFromIdent( s2, M_adr, Me_im))
-			{
-			prmdier(Errs);
-			prmdier("# невозможно определить адрес");
-			continue;
-			}
-	ss.Format("*%08X",M_adr);
-	direct="break  "+Me_im;
-		AddBreak(0,Me_im,ss);	// добавление новой breakpoint
-			 continue;
-	}
-	if( NomToAdr( s2, bpadr))	
-	{
-		prmdier(Errs);
-		prmdier("# невозможно определить адрес");
-		continue;
-	}
-	ss.Format("*%08X",bpadr);
-		AddBreak(0,s2,ss);	// добавление новой breakpoint
-			::SendMessage(m_W,WM_MDI188,0,0);
-			 continue;
-	}
-///////////////////////////////////////////////////////////
-	if(s1=="TBREAK")
-	{
-	if(s3!="")
-		{
-			prmdier(Errs); continue;
-		}
-		if(s2.GetAt(0)=='*')
-		{
-			AddBreak(1,"",s2);	// добавление новой breakpoint
-			 continue;
-		}
-		if(s2.Find('/')==s2.Find('\\'))
-		{
-			if(AdrFromIdent( s2, M_adr, Me_im))
-			{
-			prmdier(Errs);
-			prmdier("# невозможно определить адрес");
-			continue;
-			}
-	ss.Format("*%08X",M_adr);
-	direct="tbreak  "+Me_im;
-		AddBreak(1,Me_im,ss);	// добавление новой breakpoint
-			 continue;
-		}
-
-	if( NomToAdr( s2, bpadr))		//BpAdr(s2,&bpadr))
-	{
-		prmdier(Errs);
-		prmdier("# невозможно определить адрес");
-		continue;
-	}
-	ss.Format("*%08X",bpadr);
-		AddBreak(1,s2,ss);	// добавление новой breakpoint
-			::SendMessage(m_W,WM_MDI188,0,0);
-			 continue;
-	}
-	/////////////////////////////////////////////////////////
-	if(s1=="DELETE")
-	{
-		if(s2.IsEmpty()) 
-		{
-			DelAll(); continue;
-		}
-			DelBreak(s2);	// delete breakpoint
-
-
-		continue;
-	}
-	/////////////////////////////////////////////////
-	if(s1=="INFO")
-	{
-	s2.MakeUpper();
-
-		if(s2=="LOCALS") 
-		{
-			
-//			fLocInRes();
-			continue;
-		}
-		else
-		VivRegs(s2,s3);
-		continue;
-	}
-////////////////////////////////////////////////
-	if(s1=="STEPI")
-	{
-		fstepi();
-		OnDisplay();OnDisLoc();	// In windows Display registers and memory
-	continue;
-	}
-////////////////////////////////////////////////
-	if(s1=="NEXTI")
-	{
-		fnexti();
-	OnDisplay();OnDisLoc();	// In windows Display registers and memory
-		continue;
-	}
-
-////////////////////////////////////////////////
-////////////////////////////////////////////////
-	if(s1=="STEP")
-	{
-		fstep();
-		OnDisplay();OnDisLoc();	// In windows Display registers and memory
-	continue;
-	}
-
-////////////////////////////////////////////////
-////////////////////////////////////////////////
-	if(s1=="NEXT")
-	{
-		fnext();
-	OnDisplay();OnDisLoc();	// In windows Display registers and memory
-		continue;
-	}
-
-////////////////////////////////////////////////
-	if((s1=="CONTINUE") || (s1=="CONTIN"))
-	{
-		fcontin();
-	OnDisplay();	OnDisLoc();// In windows Display registers and memory
-		continue;
-	}
-////////////////////////////////////////////////
-	if ((s1=="DISASSEMBLE") || (s1=="DIS"))
-	{
-		OnDis(s2,s3);
-		continue;
-	}
-///////////////////////////////////
-	/*
-	if(s1=="PAUSE")
-	{
-::MessageBox(NULL,"Для продолжения нажми кнопку ОК или клавишу Enter","Приостанов" , 
-				MB_OK|MB_ICONINFORMATION);
-					continue;
-	}
-	*/
-
-	if(s1=="DUMP")
-	{
-
-	if(s3=="") {prmdier(Errs); continue;}
-	if(s2=="") {prmdier(Errs); continue;}
-	if(s2.GetAt(0)!='/') {prmdier(Errs); continue;}
-	
-	if(OnDump(s2,s3))
-	{
-		prmdier("# команда не выполнена 4");
-	}
-	continue;
-	}
-	//////////////////////////////////////////////////////////
-
-	if(s1=="COMMAND")
-	{
-		OnSou(s2);
-		continue;
-	}
-//////////////////////////////////
-	if(s1=="RESET")
-	{
-	union {
-			UINT w;
-		UCHAR ch[4];
-		}buf;
-	s2.MakeLower();
-	if(s2=="")
-	{
-		buf.w=0x025;
-	Pko(WREG,
-		OU,	
-		RReset,
-		1,	
-		&buf.ch[0]
-		);
-	prmdi("Reset");
-		continue;
-	}
-	buf.w=0x2A;
-	if(s2.Find("f")!=(-1))
-	{
-
-		buf.w=buf.w&0x33;buf.w=buf.w|0x4;
-	}
-	if(s2.Find("p")!=(-1))
-	{
-
-		buf.w=buf.w&0x3C;buf.w=buf.w|0x1;
-	}
-
-	if(buf.w!=0x2A)
-	{
-	Pko(WREG,
-		OU,	
-		RReset,
-		1,	
-		&buf.ch[0]
-		);
-	prmdi("Reset");
-		continue;
-	}
-	continue;
-	}
-/////////////////////////////////
-	if(s1=="STARTROM")
-	{
-	union {
-			UINT w;
-		UCHAR ch[4];
-		}buf;
-		buf.w=0x0000000;
-	Pko(WREG,
-		OU,	
-		7,
-		4,	
-		&buf.ch[0]
-		);
-	prmdi("StartRom");
-		continue;
-	}
-//////////////////////////////////
-/////////////////////////////////
-	if(s1=="STARTRAM")
-	{
-	union {
-			UINT w;
-		UCHAR ch[4];
-		}buf;
-		buf.w=0x0000004;
-	Pko(WREG,
-		OU,	
-		7,
-		4,	
-		&buf.ch[0]
-		);
-	prmdi("StartRam");
-		continue;
-	}
-//////////////////////////////////
-	if(s1=="STOP")
-	{
-	union {
-			UINT w;
-		UCHAR ch[4];
-		}buf;
-	s2.MakeLower();
-	if(s2=="")
-	{
-		buf.w=0x00800044;
-	Pko(WREG,
-		OU,	
-		RAcCh,
-		1,	
-		&buf.ch[0]
-		);
-	prmdi("Stop");
-		continue;
-	}
-	buf.w=0x00800088;
-	if(s2.Find("t")!=(-1))
-	{
-	//останов времени
-		buf.w=buf.w&0x008000C0;
-		buf.w=buf.w|0x4;
-	}
-	
-	if(s2.Find("p")!=(-1))
-	{
-	//останов CPU
-	   //buf.w=buf.w&0x0080000C;buf.w=buf.w|0x40;
-		buf.w=buf.w&0x0080004C;
-		buf.w=buf.w|0x40;//&&&&
-	}
-
-	if(buf.w!=0x00800088)
-	{
-	Pko(WREG,
-		OU,	
-		RAcCh,
-		1,	
-		&buf.ch[0]
-		);
-	prmdi(direct);
-		continue;
-	}
-	continue;
-	}
-//////////////////////////////////
-	if(s1=="GO")
-	{
-		union {
-				UINT w;
-				UCHAR ch[4];
-				}buf;
-
-		s2.MakeLower();
-
-		if(s2=="")
-		{
-			buf.w=0x00800000;
-
-			Pko(WREG,
-				OU,	
-				RAcCh,
-				1,	
-				&buf.ch[0]
-				);
-
-			prmdi(direct);
-			continue;
-		}
-
-		buf.w=0x00800088;
-
-		if(s2.Find("t")!=(-1))
-		{
-//buf.w=buf.w&0x008000C0;buf.w=buf.w|0x0;		
-			buf.w=buf.w&0x0080000C4;
-//			buf.w=buf.w|0x0;//???
-		}
-
-		if(s2.Find("p")!=(-1))
-		{
-///buf.w=buf.w&0x0080000C;buf.w=buf.w|0x00;		
-			buf.w=buf.w&0x0080004C;
-//			buf.w=buf.w|0x00;//???
-		}
-
-		if(buf.w!=0x00800088)
-		{
-			Pko(WREG,
-				OU,	
-				RAcCh,
-				1,	
-				&buf.ch[0]
-		);
-			
-		prmdi(direct);
-		continue;
-	}
-	
-	continue;
-	}
-/////////////////////////////////
-//////////////////////////////////
-	/*
-	if(s1=="TYPE")
-	{
-
-	if(s2=="") 
-	{prmdier(Errs); continue;}
-		OnTypeT(s2); continue;
-	}
-	*/
-//////////////////////////////////
-	if(s1=="PRINT")
-	{
-
-	if(s2=="") 
-	{prmdier(Errs); continue;}
-		OnPrintR(s2,s2); continue;
-	}
-	if(s1=="WRITE")
-	{
-
-	if(s3=="") {prmdier(Errs); continue;}
-	if(s2=="") {prmdier(Errs); continue;}
-	if(s2.GetAt(0)!='/') {prmdier(Errs); continue;}
-	
-	if(OnWrite(s2,s3))
-	{
-		prmdier("# команда не выполнена 5");
-	}
-	Sleep(46);
-	OnDisplay();	// In windows Display registers and memory
-	continue;
-	}
-//////////////////////////////////////////////
-//	#include "Add_to_Thdeb.cpp"
-
-	prmdier(Errs);bib(); continue;
-	
-	
-
-
-
-
-
-	
-	}
-
-
-	}
-	ExitThread(TRUE);
-}
-	/////////////////////////////////////////////////////////
-	//обработка SET *////////////////////////////
+/////////////////////////////////////////////////////////
+//обработка SET *////////////////////////////
 int fSet(CString str)
 {
 		CString str1,str2,name,base_name,base_path,otl;
@@ -1089,12 +1094,12 @@ int fSet(CString str)
 		}
 		if(tip=='f')
 		{
-		Pko(WMEMP,
+		CHECK_PKO(Pko(WMEMP,
 		OU,
 		 adr,	
 		4,	
 		&dat1.ch[0]
-		);
+		), 4);
 
 		}
 
@@ -1589,7 +1594,7 @@ int fjmp(CString adrs,int pr)	// pr=0 - JMP, CONTIN
 		prmdier(otl);
 	}
 	}
-	WdatAdr(adr_mail+adr_contact,mk_gop);	// продолжим
+	CHECK_MEMOP(WdatAdr(adr_mail+adr_contact,mk_gop));	// продолжим
 	
 	}
 	/// уберем breakpoints
@@ -1839,7 +1844,7 @@ int BreakIn(UINT )
 		if((m_bp[i].pr==0)) //|| (m_bp[i].adr==adr) ||
 			continue;
 	m_bp[i].save=ReadWord(m_bp[i].adr);
-		WdatAdr(m_bp[i].adr,K_BREAK);
+		CHECK_MEMOP(WdatAdr(m_bp[i].adr,K_BREAK));
 	}
 	return(0);
 }
@@ -1850,7 +1855,7 @@ int BreakOff(void)
 	for(int i=0;i<1000;i++)
 	{
 		if(m_bp[i].pr==0)  continue;
-		WdatAdr(m_bp[i].adr,m_bp[i].save);
+		CHECK_MEMOP(WdatAdr(m_bp[i].adr,m_bp[i].save));
 	}
 	return(0);
 }

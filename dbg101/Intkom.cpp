@@ -10,6 +10,7 @@ extern BOOL dirVis;
 extern BOOL lineVis;
 extern BOOL stopVis;
 extern BOOL taVis;
+extern BOOL globError;
 
 extern CBp *pBp;
 extern HWND hCom;
@@ -344,7 +345,7 @@ stroka:
 
 	  //-------- Читаем строку и начинаем анализировать ее:
 
-	   if(myf.ReadString(sitstr)==FALSE) //Не конец ли файла ?
+	   if(myf.ReadString(sitstr)==FALSE || globError) //Не конец ли файла ?
 	   {    myf.Close( );                //Закрываем исчерпанный файл.
 
 		  if(jarus==1)                //Не конец ли ком.файла ВООБЩЕ?
@@ -470,10 +471,24 @@ end: if(incl==0) {unist(jarus);    //Уничтожили переменные яруса jarus.
 		mclient->TxMsg()->SetMessage(StartTimestamp.GetBuffer());
 		mclient->PostData();
 		//AfxGetMainWnd()->CloseAllDocuments();
-		CWnd* wn = AfxGetApp ()->GetMainWnd ();
-		wn->PostMessage(WM_QUIT); //WM_CLOSE
-		//Sleep(1000);
+		//AfxGetApp()->CloseAllDocuments(true);
+		Sleep(100);
+		//AfxGetApp()->GetMainWnd()->PostMessage(WM_CLOSE);
+		AfxGetApp()->GetMainWnd()->PostMessage(WM_QUIT); //WM_CLOSE
+		//Sleep (1000);
 		//PostQuitMessage(2);
+	}
+	else
+	{
+		//AfxGetApp()->CloseAllDocuments(false);
+		//Sleep(100);
+		//AfxGetApp()->HideApplication();
+
+		// close all documents first
+		//AfxGetApp()->CloseAllDocuments(FALSE);
+		//AfxGetApp()->GetMainWnd()->PostMessage(WM_CLOSE);
+        //AfxGetApp()->GetMainWnd()->PostMessage(WM_QUIT); //WM_CLOSE
+
 	};
 	ExitThread(TRUE);  
      }

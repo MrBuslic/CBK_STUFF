@@ -641,7 +641,7 @@ public:
     virtual BOOL Load(CFile *fp);               // load from file
 	virtual BOOL LoadFromResource(const char * lpszResource);       // load from a resource
 	virtual BOOL LoadFromResource(UINT nID)
-				{ return (LoadFromResource(MAKEINTRESOURCE(nID))); };
+				{ return (LoadFromResource(MAKEINTRESOURCEA(nID))); };
 
     virtual void Draw(CDC *pDC, int x, int y);
 	virtual void Draw(CDC *pDC, int x, int y, int cx, int cy); 

@@ -229,12 +229,12 @@ void prmdi(CString str)
 	fkl.Lock();
 	strmdi=str;
 	::SendMessage(m_W,WM_MDI1,0,0);
-	//if (mclient->IsValid())
-	//{
-	//	mclient->TxMsg()->Clear();
-	//	mclient->TxMsg()->SetMessage(str.GetBuffer());
-	//	mclient->PostData();
-	//};
+	if (mclient->IsValid())
+	{
+		mclient->TxMsg()->Clear();
+		mclient->TxMsg()->SetMessage(str.GetBuffer());
+		mclient->PostData();
+	};
 	fkl.Unlock();
 
 }
@@ -258,12 +258,12 @@ void prmdier(CString str)
 	fkl.Lock();
 	strmdi=str;
 	::SendMessage(m_W,WM_MDI1,0,0);
-	//if (mclient->IsValid())
-	//{
-	//	mclient->TxMsg()->Clear();
-	//	mclient->TxMsg()->SetMessage(str.GetBuffer());
-	//	mclient->PostData();
-	//};
+	if (mclient->IsValid())
+	{
+		mclient->TxMsg()->Clear();
+		mclient->TxMsg()->SetMessage(str.GetBuffer());
+		mclient->PostData();
+	};
 	fkl.Unlock();
 
 }

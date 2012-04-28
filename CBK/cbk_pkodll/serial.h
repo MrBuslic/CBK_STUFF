@@ -108,7 +108,7 @@ public:
 
 	// VM switching for 4-in-1 interface mode
 	static const int s_iMaxVMs = 4;
-	eCBK_VM GetCurrentVM();
+	eCBK_VM GetCurrentVM() const;
 	bool SwitchVM(eCBK_VM vm);
 
 protected:

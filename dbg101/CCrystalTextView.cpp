@@ -178,6 +178,9 @@ END_MESSAGE_MAP()
 	EXPAND_PRIMITIVE(MoveCtrlEnd, TextEnd)
 #undef EXPAND_PRIMITIVE
 
+//#define AFX_ZERO_INIT_OBJECT(x) ZeroMemory(this, sizeof(x))
+#define AFX_ZERO_INIT_OBJECT(base_class) \
+memset(((base_class*)this)+1, 0, sizeof(*this) - sizeof(class base_class));
 
 /////////////////////////////////////////////////////////////////////////////
 // CCrystalTextView construction/destruction

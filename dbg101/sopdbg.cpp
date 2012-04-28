@@ -1990,23 +1990,23 @@ void ThreadInter(void)
 			UINT w;
 		UCHAR ch[4];
 		}buf;
-		WdatAdr(0xA8000048,0x0);
+		CHECK_MEMOP(WdatAdr(0xA8000048,0x0));
 
 			buf.w=0x400088;
-			int otv=Pko(INTER,
+			CHECK_PKO(Pko(INTER,
 		OU,	
 		RAcCh,
 		4,	
 		&buf.ch[0]	
-		);
+		), 4);
 	Sleep(10);
 			buf.w=0x00088;
-			 otv=Pko(INTER,
+			 CHECK_PKO(Pko(INTER,
 		OU,	
 		RAcCh,
 		4,	
 		&buf.ch[0]
-		);
+		), 4);
 
 	ExitThread(TRUE);
 }
@@ -2023,6 +2023,8 @@ void CLdbgApp::OnReset()
 ////////////////////////////////////////////
 void ThreadReset(void)
 {
+	try
+	{
 		union {
 			UINT w;
 		UCHAR ch[4];
@@ -2030,13 +2032,19 @@ void ThreadReset(void)
 
 
 	buf.w=0x025;
-	Pko(RESET,
+	CHECK_PKO(Pko(RESET,
 		OU,
 		RReset,
 		1,	
 		&buf.ch[0]
-		);
+		), 1);
+	}
+	catch(const SerialError& err)
+	{
+		prmdier("Îרטבךא סבנמסא ÖÁÊ");
+	};
 	ExitThread(TRUE);
+
 }
 ////////////////////////////////
 CString OnGlob(CString name)
