@@ -1,0 +1,59 @@
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CBKFlash", "CBKFlash\CBKFlash.vcxproj", "{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cbk_pkodll", "cbk_pkodll\RomChipDll.vcxproj", "{C9101A94-3FBB-4745-8E7C-E27738E6EF45}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CBKFlash_ctest", "CBKFlash_ctest\CBKFlash_ctest.vcxproj", "{E0B9D297-719E-455D-AA57-D7BFFA17E01D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		DebugWithError1|Win32 = DebugWithError1|Win32
+		DebugWithError2|Win32 = DebugWithError2|Win32
+		Release|Win32 = Release|Win32
+		ReleaseWithError1|Win32 = ReleaseWithError1|Win32
+		ReleaseWithError2|Win32 = ReleaseWithError2|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.Debug|Win32.ActiveCfg = Debug|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.Debug|Win32.Build.0 = Debug|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.DebugWithError1|Win32.ActiveCfg = Debug|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.DebugWithError1|Win32.Build.0 = Debug|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.DebugWithError2|Win32.ActiveCfg = Debug|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.DebugWithError2|Win32.Build.0 = Debug|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.Release|Win32.ActiveCfg = Release|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.Release|Win32.Build.0 = Release|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.ReleaseWithError1|Win32.ActiveCfg = Release|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.ReleaseWithError1|Win32.Build.0 = Release|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.ReleaseWithError2|Win32.ActiveCfg = Release|Win32
+		{1A84BC42-FBFB-4769-BB6B-D2BCDDEAB2EB}.ReleaseWithError2|Win32.Build.0 = Release|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.Debug|Win32.ActiveCfg = Debug|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.Debug|Win32.Build.0 = Debug|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.DebugWithError1|Win32.ActiveCfg = Release|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.DebugWithError1|Win32.Build.0 = Release|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.DebugWithError2|Win32.ActiveCfg = Debug|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.DebugWithError2|Win32.Build.0 = Debug|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.Release|Win32.ActiveCfg = Release|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.Release|Win32.Build.0 = Release|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.ReleaseWithError1|Win32.ActiveCfg = Release|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.ReleaseWithError1|Win32.Build.0 = Release|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.ReleaseWithError2|Win32.ActiveCfg = Release|Win32
+		{C9101A94-3FBB-4745-8E7C-E27738E6EF45}.ReleaseWithError2|Win32.Build.0 = Release|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.Debug|Win32.ActiveCfg = Debug|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.Debug|Win32.Build.0 = Debug|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.DebugWithError1|Win32.ActiveCfg = Debug|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.DebugWithError1|Win32.Build.0 = Debug|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.DebugWithError2|Win32.ActiveCfg = Debug|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.DebugWithError2|Win32.Build.0 = Debug|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.Release|Win32.ActiveCfg = Release|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.Release|Win32.Build.0 = Release|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.ReleaseWithError1|Win32.ActiveCfg = Release|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.ReleaseWithError1|Win32.Build.0 = Release|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.ReleaseWithError2|Win32.ActiveCfg = Release|Win32
+		{E0B9D297-719E-455D-AA57-D7BFFA17E01D}.ReleaseWithError2|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
