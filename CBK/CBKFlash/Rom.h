@@ -11,7 +11,7 @@
 #endif
 
 #if defined(CBKFLASH_DLL)
-#include "..\Common\Rom\Model.h"
+#include "..\Common_lib\Rom\Model.h"
 #else 
 typedef void (*LogProc)(LPCSTR log);
 #endif

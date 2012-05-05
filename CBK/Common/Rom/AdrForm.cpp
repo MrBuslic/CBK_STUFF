@@ -6,7 +6,12 @@
 #ifndef _ADRFORM_CPP_
 #define _ADRFORM_CPP_
 /////////////////////////////////////////////////////////////////////////////
+#undef UNICODE
+#undef _UNICODE
 
+#include "../err.h"
+#include <stdio.h>
+#include "../Lib/err_ID.h"
 /////////////////////////////////////////////////////////////////////////////
 
 BOOL FormAddr ( const char* FileDat, unsigned long int *pT, CError *err);

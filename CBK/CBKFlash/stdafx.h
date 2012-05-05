@@ -4,6 +4,9 @@
 
 #pragma once
 
+#undef UNICODE
+#undef _UNICODE
+
 #ifndef VC_EXTRALEAN
 #define VC_EXTRALEAN            // Исключите редко используемые компоненты из заголовков Windows
 #endif
@@ -38,12 +41,12 @@
 #endif // _AFX_NO_AFXCMN_SUPPORT
 */
 
-#include "..\Common\Lib\Err_id.h"
+#include "..\Common_lib\Lib\Err_id.h"
 //#include "..\Common\Lib\Err.h"
-#include "Err.h"
-#include "..\Common\Rom\cs.h"
-#include "..\Common\Rom\Defs.h"
-#include "..\Common\Tools.h"
+#include "..\Common_lib\Err.h"
+#include "..\Common_lib\Rom\cs.h"
+#include "..\Common_lib\Rom\Defs.h"
+#include "..\Common_lib\Tools.h"
 //#include "..\Common\echo.h"
 //------------------------------------------------
 #include "globals.h"
