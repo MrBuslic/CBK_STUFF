@@ -78,7 +78,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="..\DOCK\bin\mrcext4d.lib $(VISA_HOME)/LIB/MSC\unfoi_32.lib ..\CBK\CBKBuild\cbk_pko.lib $(VISA_HOME)/LIB/MSC\VISA32.lib $(VISA_HOME)/LIB/MSC\unmbase_32.lib $(VISA_HOME)/LIB/MSC\unmds32_32.lib $(VISA_HOME)/LIB/MSC\unmfsk24_32.lib"
+				AdditionalDependencies="..\DOCK\bin\mrcext4d.lib $(VISA_HOME)/LIB/MSC\unfoi_32.lib ..\CBK\CBKBuild\lib\Debug\cbk_pkodll.lib $(VISA_HOME)/LIB/MSC\VISA32.lib $(VISA_HOME)/LIB/MSC\unmbase_32.lib $(VISA_HOME)/LIB/MSC\unmds32_32.lib $(VISA_HOME)/LIB/MSC\unmfsk24_32.lib"
 				OutputFile="Debug/dbg101.exe"
 				LinkIncremental="1"
 				SuppressStartupBanner="true"
@@ -176,7 +176,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="..\DOCK\bin\mrcext4.lib $(VISA_HOME)/LIB/MSC\unfoi_32.lib ..\CBK\CBKBuild\cbk_pko.lib $(VISA_HOME)/LIB/MSC\VISA32.lib $(VISA_HOME)/LIB/MSC\unmbase_32.lib $(VISA_HOME)/LIB/MSC\unmds32_32.lib $(VISA_HOME)/LIB/MSC\unmfsk24_32.lib"
+				AdditionalDependencies="..\DOCK\bin\mrcext4.lib $(VISA_HOME)/LIB/MSC\unfoi_32.lib ..\CBK\CBKBuild\lib\Release\cbk_pkodll.lib $(VISA_HOME)/LIB/MSC\VISA32.lib $(VISA_HOME)/LIB/MSC\unmbase_32.lib $(VISA_HOME)/LIB/MSC\unmds32_32.lib $(VISA_HOME)/LIB/MSC\unmfsk24_32.lib"
 				OutputFile="Release/dbg101.exe"
 				LinkIncremental="1"
 				SuppressStartupBanner="true"

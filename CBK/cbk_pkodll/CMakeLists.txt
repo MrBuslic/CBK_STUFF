@@ -1,7 +1,7 @@
 project(cbk_pkodll)
 cmake_minimum_required(VERSION 2.8)
 
-enable_language(C)
+enable_language(CXX)
 
 SET(HEADERS Pko.h resource.h RomChip.h RomTypeDlg.h serial.h stdafx.h)
 SET(SOURCES Pko.cpp RomChip.cpp RomCHipDll.cpp RomTypeDlg.cpp serial.cpp StdAfx.cpp)

@@ -1,11 +1,12 @@
-cd cbk_pkodll
-devenv /build %1 /project cbk_pkodll RomChipDll.vcxproj
-copy %1\cbk_pko.dll ..\CBKbuild
-copy %1\cbk_pko.lib ..\CBKbuild
-cd ..
-cd CBKFlash
-devenv /build %1 /project CBKFlash CBKFlash.vcxproj
-copy %1\CBKFlash.dll ..\CBKbuild
-copy %1\CBKFlash.lib ..\CBKbuild
+@echo off
+if "%1" == "" GOTO end
+
+cd CBKBuild
+cmake -Wno-dev -G "Visual Studio 9 2008" ../
+devenv /clean %1 CBKLibs.sln
+devenv /build %1 CBKLibs.sln
+
 cd ..
 
+:end
+echo Specify debug/release build
