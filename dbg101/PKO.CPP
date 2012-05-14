@@ -52,55 +52,55 @@ int Pko(UINT rez,
 	{
 	case WREG:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoWr(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoWr(adr,kol,buf);break;
 		}
 	case RREG:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoRr(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoRr(adr,kol,buf);break;
 		}
 	case WMEMP:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoWmp(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoWmp(adr,kol,buf);break;
 		}
 	case WMEMPS:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoWmpS(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoWmpS(adr,kol,buf);break;
 		}
 	case RMEMP:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoRmp(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoRmp(adr,kol,buf);break;
 		}
 	case WMEMPSET:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoWmpSet(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoWmpSet(adr,kol,buf);break;
 		}
 	case WMEMF:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoWmf(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoWmf(adr,kol,buf);break;
 		}
 	case WMEMF26:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoWmf26(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoWmf26(adr,kol,buf);break;
 		}
 	case RMEMF:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoRmf(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoRmf(adr,kol,buf);break;
 		}
 	case RMEMFAST:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoRmfast(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoRmfast(adr,kol,buf);break;
 		}
 	case RESET:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoReset();break;
+			otv=VISAWRAP.GetPko()->PkoReset();break;
 		}
 	case INTER:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoInter();break;
+			otv=VISAWRAP.GetPko()->PkoInter();break;
 		}
 	case DIMA_PKO:
 		{
-			otv=VisaWrapper::Instance().GetPko()->PkoWr1(adr,kol,buf);break;
+			otv=VISAWRAP.GetPko()->PkoWr1(adr,kol,buf);break;
 		}
 	}
 	forpro.Unlock();

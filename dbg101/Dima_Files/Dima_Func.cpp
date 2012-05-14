@@ -111,7 +111,7 @@ int Tput_pko(UINT MapSby, UINT col, UCHAR* buf);
 void Init_All()
 {
 	//pPKO = GetPkoInstance(MyLogProc, true);
-	//VisaWrapper::Instance().test(); // init	
+	//VISAWRAP.test(); // init	
 	//for (int i=1; i<=32; i++)
 	//{
 	//	chanstate = dev->GetMFSK()->PollChannel(i);
@@ -178,18 +178,18 @@ void pw27(UINT MapSby) // сброс по общему питанию ЦБК
 	//prmdier("+++++ pw27");
 	if(MapSby == -1) return;
 
-	if (!VisaWrapper::Instance().IsValid())
+	if (!VISAWRAP.IsValid())
 	{
 		prmdi("# Ошибка инициализации устройств VISA, выполнение невозможно");
 		return;
 	}
 
 	if (MapSby)
-		VisaWrapper::Instance().CBKOn();
+		VISAWRAP.CBKOn();
 	else
-		VisaWrapper::Instance().CBKOff();
+		VISAWRAP.CBKOff();
 	Sleep(300);
-	VisaWrapper::Instance().GetPko()->ClearBuffer();
+	VISAWRAP.GetPko()->ClearBuffer();
 	//if(Stend_Type==KIAV4U) return;
 
 	//if(MapSby == -1) return;
@@ -331,18 +331,18 @@ void pwCtr(UINT MapSby)
 	//prmdier("+++++ pwCtr");
 	if(MapSby == -1)
 		return;
-	if (!VisaWrapper::Instance().IsValid())
+	if (!VISAWRAP.IsValid())
 	{
 		prmdi("# Ошибка инициализации устройств VISA, выполнение невозможно");
 		return;
 	}
 
-	VisaWrapper::Instance().CBKOff(); // mask?
+	VISAWRAP.CBKOff(); // mask?
 	if(!MapSby)
 		return;
-	VisaWrapper::Instance().VMMaskOn(MapSby | 0xF);
+	VISAWRAP.VMMaskOn(MapSby & 0xF);
 	Sleep(300);
-	VisaWrapper::Instance().GetPko()->ClearBuffer();
+	VISAWRAP.GetPko()->ClearBuffer();
 	//////
 	//	if((Stend_Type!=KIAV4U)&&(Stend_Type!=NOK1VM))
 	//	{
@@ -1156,12 +1156,12 @@ void imPut_on(UINT MapSby, UINT Lin, UINT L,UINT k,UINT U, UINT Cnt)
 	CString tmp;
 	tmp.Format("Lin=%i, L=%i,  k=%i,  u=%i, Cnt=%i,  MapSby=%i", Lin, L, k, U, Cnt, MapSby);
 	prmdier(tmp);
-	if (!VisaWrapper::Instance().IsValid())
+	if (!VISAWRAP.IsValid())
 	{
 		prmdi("# Ошибка инициализации устройств VISA, выполнение невозможно");
 		return;
 	}
-	VisaWrapper::Instance().Interrupt(Lin, U, L);
+	VISAWRAP.Interrupt(Lin, U, L);
 	//
 	//	if(!fl_Init_ADRI_OK) return;
 	//	if(Lin == -1) return ;
@@ -1455,7 +1455,7 @@ void pko(UINT MapSby_tr, UINT MapSby_rs, BOOL Reset_Reg_PKO)
 	prmdier(">>>>> Переключение канала ПКО");
 	if (!MapSby_rs)
 		return; // игнорируем 0 команду - отсутствие переключения канала
-	VisaWrapper::Instance().GetPko()->SwitchVM((eCBK_VM)MapSby_rs);
+	VISAWRAP.GetPko()->SwitchVM((eCBK_VM)MapSby_rs);
 }
 
 ///////////////////////
@@ -2175,12 +2175,12 @@ double Get_Curr_P()
 void hold(UINT MapSby)
 {
 	//prmdier("+++++ hold");
-	if (!VisaWrapper::Instance().IsValid())
+	if (!VISAWRAP.IsValid())
 	{
 		prmdi("# Ошибка инициализации устройств VISA, выполнение невозможно");
 		return;
 	}
-	VisaWrapper::Instance().SetHold(MapSby);
+	VISAWRAP.SetHold(MapSby);
 	//	if(!flag_Kreit) return;
 
 	//switch(Stend_Type)

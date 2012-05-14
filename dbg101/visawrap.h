@@ -34,7 +34,28 @@ enum eControlChan	// каналы МФСК для подачи управляющих воздействий на ЦБК
 	controlHoldVM3 = 4,
 };
 
-enum eInterruptChan // Каналы прерываний ЦБК -> каналы ФОИ
+// Старая версия
+//enum eInterruptChan // Каналы прерываний ЦБК -> каналы ФОИ
+//{
+//	cbkint0 = 0,
+//	cbkint1 = 1,
+//	cbkint2 = 0,
+//	cbkint3 = 0,
+//	cbkint4 = 0,
+//	cbkint5 = 0,
+//	cbkint6 = 0,
+//	cbkint7 = 0,
+//	cbkint8 = 5,
+//	cbkint9 = 0,
+//	cbkint10 = 0,
+//	cbkint11 = 2,
+//	cbkint12 = 3,
+//	cbkint13 = 4,
+//	cbkint14 = 0,
+//	cbkint15 = 0,
+//};
+
+enum eInterruptChan 
 {
 	cbkint0 = 0,
 	cbkint1 = 1,
@@ -44,12 +65,12 @@ enum eInterruptChan // Каналы прерываний ЦБК -> каналы ФОИ
 	cbkint5 = 0,
 	cbkint6 = 0,
 	cbkint7 = 0,
-	cbkint8 = 5,
+	cbkint8 = 8,
 	cbkint9 = 0,
-	cbkint10 = 0,
-	cbkint11 = 2,
-	cbkint12 = 3,
-	cbkint13 = 4,
+	cbkint10 = 10,
+	cbkint11 = 11,
+	cbkint12 = 12,
+	cbkint13 = 3,
 	cbkint14 = 0,
 	cbkint15 = 0,
 };
@@ -172,3 +193,5 @@ protected:
 	MBaseFabric::OBJ_PTR m_MezDev_MFSK;
 	CPko*				 m_pPKO;
 };
+
+#define VISAWRAP VisaWrapper::Instance()

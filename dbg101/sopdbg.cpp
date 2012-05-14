@@ -830,8 +830,8 @@ int CLdbgApp::ExitInstance()
 		buf[2]=0x70;
 		buf[3]=0x02;
 	InIni();
-	if (VisaWrapper::Instance().GetPko())
-		VisaWrapper::Instance().GetPko()->PkoWr(RRate,4,&buf[0]);
+	if (VISAWRAP.GetPko())
+		VISAWRAP.GetPko()->PkoWr(RRate,4,&buf[0]);
 	Sleep(9);
 
 	 if (IsLocked())

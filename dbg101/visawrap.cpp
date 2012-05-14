@@ -277,8 +277,8 @@ bool VisaWrapper::VMMaskOn(UINT mask)
 		PulseChannels(controlMask, ControlDelay);
 		Sleep(1000); // Время на инициализацию аппаратной части
 
-		// Выставляем повышенную скорость обмена
 #ifdef PKO_115200
+		// Выставляем повышенную скорость обмена
 		eCBK_VM curVM = m_pPKO->GetCurrentVM();
 		for (int i=0; i<CBK_VM_COUNT; i++)
 		{
@@ -304,9 +304,16 @@ bool VisaWrapper::VMMaskOff(UINT mask)
 {
 	try
 	{
-		// Перед выключением каналов выставляем дефолтную скорость.
 		int controlMask = 0;
+		for (int i=0; i<CBK_VM_COUNT; i++)
+		{
+			if (mask & VMs[i])
+				controlMask |= (1 << ChannelResolver::ControlOffChan(VMs[i]));
+		}
+
+
 #ifdef PKO_115200
+		// Перед выключением каналов выставляем дефолтную скорость.
 		eCBK_VM curVM = m_pPKO->GetCurrentVM();
 		for (int i=0; i<CBK_VM_COUNT; i++)
 		{
