@@ -68,5 +68,7 @@ extern void mcrtMsg_Get(UINT mc, UINT rt, UINT sa, UINT* data_out);
 extern void t_pw27(UINT MapSby);
 extern void pwCtr_rez_BVM(UINT MapSby);
 extern void MV_Enable(int on_off);
+
+extern int teleDump();
 /////////////////////
 #endif

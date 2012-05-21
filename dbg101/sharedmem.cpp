@@ -51,8 +51,9 @@ void MemInit()
 			int* sptr = (int*) &mclient->RxMsg()->data;
 			VisaWrapper::s_PkoDev.Init(sptr[0]);
 			VisaWrapper::s_FoiDev.Init(sptr[1]);
-			VisaWrapper::s_MezDev_MFSK.Init(sptr[2]);
-			VisaWrapper::s_MezDev_MDS.Init(sptr[3]);
+			VisaWrapper::s_MezDev_MFSK_pw.Init(sptr[2]);
+			VisaWrapper::s_MezDev_MFSK_hold.Init(sptr[3]);
+			VisaWrapper::s_MezDev_MDS.Init(sptr[4]);
 			//BuildVXIAddr(sptr, 0, VisaWrapper::s_PkoDev);
 			//BuildVXIAddr(sptr, 1, VisaWrapper::s_FoiDev);
 			//BuildVXIAddr(sptr, 2, VisaWrapper::s_MezDev_MFSK);

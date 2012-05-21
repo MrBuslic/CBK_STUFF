@@ -173,9 +173,21 @@ extern int Pko(UINT rez, UCHAR ou, UINT adr, int kol, UCHAR *buf);
 USHORT pw27_on = 0;
 USHORT pw27_tech_on = 0;
 ///////
+int teleDump()
+{
+	int data = VisaWrapper::Instance().Teledata();
+	CString dbg;
+	//(xx...xx!!!!x)
+	dbg.Format("TELE: Raw 0x%x, parsed 0x%x", data, (~data & 0x1E) >> 1); //~(char(data & 0x1E) >> 1) & 0xF
+	prmdier(dbg);
+	return data;
+};
+
 void pw27(UINT MapSby) // сброс по общему питанию ЦБК
 {
-	//prmdier("+++++ pw27");
+	CString dbg;
+	dbg.Format("+++++ pw27 %x", MapSby);
+	prmdier(dbg);
 	if(MapSby == -1) return;
 
 	if (!VISAWRAP.IsValid())
@@ -185,11 +197,19 @@ void pw27(UINT MapSby) // сброс по общему питанию ЦБК
 	}
 
 	if (MapSby)
+	{
+	//	do nothing - let pwCtr turn on the VMs
+		VISAWRAP.CBKOff();
+		Sleep(600);
 		VISAWRAP.CBKOn();
+		//VISAWRAP.VMMaskOn(MapSby & 0xF);
+	}
 	else
 		VISAWRAP.CBKOff();
 	Sleep(300);
 	VISAWRAP.GetPko()->ClearBuffer();
+	
+	teleDump();
 	//if(Stend_Type==KIAV4U) return;
 
 	//if(MapSby == -1) return;
@@ -328,7 +348,9 @@ static USHORT St_Reg_MKS3[3][3];
 //////
 void pwCtr(UINT MapSby)
 {
-	//prmdier("+++++ pwCtr");
+	CString dbg;
+	dbg.Format("+++++ pwCtr %x", MapSby);
+	prmdier(dbg);
 	if(MapSby == -1)
 		return;
 	if (!VISAWRAP.IsValid())
@@ -343,6 +365,8 @@ void pwCtr(UINT MapSby)
 	VISAWRAP.VMMaskOn(MapSby & 0xF);
 	Sleep(300);
 	VISAWRAP.GetPko()->ClearBuffer();
+
+	teleDump();
 	//////
 	//	if((Stend_Type!=KIAV4U)&&(Stend_Type!=NOK1VM))
 	//	{
@@ -2174,7 +2198,10 @@ double Get_Curr_P()
 ///////////////////////
 void hold(UINT MapSby)
 {
-	//prmdier("+++++ hold");
+	CString dbg;
+	dbg.Format("+++++ hold %x", MapSby);
+	prmdier(dbg);
+
 	if (!VISAWRAP.IsValid())
 	{
 		prmdi("# Ошибка инициализации устройств VISA, выполнение невозможно");

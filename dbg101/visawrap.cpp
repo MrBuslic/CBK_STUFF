@@ -20,7 +20,8 @@ void MyLogProc(LPCSTR str)
 }
 
 VisaWrapper::DeviceLocation VisaWrapper::s_PkoDev("VXI0::8::INSTR"); 
-VisaWrapper::DeviceLocation VisaWrapper::s_MezDev_MFSK; 
+VisaWrapper::DeviceLocation VisaWrapper::s_MezDev_MFSK_pw; 
+VisaWrapper::DeviceLocation VisaWrapper::s_MezDev_MFSK_hold; 
 VisaWrapper::DeviceLocation VisaWrapper::s_MezDev_MDS; 
 VisaWrapper::DeviceLocation VisaWrapper::s_FoiDev; 
 bool VisaWrapper::s_bUseAutodetect = true;
@@ -36,16 +37,21 @@ bool FileExists(const char* fname)
 
 bool VisaWrapper::InitFromConfig()
 {
-	if (!strlen(s_PkoDev.m_sVXIAddr) || !strlen(s_MezDev_MFSK.m_sVXIAddr) || !strlen(s_MezDev_MDS.m_sVXIAddr) || !strlen(s_FoiDev.m_sVXIAddr))
+	if (!strlen(s_PkoDev.m_sVXIAddr) || 
+		!strlen(s_MezDev_MFSK_pw.m_sVXIAddr) || 
+		!strlen(s_MezDev_MFSK_hold.m_sVXIAddr) || 
+		!strlen(s_MezDev_MDS.m_sVXIAddr) || 
+		!strlen(s_FoiDev.m_sVXIAddr))
 	{
 		prmdier("Ошибка: не задана конфигурация оборудования.");
 		return false;
 	}
 
 	CString temp;
-	temp.Format("FOI: %s, MFSK: %s / slot %i, MDS: %s / slot %i, PKO: %s", 
+	temp.Format("FOI: %s, MFSK (pw): %s / slot %i, MFSK (hold): %s / slot %i, MDS: %s / slot %i, PKO: %s", 
 		s_FoiDev.m_sVXIAddr, 
-		s_MezDev_MFSK.m_sVXIAddr, s_MezDev_MFSK.m_iSlot,
+		s_MezDev_MFSK_pw.m_sVXIAddr, s_MezDev_MFSK_pw.m_iSlot,
+		s_MezDev_MFSK_hold.m_sVXIAddr, s_MezDev_MFSK_hold.m_iSlot,
 		s_MezDev_MDS.m_sVXIAddr, s_MezDev_MDS.m_iSlot,
 		s_PkoDev.m_sVXIAddr);
 	prmdier(temp);
@@ -54,11 +60,14 @@ bool VisaWrapper::InitFromConfig()
 	m_FoiDev = FOIFabric::GetInstance(s_FoiDev.m_sVXIAddr);
 
 	m_MezDev_MDS = MBaseFabric::GetInstance(s_MezDev_MDS.m_sVXIAddr);
-	if (!m_MezDev_MDS->InitModule(s_MezDev_MDS.m_iSlot))
+	if (!m_MezDev_MDS ||
+		!m_MezDev_MDS->InitModule(s_MezDev_MDS.m_iSlot, roleMDS))
 		throw VISA_Err("Ошибка инициализации мезонина МДС", 0);
 
-	m_MezDev_MFSK = MBaseFabric::GetInstance(s_MezDev_MFSK.m_sVXIAddr);
-	if (!m_MezDev_MFSK->InitModule(s_MezDev_MFSK.m_iSlot))
+	m_MezDev_MFSK = MBaseFabric::GetInstance(s_MezDev_MFSK_hold.m_sVXIAddr);
+	if (!m_MezDev_MFSK ||
+		!m_MezDev_MFSK->InitModule(s_MezDev_MFSK_hold.m_iSlot, roleMFSK_hold) || 
+		!m_MezDev_MFSK->InitModule(s_MezDev_MFSK_pw.m_iSlot, roleMFSK_pw))
 		throw VISA_Err("Ошибка инициализации мезонина МФСК", 0);
 
 	return true;
@@ -81,9 +90,13 @@ VisaWrapper::VisaWrapper() : m_pPKO(NULL), m_bValid(true)
 				prmdier("Чтение конфигурации");
 				char readBuf[255], readBuf2[255];
 
-				GetPrivateProfileString("hardware", "MFSK", "", readBuf, 255, path);
-				GetPrivateProfileString("hardware", "MFSK_slot", "", readBuf2, 255, path);
-				s_MezDev_MFSK.Init(readBuf, atoi(readBuf2));
+				GetPrivateProfileString("hardware", "MFSK_hold", "", readBuf, 255, path);
+				GetPrivateProfileString("hardware", "MFSK_hold_slot", "", readBuf2, 255, path);
+				s_MezDev_MFSK_hold.Init(readBuf, atoi(readBuf2));
+
+				GetPrivateProfileString("hardware", "MFSK_pw", "", readBuf, 255, path);
+				GetPrivateProfileString("hardware", "MFSK_pw_slot", "", readBuf2, 255, path);
+				s_MezDev_MFSK_pw.Init(readBuf, atoi(readBuf2));
 
 				GetPrivateProfileString("hardware", "MDS", "", readBuf, 255, path);
 				GetPrivateProfileString("hardware", "MDS_slot", "", readBuf2, 255, path);
@@ -112,8 +125,10 @@ VisaWrapper::VisaWrapper() : m_pPKO(NULL), m_bValid(true)
 						base->HWAutoDetect();
 						if ((!m_MezDev_MDS.get()) && base.get() && base->GetMDS())
 							m_MezDev_MDS = base;
-						if ((!m_MezDev_MFSK.get()) && base.get() && base->GetMFSK())
+						if ((!m_MezDev_MFSK.get()) && base.get() && base->GetMFSK_pw())
+						{
 							m_MezDev_MFSK = base;
+						}
 					}
 					else if (!m_FoiDev.get() && (itr->second == UNFOI_MODEL_CODE))
 					{
@@ -194,35 +209,8 @@ CPko* VisaWrapper::GetPko()
 	return m_pPKO;
 };
 
-void VisaWrapper::test()
-{
-	try
-	{
-		CString temp;
-		temp.Format("Телеметрия: 0x%X", Teledata());
-		prmdier(temp);
-		MFSKDev* dev2 = m_MezDev_MFSK->GetMFSK();
-		prmdier("Замыкание пары 1");
-		dev2->PulseChannel(1,1000);
-		prmdier("Пара 1 разомкнута.");
-		prmdier("Замыкание пары 2");
-		dev2->PulseChannel(2,1000);
-		prmdier("Пара 2 разомкнута.");
-		//prmdier("Замыкание пар 4,2,1");
-		//PulseChannels(0xFFFFFFF);
-		//int arr[] = {4,2,1};
-		//PulseChannels(arr);
-		//prmdier("Пары 4,2,1 разомкнуты.");
-	}
-	catch(VISA_Err e)
-	{
-		prmdier(e.what() );
-	}
-};
-
 bool VisaWrapper::IsValid()
 {
-
 	return (m_MezDev_MFSK && m_MezDev_MDS && m_FoiDev && m_pPKO);
 };
 
@@ -231,17 +219,17 @@ int VisaWrapper::Teledata()
 	return m_MezDev_MDS->GetMDS()->GetTelemetry();
 };
 
-bool VisaWrapper::ChannelState(int num) // remove?
-{
-	assert((num>0) && (num<=32));
-	return m_MezDev_MFSK->GetMFSK()->PollChannel(num);
-};
+//bool VisaWrapper::ChannelState(int num) // remove?
+//{
+//	assert((num>0) && (num<=32));
+//	return m_MezDev_MFSK->GetMFSK()->PollChannel(num);
+//};
 
-bool VisaWrapper::PulseChannels(int chanMask, int time)
+bool VisaWrapper::PulsePowerChannels(int chanMask, int time)
 {
 	try
 	{
-		return m_MezDev_MFSK->GetMFSK()->PulseChannels(chanMask, time);
+		return m_MezDev_MFSK->GetMFSK_pw()->PulseChannels(chanMask, time);
 	}
 	catch(VISA_Err e)
 	{
@@ -274,7 +262,7 @@ bool VisaWrapper::VMMaskOn(UINT mask)
 				controlMask |= (1 << ChannelResolver::ControlOnChan(VMs[i]));
 		}
 
-		PulseChannels(controlMask, ControlDelay);
+		PulsePowerChannels(controlMask, ControlDelay);
 		Sleep(1000); // Время на инициализацию аппаратной части
 
 #ifdef PKO_115200
@@ -326,7 +314,7 @@ bool VisaWrapper::VMMaskOff(UINT mask)
 		}
 		m_pPKO->SwitchVM(curVM);
 #endif
-		return PulseChannels(controlMask, ControlDelay);
+		return PulsePowerChannels(controlMask, ControlDelay);
 	}
 	catch(VISA_Err e)
 	{
@@ -338,7 +326,7 @@ bool VisaWrapper::VMMaskOff(UINT mask)
 
 bool VisaWrapper::CBKOn()
 {
-	bool retval = PulseChannels(1 << ChannelResolver::ControlOnChan(VM0) | 
+	bool retval = PulsePowerChannels(1 << ChannelResolver::ControlOnChan(VM0) | 
 								1 << ChannelResolver::ControlOnChan(VM1) | 
 								1 << ChannelResolver::ControlOnChan(VM2) | 
 								1 << ChannelResolver::ControlOnChan(VM3),
@@ -367,7 +355,7 @@ bool VisaWrapper::CBKOff()
 	}		
 	m_pPKO->SwitchVM(curVM);
 #endif
-	return PulseChannels(1 << ChannelResolver::ControlOffChan(VM0) | 
+	return PulsePowerChannels(1 << ChannelResolver::ControlOffChan(VM0) | 
 						 1 << ChannelResolver::ControlOffChan(VM1) | 
 						 1 << ChannelResolver::ControlOffChan(VM2) | 
 						 1 << ChannelResolver::ControlOffChan(VM3),
@@ -381,9 +369,9 @@ bool VisaWrapper::SetHold(UINT mask)
 		for (int i=0; i<CBK_VM_COUNT; i++)
 		{
 			if (mask & VMs[i])
-				m_MezDev_MFSK->GetMFSK()->SetChannel(ChannelResolver::ControlHoldChan(VMs[i]));
+				m_MezDev_MFSK->GetMFSK_hold()->SetChannel(ChannelResolver::ControlHoldChan(VMs[i]));
 			else
-				m_MezDev_MFSK->GetMFSK()->UnsetChannel(ChannelResolver::ControlHoldChan(VMs[i]));
+				m_MezDev_MFSK->GetMFSK_hold()->UnsetChannel(ChannelResolver::ControlHoldChan(VMs[i]));
 		}
 		return true;
 	}
@@ -398,7 +386,7 @@ bool VisaWrapper::HoldOn(eCBK_VM vm)
 {
 	try
 	{
-		return (m_MezDev_MFSK->GetMFSK()->SetChannel(ChannelResolver::ControlHoldChan(vm)));
+		return (m_MezDev_MFSK->GetMFSK_hold()->SetChannel(ChannelResolver::ControlHoldChan(vm)));
 	}
 	catch(VISA_Err e)
 	{
@@ -411,7 +399,7 @@ bool VisaWrapper::HoldOff(eCBK_VM vm)
 {
 	try
 	{
-		return (m_MezDev_MFSK->GetMFSK()->UnsetChannel(ChannelResolver::ControlHoldChan(vm)));
+		return (m_MezDev_MFSK->GetMFSK_hold()->UnsetChannel(ChannelResolver::ControlHoldChan(vm)));
 	}
 	catch(VISA_Err e)
 	{

@@ -79,7 +79,7 @@ dim_str.Replace('>', ' ');
 			prmdi("# Ошибка инициализации устройств VISA, выполнение невозможно");
 			continue;
 		}
-		gruppa[0] = VisaWrapper::Instance().Teledata();
+		gruppa[0] = teleDump();
 		s.Format("#  0x%8X", gruppa[0]);
 		prmdi(s);
 

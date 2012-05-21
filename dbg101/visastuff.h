@@ -15,6 +15,13 @@
 #define FOI_CHANMODE_RESERVE 2
 #define FOI_CHANMODE_BOTH	 FOI_CHANMODE_MAIN|FOI_CHANMODE_RESERVE
 
+enum DeviceRole
+{
+	roleMDS,
+	roleMFSK_pw,
+	roleMFSK_hold
+};
+
 extern void prmdier(CString str);
 
 class VISA_Err : public std::exception
@@ -106,23 +113,28 @@ public:
 	{
 		return s_pMDS;
 	}
-	MFSKDev* GetMFSK()
+	MFSKDev* GetMFSK_pw()
 	{
-		return s_pMFSK;
+		return s_pMFSK_pw;
+	}
+	MFSKDev* GetMFSK_hold()
+	{
+		return s_pMFSK_hold;
 	}
 	
 	~MBaseModule();
 	void HWAutoDetect();
-	bool InitModule(int slot);
+	bool InitModule(int slot, DeviceRole role);
 private:	
 	std::string m_Addr;
-	static const int MAX_MEZONINS = 8;
+	static const int MAX_MEZZANINES = 8;
 	
 	MBaseModule(std::string addr);
 
 	ViSession sess;
 	MDSDev* s_pMDS;
-	MFSKDev* s_pMFSK;
+	MFSKDev* s_pMFSK_pw;
+	MFSKDev* s_pMFSK_hold;
 };
 
 typedef HModule<MBaseModule> MBaseFabric;

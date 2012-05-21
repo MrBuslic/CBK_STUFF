@@ -14,7 +14,7 @@ extern "C"
 
 /////////////////////////////////// MBase
 
-MBaseModule::MBaseModule(std::string addr) : m_Addr(addr), s_pMDS(NULL), s_pMFSK(NULL)
+MBaseModule::MBaseModule(std::string addr) : m_Addr(addr), s_pMDS(NULL), s_pMFSK_hold(NULL), s_pMFSK_pw(NULL)
 {
 	//mezonines.clear();
 	CString Log("Носитель %s");
@@ -32,17 +32,19 @@ MBaseModule::~MBaseModule()
 	unmbase_m_close(sess);
 	if (s_pMDS)
 		delete s_pMDS;
-	if (s_pMFSK)
-		delete s_pMFSK;
+	if (s_pMFSK_hold)
+		delete s_pMFSK_hold;
+	if (s_pMFSK_pw)
+		delete s_pMFSK_pw;
 }
 
 void MBaseModule::HWAutoDetect()
 {
-	for (int i = 1; i<= MAX_MEZONINS; i++)
-		InitModule(i);
+	//for (int i = 1; i<= MAX_MEZZANINES; i++)
+	//	InitModule(i);
 };
 
-bool MBaseModule::InitModule(int slot)
+bool MBaseModule::InitModule(int slot, DeviceRole role)
 {
 	ViInt16 model_type, present;
 	unmbase_m_type_q (sess, slot, &present, &model_type);
@@ -52,14 +54,31 @@ bool MBaseModule::InitModule(int slot)
 		{
 		case UNMDS32_MODEL_CODE:
 			{
+				if (role != roleMDS)
+				{
+					prmdier("Неверно задано расположение МДС32");
+					return false;
+				};
 				s_pMDS = new MDSDev(m_Addr.c_str(), sess, slot);
 				prmdier("МДС32 обнаружен");
 				return true;
 			}
 		case UNMFSK24_MODEL_CODE:
 			{
-				s_pMFSK = new MFSKDev(m_Addr.c_str(), sess, slot);
-				prmdier("МФСК24 обнаружен");
+				switch(role)
+				{
+				case roleMFSK_hold:
+					s_pMFSK_hold = new MFSKDev(m_Addr.c_str(), sess, slot);
+					prmdier("МФСК24 hold обнаружен");
+					break;
+				case roleMFSK_pw:
+					s_pMFSK_pw = new MFSKDev(m_Addr.c_str(), sess, slot);
+					prmdier("МФСК24 pw обнаружен");
+					break;
+				default:
+					prmdier("Неверно задано расположение МФСК");
+					return false;
+				};
 				return true;
 			}
 		default:

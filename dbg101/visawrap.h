@@ -28,10 +28,16 @@ enum eControlChan	// каналы МФСК для подачи управляющих воздействий на ЦБК
 	controlOffVM2 = 23,
 	controlOffVM3 = 24,
 
-	controlHoldVM0 = 1,
-	controlHoldVM1 = 2,
-	controlHoldVM2 = 3,
-	controlHoldVM3 = 4,
+	controlHoldVM0 = 21,
+	controlHoldVM1 = 22,
+	controlHoldVM2 = 23,
+	controlHoldVM3 = 24,
+	
+	// Старая версия
+	//controlHoldVM0 = 1,
+	//controlHoldVM1 = 2,
+	//controlHoldVM2 = 3,
+	//controlHoldVM3 = 4,
 };
 
 // Старая версия
@@ -151,13 +157,13 @@ public:
 		static VisaWrapper inst;
 		return inst;
 	}
-	void test();
+
 	bool IsValid();
 	int Teledata();				 // Данные телеметрии.
-	bool ChannelState(int num);  // состояние пары МФСК - убрать?
+	//bool ChannelState(int num);  // состояние пары МФСК - убрать?
 	// Каналы в устройстве нумеруются с 1, но в массиве драйвер ожидает их с 0 элемента.
 	// Поэтому в битовой маске мы их храним, нумеруюя с 1, а при отправке драйверу преобразуем.
-	bool PulseChannels(int chanMask, int time = 500);
+	bool PulsePowerChannels(int chanMask, int time = 500);
 
 	// Интерфейс высокого уровня.
 	bool VMState(eCBK_VM vm);
@@ -182,7 +188,7 @@ public:
 	static const float default_duration;
 
 	// конфигурация - VXI-адреса устройств
-	static DeviceLocation s_PkoDev, s_MezDev_MFSK, s_MezDev_MDS, s_FoiDev;
+	static DeviceLocation s_PkoDev, s_MezDev_MFSK_pw, s_MezDev_MFSK_hold, s_MezDev_MDS, s_FoiDev;
 	//static char PkoDev[255], MezDev[255], FoiDev[255];
 	static bool s_bUseAutodetect;
 
