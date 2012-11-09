@@ -36,13 +36,13 @@ BOOL WriteBlockToFile(LPCTSTR fName,ULONG offset, ULONG size,
 					  BYTE *block, CError *err);
 BOOL WriteBlockToFile(UINT hFile,LPCTSTR fName,ULONG offset, ULONG size,
 					  BYTE *block, CError *err);
-BOOL WriteCharToFile(LPCTSTR fName,ULONG offset, ULONG size,
+BOOL WriteCharToFile(LPCTSTR fName,ULONGLONG offset, ULONGLONG size,
 					  BYTE ch, CError *err);
-BOOL WriteCharToFile(UINT hFile,LPCTSTR fName,ULONG offset, ULONG size,
+BOOL WriteCharToFile(UINT hFile,LPCTSTR fName,ULONGLONG offset, ULONGLONG size,
 					  BYTE ch, CError *err);
-BOOL WriteCharToFileTillEOF(LPCTSTR fName,ULONG offset,
+BOOL WriteCharToFileTillEOF(LPCTSTR fName,ULONGLONG offset,
 							BYTE ch, CError *err);
-BOOL WriteCharToFileTillEOF(UINT hFile,LPCTSTR fName,ULONG offset,
+BOOL WriteCharToFileTillEOF(UINT hFile,LPCTSTR fName,ULONGLONG offset,
 							BYTE ch, CError *err);
 
 //------------------------------------------------------------------------------------

@@ -246,7 +246,7 @@ BOOL CProgram::Load(LPCTSTR fName,ULONG flags, ULONG arg,
 	{//bin-file
 		CFile binFile;
 		if(!binFile.Open(fName,CFile::modeRead)) return FALSE;
-		int size =  binFile.SeekToEnd();
+		ULONGLONG size =  binFile.SeekToEnd();
 		binFile.Close();
 		
 		strcpy(m_name,fName);

@@ -111,7 +111,8 @@ BOOL CRom::BlockRead(ULONG *block, ULONG adr, ULONG sizeW)
 BOOL CRom::BlockWrite(ULONG *block, ULONG adr, ULONG sizeW)
 {
 	ULONG i=0;
-	ULONG origSize = sizeW, prevSize = sizeW, prevTime = time(NULL);
+	ULONG origSize = sizeW, prevSize = sizeW;
+	time_t prevTime = time(NULL);
 	MessageOut("Начало записи блока");
 	while(sizeW>0)
 	{

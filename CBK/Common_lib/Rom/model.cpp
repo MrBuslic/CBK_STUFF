@@ -433,9 +433,9 @@ BOOL CModel::ModelClean()
 // Clean model file
 	CError err;
 	try
-	{	ULONG size;
+	{	ULONGLONG  size = 0;
 		int count = int_array.GetSize();
-		ULONG off = MODEL_HEADER_SIZE;
+		ULONGLONG off = MODEL_HEADER_SIZE;
 		if(PtoF(int_array[0].beg) > PtoF(m_set.RomGlobalBegin))
 		{	size = PtoF(int_array[0].beg) - PtoF(m_set.RomGlobalBegin);
 			if(!WriteCharToFile(UINT(m_fModFile.m_hFile),NULL,off,size,m_set.NullByte,&err)) throw err;

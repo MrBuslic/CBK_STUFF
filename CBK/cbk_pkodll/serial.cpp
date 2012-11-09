@@ -22,7 +22,7 @@ std::string HexForBuffer(INT bufLength, UCHAR* buf)
 std::string HexForBuffer(UCharList arr)
 {
 	std::string ret;
-	for (INT i=0; i<arr.size(); i++)
+	for (UCharList::size_type i=0; i<arr.size(); ++i)
 	{
 		ret += (boost::format("0x%X ") % int(arr.at(i))).str(); 
 	}

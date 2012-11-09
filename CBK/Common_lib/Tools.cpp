@@ -403,7 +403,7 @@ BOOL WriteBlockToFile(UINT hFile,LPCTSTR fName,ULONG offset, ULONG size,
 }
 
 //////////////////////////////////////////////////////////////////////////////
-BOOL WriteCharToFile(LPCTSTR fName,ULONG offset, ULONG size,
+BOOL WriteCharToFile(LPCTSTR fName,ULONGLONG offset, ULONGLONG size,
 					  BYTE ch, CError *err)
 {
 	BOOL res = TRUE;
@@ -424,7 +424,7 @@ BOOL WriteCharToFile(LPCTSTR fName,ULONG offset, ULONG size,
 	// write ch to file
 	try
 	{	file.Seek(offset, CFile::begin);
-		for(ULONG i=0; i< size; i++) file.Write(&ch,sizeof(BYTE));
+		for(ULONGLONG i=0; i< size; i++) file.Write(&ch,sizeof(BYTE));
 	}
 	catch (...)
 	{
@@ -437,7 +437,7 @@ BOOL WriteCharToFile(LPCTSTR fName,ULONG offset, ULONG size,
 }
 
 //////////////////////////////////////////////////////////////////////////////
-BOOL WriteCharToFile(UINT hFile,LPCTSTR fName,ULONG offset, ULONG size,
+BOOL WriteCharToFile(UINT hFile,LPCTSTR fName,ULONGLONG offset, ULONGLONG size,
 					  BYTE ch, CError *err)
 {
 	BOOL res = TRUE;
@@ -449,7 +449,7 @@ BOOL WriteCharToFile(UINT hFile,LPCTSTR fName,ULONG offset, ULONG size,
 	// write ch to file
 	try
 	{	file.Seek(offset, CFile::begin);
-		for(ULONG i=0; i< size; i++) file.Write(&ch,sizeof(BYTE));
+		for(ULONGLONG i=0; i< size; i++) file.Write(&ch,sizeof(BYTE));
 	}
 	catch (...)
 	{
@@ -461,7 +461,7 @@ BOOL WriteCharToFile(UINT hFile,LPCTSTR fName,ULONG offset, ULONG size,
 }
 
 //////////////////////////////////////////////////////////////////////////////
-BOOL WriteCharToFileTillEOF(LPCTSTR fName,ULONG offset,
+BOOL WriteCharToFileTillEOF(LPCTSTR fName,ULONGLONG offset,
 							BYTE ch, CError *err)
 {
 	BOOL res = TRUE;
@@ -481,11 +481,11 @@ BOOL WriteCharToFileTillEOF(LPCTSTR fName,ULONG offset,
 	//-------------------------------------------------------------
 	// write ch to file
 	try
-	{	ULONG len = file.GetLength();
+	{	ULONGLONG len = file.GetLength();
 		if(offset < len)
-		{	ULONG size = len - offset;
+		{	ULONGLONG size = len - offset;
 			file.Seek(offset, CFile::begin);
-			for(ULONG i=0; i< size; i++) file.Write(&ch,sizeof(BYTE));
+			for(ULONGLONG i=0; i< size; i++) file.Write(&ch,sizeof(BYTE));
 		}
 	}
 	catch (...)
@@ -498,7 +498,7 @@ BOOL WriteCharToFileTillEOF(LPCTSTR fName,ULONG offset,
 }
 
 //////////////////////////////////////////////////////////////////////////////
-BOOL WriteCharToFileTillEOF(UINT hFile,LPCTSTR fName,ULONG offset,
+BOOL WriteCharToFileTillEOF(UINT hFile,LPCTSTR fName,ULONGLONG offset,
 							BYTE ch, CError *err)
 {
 	BOOL res = TRUE;
@@ -508,9 +508,9 @@ BOOL WriteCharToFileTillEOF(UINT hFile,LPCTSTR fName,ULONG offset,
 	//-------------------------------------------------------------
 	// write ch to file
 	try
-	{	ULONG len = file.GetLength();
+	{	ULONGLONG len = file.GetLength();
 		if(offset < len)
-		{	ULONG size = len - offset;
+		{	ULONGLONG size = len - offset;
 			file.Seek(offset, CFile::begin);
 			for(ULONG i=0; i< size; i++) file.Write(&ch,sizeof(BYTE));
 		}
