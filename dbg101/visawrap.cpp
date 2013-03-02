@@ -251,18 +251,25 @@ bool VisaWrapper::VMState(eCBK_VM vm)
 	}
 };
 
+bool VisaWrapper::VMMaskSwitch(UINT mask, eControlChan (*func)(eCBK_VM))
+{
+	int controlMask = 0;
+	for (int i=0; i<CBK_VM_COUNT; i++)
+	{
+		if (mask & VMs[i])
+			controlMask |= (1 << (*func)(VMs[i]));
+	}
+	if (controlMask != 0)
+		controlMask |= (1 << (*func)(VM_Fake));
+
+	return PulsePowerChannels(controlMask, ControlDelay);
+}
+
 bool VisaWrapper::VMMaskOn(UINT mask)
 {
 	try
 	{
-		int controlMask = 0;
-		for (int i=0; i<CBK_VM_COUNT; i++)
-		{
-			if (mask & VMs[i])
-				controlMask |= (1 << ChannelResolver::ControlOnChan(VMs[i]));
-		}
-
-		PulsePowerChannels(controlMask, ControlDelay);
+        VMMaskSwitch(mask, &ChannelResolver::ControlOnChan);
 		Sleep(1000); // Время на инициализацию аппаратной части
 
 #ifdef PKO_115200
@@ -292,13 +299,6 @@ bool VisaWrapper::VMMaskOff(UINT mask)
 {
 	try
 	{
-		int controlMask = 0;
-		for (int i=0; i<CBK_VM_COUNT; i++)
-		{
-			if (mask & VMs[i])
-				controlMask |= (1 << ChannelResolver::ControlOffChan(VMs[i]));
-		}
-
 
 #ifdef PKO_115200
 		// Перед выключением каналов выставляем дефолтную скорость.
@@ -314,8 +314,10 @@ bool VisaWrapper::VMMaskOff(UINT mask)
 		}
 		m_pPKO->SwitchVM(curVM);
 #endif
-		return PulsePowerChannels(controlMask, ControlDelay);
-	}
+
+      VMMaskSwitch(mask, &ChannelResolver::ControlOffChan);
+
+    }
 	catch(VISA_Err e)
 	{
 		prmdier(e.what());
