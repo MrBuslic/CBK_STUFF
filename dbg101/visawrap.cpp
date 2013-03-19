@@ -316,7 +316,7 @@ bool VisaWrapper::VMMaskOff(UINT mask)
 #endif
 
       VMMaskSwitch(mask, &ChannelResolver::ControlOffChan);
-
+	  return true;
     }
 	catch(VISA_Err e)
 	{

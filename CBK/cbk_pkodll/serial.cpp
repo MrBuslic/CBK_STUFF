@@ -27,7 +27,7 @@ std::string HexForBuffer(UCharList arr)
 		ret += (boost::format("0x%X ") % int(arr.at(i))).str(); 
 	}
 	return ret;
-}
+} 
 
 ////////////////////////////// Constructor, destructor and VM switching
 
@@ -90,6 +90,7 @@ bool RS422::SwitchVM(eCBK_VM vm)
 	// disconnecting FIFO from current channel
 	if (m_eCurVM != VM_Fake)
 	{
+		ReadDataToQueue(); // ??
 		ClearQueue();
 		m_iStatus = vtvm6068_connectDisconnectHWFIFO(m_iHandle, vtvm6068_DISCONNECT_HWFIFO, vtvm6068_TX_CHANNEL, VmToNumber(m_eCurVM)); //
 		if (m_iStatus)
@@ -128,7 +129,8 @@ bool RS422::SwitchVM(eCBK_VM vm)
 	if (!ChangeSerialSpeed(m_aSpeeds[VmToArrayIdx(vm)]))
 		return false;
 	DbgLog(" - VM switch done!", logInfo);
-	//ClearQueue(); // FIXME: is that ok?
+	ReadDataToQueue(); // ??
+	ClearQueue(); // FIXME: is that ok?
 	return true;
 }
 

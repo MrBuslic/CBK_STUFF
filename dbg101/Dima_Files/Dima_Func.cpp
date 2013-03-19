@@ -200,13 +200,13 @@ void pw27(UINT MapSby) // сброс по общему питанию ЦБК
 	{
 	//	do nothing - let pwCtr turn on the VMs
 		VISAWRAP.CBKOff();
-		Sleep(600);
+		Sleep(1000);
 		VISAWRAP.CBKOn();
 		//VISAWRAP.VMMaskOn(MapSby & 0xF);
 	}
 	else
 		VISAWRAP.CBKOff();
-	Sleep(300);
+	Sleep(1000);
 	VISAWRAP.GetPko()->ClearBuffer();
 	
 	teleDump();
@@ -363,7 +363,7 @@ void pwCtr(UINT MapSby)
 	if(!MapSby)
 		return;
 	VISAWRAP.VMMaskOn(MapSby & 0xF);
-	Sleep(300);
+	Sleep(1000);
 	VISAWRAP.GetPko()->ClearBuffer();
 
 	teleDump();
