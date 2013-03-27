@@ -90,6 +90,7 @@ bool RS422::SwitchVM(eCBK_VM vm)
 	// disconnecting FIFO from current channel
 	if (m_eCurVM != VM_Fake)
 	{
+		Sleep(600);
 		ReadDataToQueue(); // ??
 		ClearQueue();
 		m_iStatus = vtvm6068_connectDisconnectHWFIFO(m_iHandle, vtvm6068_DISCONNECT_HWFIFO, vtvm6068_TX_CHANNEL, VmToNumber(m_eCurVM)); //
@@ -116,21 +117,22 @@ bool RS422::SwitchVM(eCBK_VM vm)
 		return false; 
 	DbgLog((boost::format(" - RX FIFO Connect to ch#%i OK") % VmToNumber(vm)).str());
 	
-	//for (int i=0; i<5; i++)
-	//{
-	//	Sleep(200);
-	//	ReadDataToQueue();
-	//}
-
-
 	// remeber the new VM as current
 	m_eCurVM = vm;
 
 	if (!ChangeSerialSpeed(m_aSpeeds[VmToArrayIdx(vm)]))
 		return false;
 	DbgLog(" - VM switch done!", logInfo);
-	ReadDataToQueue(); // ??
-	ClearQueue(); // FIXME: is that ok?
+	//ReadDataToQueue(); // ??
+	//ClearQueue(); // FIXME: is that ok?
+
+	for (int i=0; i<5; i++)
+	{
+		Sleep(150);
+		ReadDataToQueue();
+	}
+	ClearQueue();
+
 	return true;
 }
 
