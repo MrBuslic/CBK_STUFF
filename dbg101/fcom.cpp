@@ -229,7 +229,7 @@ void prmdi(CString str)
 	fkl.Lock();
 	strmdi=str;
 	::SendMessage(m_W,WM_MDI1,0,0);
-	if (mclient->IsValid())
+	if (mclient && mclient->IsValid())
 	{
 		mclient->TxMsg()->Clear();
 		mclient->TxMsg()->SetMessage(str.GetBuffer());
@@ -243,7 +243,7 @@ void printkl(CString str)
 	fkl.Lock();
 	strmdi=str;
 	::SendMessage(m_W,WM_MDI1,0,0);
-	if (mclient->IsValid())
+	if (mclient && mclient->IsValid())
 	{
 		mclient->TxMsg()->Clear();
 		mclient->TxMsg()->SetMessage(str.GetBuffer());
@@ -258,7 +258,7 @@ void prmdier(CString str)
 	fkl.Lock();
 	strmdi=str;
 	::SendMessage(m_W,WM_MDI1,0,0);
-	if (mclient->IsValid())
+	if (mclient && mclient->IsValid())
 	{
 		mclient->TxMsg()->Clear();
 		mclient->TxMsg()->SetMessage(str.GetBuffer());

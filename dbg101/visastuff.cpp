@@ -29,13 +29,13 @@ MBaseModule::MBaseModule(std::string addr) : m_Addr(addr), s_pMDS(NULL), s_pMFSK
 
 MBaseModule::~MBaseModule()
 {
-	unmbase_m_close(sess);
 	if (s_pMDS)
 		delete s_pMDS;
 	if (s_pMFSK_hold)
 		delete s_pMFSK_hold;
 	if (s_pMFSK_pw)
 		delete s_pMFSK_pw;
+	unmbase_close(sess);
 }
 
 void MBaseModule::HWAutoDetect()

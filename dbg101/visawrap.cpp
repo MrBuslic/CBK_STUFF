@@ -168,6 +168,7 @@ VisaWrapper::VisaWrapper() : m_pPKO(NULL), m_bValid(true)
 		tmp.Format("err=%s, code=0x%X", e.what(), e.code);
 		prmdier(tmp);
 		m_bValid = false;
+
 		return;
 	};
 

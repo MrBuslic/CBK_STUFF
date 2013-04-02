@@ -152,6 +152,11 @@ public:
 
 			sprintf(m_sVXIAddr, "VXI%i::%i::INSTR\0", vxiMaster, vxiId);
 			m_iSlot = slotId;
+
+			CString otl;
+			otl.Format("Parsed 0x%X -> %s, slot %d\n", packedAddr, m_sVXIAddr, m_iSlot);
+			OutputDebugString(otl.GetString());
+			//prmdier(otl);
 		};
 	};
 

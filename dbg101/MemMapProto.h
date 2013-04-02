@@ -227,7 +227,7 @@ public:
 
 	bool IsValid()
 	{
-		return (m_pMsg != NULL);
+		return (this != NULL) && (m_pMsg != NULL);
 	}
 	void Msg()
 	{

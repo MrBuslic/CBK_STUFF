@@ -10,7 +10,7 @@ DWORD WINAPI KeepAliveThread(LPVOID)
 {
 	while(1)
 	{
-		if (mclient->IsValid())
+		if (mclient && mclient->IsValid())
 		{
 			mclient->TxMsg()->Clear();
 			mclient->TxMsg()->m_code = DBG_KEEPALIVE;
@@ -49,6 +49,11 @@ void MemInit()
 		{
 			VisaWrapper::s_bUseAutodetect = false;
 			int* sptr = (int*) &mclient->RxMsg()->data;
+			
+			CString otl;
+			otl.Format("*0x%X, 0x%X, 0x%X, 0x%X, 0x%X*\n", sptr[0], sptr[1], sptr[2], sptr[3], sptr[4]);
+			OutputDebugString(otl.GetString());
+			
 			VisaWrapper::s_PkoDev.Init(sptr[0]);
 			VisaWrapper::s_FoiDev.Init(sptr[1]);
 			VisaWrapper::s_MezDev_MFSK_pw.Init(sptr[2]);
@@ -89,5 +94,6 @@ void MemDeInit()
 		mclient->TxMsg()->SetMessage(StartTimestamp.GetBuffer());
 		mclient->PostData();
 		delete mclient;
+		mclient = NULL;
 	}
 };

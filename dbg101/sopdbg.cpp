@@ -326,6 +326,7 @@ BOOL CLdbgApp::InitInstance()
 	}
 #ifdef _DEBUG
 	//MessageBox(0, "Attach debugger...", "Hey!", 32);
+	//Sleep(7000);
 #endif
 
 	// Standard initialization
@@ -468,7 +469,7 @@ BOOL CLdbgApp::InitInstance()
 
 	///!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!11111
 /////////////////////////////
-	if (mclient->IsValid())
+	if (mclient && mclient->IsValid())
 	{
 		//MessageBox(0, mclient->RxMsg()->data, "File", 16);
 		//OnStartCom1(CString(mclient->RxMsg()->data));

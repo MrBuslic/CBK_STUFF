@@ -462,7 +462,7 @@ end: if(incl==0) {unist(jarus);    //”ничтожили переменные €руса jarus.
 	}
 
 	::SendMessage(hCom,WM_MDI191,1,1);
-	if (mclient->IsValid())
+	if (mclient && mclient->IsValid())
 	{
 		mclient->TxMsg()->Clear();
 		mclient->TxMsg()->bFinal = true;
