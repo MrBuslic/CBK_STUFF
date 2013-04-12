@@ -300,7 +300,7 @@ BOOL CLdbgApp::InitInstance()
 		LockInit();
 	else
 	{
-		MessageBox(NULL, TEXT("Already running!"), TEXT("Error"), 16);
+		//MessageBox(NULL, TEXT("Already running!"), TEXT("Error"), 16);
 		return FALSE;
 	};
 	StartTimestamp = CTime::GetCurrentTime().Format(TEXT("%d.%m.%y (%a) %H.%M.log"));

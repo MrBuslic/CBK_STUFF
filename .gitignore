@@ -1,0 +1,9 @@
+Build/*
+dbg101/Debug/*
+dbg101/Release/*
+Dock/bin/*
+Dock/mrcext/Debug/*
+Dock/mrcext/Release/*
+*.ncb
+*.suo
+*.user
