@@ -329,13 +329,10 @@ bool VisaWrapper::VMMaskOff(UINT mask)
 
 bool VisaWrapper::CBKOn()
 {
-	bool retval = PulsePowerChannels(1 << ChannelResolver::ControlOnChan(VM0) | 
-								1 << ChannelResolver::ControlOnChan(VM1) | 
-								1 << ChannelResolver::ControlOnChan(VM2) | 
-								1 << ChannelResolver::ControlOnChan(VM3),
-								ControlDelay);
+	return VMMaskOn(VM_ALL);
 
 #ifdef PKO_115200
+	//!!! broken!
 	eCBK_VM curVM = m_pPKO->GetCurrentVM();
 	for (int i=0; i<CBK_VM_COUNT; i++)
 	{
@@ -343,14 +340,15 @@ bool VisaWrapper::CBKOn()
 		m_pPKO->ChangeRate(115200);
 	}					  
     m_pPKO->SwitchVM(curVM);
-#endif
 	return retval;
+#endif
 };
 
 bool VisaWrapper::CBKOff()
 {
-	eCBK_VM curVM = m_pPKO->GetCurrentVM();
+	return VMMaskOff(VM_ALL);
 #ifdef PKO_115200
+	// BROKEN!
 	for (int i=0; i<CBK_VM_COUNT; i++)
 	{
 		m_pPKO->SwitchVM(VMs[i]);
@@ -358,11 +356,6 @@ bool VisaWrapper::CBKOff()
 	}		
 	m_pPKO->SwitchVM(curVM);
 #endif
-	return PulsePowerChannels(1 << ChannelResolver::ControlOffChan(VM0) | 
-						 1 << ChannelResolver::ControlOffChan(VM1) | 
-						 1 << ChannelResolver::ControlOffChan(VM2) | 
-						 1 << ChannelResolver::ControlOffChan(VM3),
-						 ControlDelay);
 };
 
 bool VisaWrapper::SetHold(UINT mask)
