@@ -22,7 +22,7 @@ typedef void (*LogProc)(LPCSTR log);
 class RomInteractionInterface
 {
 public:
-	virtual ~RomInteractionInterface() = 0;
+	virtual ~RomInteractionInterface() {};
 	virtual void MessageOut(char* pMessage) = 0;
 	virtual bool ClearOsBuf() = 0;  // legacy
 	virtual bool CleanChip() = 0;
@@ -43,7 +43,7 @@ public:
 	{
 		pRomChip = GetRomChipInstance();
 		if (pRomChip->Init(pPko, pLogProc) == FALSE)
-			; // throw blabla;
+			; // TODO(hedger): throw blabla;
 	};
 
 	~PkoRomInterface()
