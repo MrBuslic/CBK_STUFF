@@ -62,10 +62,6 @@ CRomChip::CRomChip() : m_Pko(NULL)
 	m_adr0 = 0xBFC0AAB8;
 #endif
 
-	m_sectCount		= 0x00000008;
-	m_sectSize		= 0x00040000;	// in bytes
-	m_sect0Adr		= 0xBFC00000;
-
 	strcpy(m_name,"");
 
 	sprintf(m_info,"0x%.8X, 0x%.8X",m_adr1,m_adr0);

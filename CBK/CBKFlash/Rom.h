@@ -17,14 +17,127 @@ typedef void (*LogProc)(LPCSTR log);
 #endif
 #include "..\cbk_pkodll\RomChip.h"
 
-#define _THROW_STOP_PRESSED(val)	if(m_pStopPressed&&(*m_pStopPressed)){pRomChip->clearOsBuf();throw(int)val;}
+#define _THROW_STOP_PRESSED(val)	if(m_pStopPressed&&(*m_pStopPressed)){pRomInterface->ClearOsBuf();throw(int)val;}
+
+class RomInteractionInterface
+{
+public:
+	virtual ~RomInteractionInterface() = 0;
+	virtual void MessageOut(char* pMessage) = 0;
+	virtual bool ClearOsBuf() = 0;  // legacy
+	virtual bool CleanChip() = 0;
+	virtual bool CleanSector(ULONG index) = 0;
+	virtual bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) = 0;
+	virtual bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) = 0;
+};
+
+class PkoRomInterface : public RomInteractionInterface
+{
+	//typedef void (*LogProc)(char* log);
+private:
+	CRomChip* pRomChip;
+	CPko* pPko;
+	LogProc pLogProc;
+public:
+	PkoRomInterface(CPko* p_Pko, LogProc p_LogProc) : pLogProc(p_LogProc)
+	{
+		pRomChip = GetRomChipInstance();
+		if (pRomChip->Init(pPko, pLogProc) == FALSE)
+			; // throw blabla;
+	};
+
+	~PkoRomInterface()
+	{ 
+		FreeRomChipInstance(pRomChip);
+	};
+
+	void MessageOut(char* pMessage) override
+	{
+		pLogProc(pMessage);
+	};
+
+	bool ClearOsBuf() override
+	{
+		pRomChip->clearOsBuf();
+		return true;
+	};
+
+	bool CleanChip() override
+	{
+		return (pRomChip->chipClean() != FALSE);
+	};
+
+	bool CleanSector(ULONG index) override
+	{
+		return (pRomChip->sectorClean(index) != FALSE);
+	};
+
+	bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) override
+	{
+		ULONG i=0;
+	
+		while(sizeW>0)
+		{	
+			if(!WordRead(block[i], adr)) return false;
+			i++;
+			adr+=4;
+			sizeW--;
+		}
+		
+		return true;
+	};
+
+	bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) override
+	{
+		ULONG i=0;
+		ULONG origSize = sizeW, prevSize = sizeW;
+		time_t prevTime = time(NULL);
+		MessageOut("Начало записи блока");
+		while(sizeW>0)
+		{
+			if(!WordWrite(block[i], adr)) return false;
+			i++;
+			adr+=4;
+			sizeW--;
+			if ((sizeW % 100) == 0)
+			{
+				// FIXME(hedger): formatting 
+				MessageOut("Выполнено %i%%, %i слов/сек"); /*, 
+					(origSize - sizeW) * 100 / (origSize + 1),
+					(prevSize - sizeW) / (time(NULL) - prevTime + 1)
+				);*/
+
+				prevTime = time(NULL);
+				prevSize = sizeW;
+			}
+		}
+		
+		MessageOut("Завершено 100%%");
+		return true;
+	};
+private:
+	bool WordRead(ULONG &word, ULONG adr)
+	{
+		BOOL res = pRomChip->wordRead(word, adr);	
+		if(!res)
+			MessageOut("  #E> Ошибка чтения слова по адресу %.8X") ; //,adr); // FIXME(hedger): format
+
+		return (res != FALSE);
+	}
+
+	////////////////////////////////////////////////////////////////////////////////
+	bool WordWrite(ULONG word, ULONG adr)
+	{
+		BOOL res = pRomChip->wordWrite(word, adr);	
+		if(!res)
+			MessageOut("  #E> Ошибка записи слова по адресу %.8X") ; //",adr); // FIXME(hedger): format
+			
+		return (res != FALSE);
+	}
+};
 
 class CBKFLASH_API CRom
 {
-	enum
-	{	rCount = 0x03,
-		wCount = 0x03	};
-
 // Construction
 public:
 	CRom(LogProc pLogProc, BOOL* pStopPressed);
@@ -32,7 +145,7 @@ public:
 
 // Functions
 public:
-	BOOL	Init(CPko* pkoIf);
+	BOOL	Init(RomInteractionInterface* pRom);
 
 	BOOL	ModelOpen(LPCSTR  mName);
 	BOOL	ModelClose();
@@ -56,17 +169,14 @@ public:
 
 	void	GetModelSectors(int *sectors);
 
-	int WriteCom(int col,UCHAR* buf);
-	int ReadCom(int col,UCHAR* buf);
-
 #if defined(CBKFLASH_DLL)
 protected:
-	CRomChip* pRomChip;
+	RomInteractionInterface* pRomInterface;
 
 	ULONG	GetModelSegmentCount(){ return m_pModel->GetSegmentCount(); }
-	ULONG	GetSectorCount(){ return pRomChip->getSectorCount(); }
-	ULONG	GetSectorSize(){ return pRomChip->getSectorSize(); }
-	ULONG	GetSectorAdr(ULONG index){ return pRomChip->getSectorAdr(index); }
+	ULONG	GetSectorCount(){ return CRomChip::getSectorCount(); /*pRomChip->getSectorCount();*/ }
+	ULONG	GetSectorSize(){ return CRomChip::getSectorSize(); /*pRomChip->getSectorSize();*/ }
+	ULONG	GetSectorAdr(ULONG index){ return CRomChip::getSectorAdr(index); /*pRomChip->getSectorAdr(index);*/ }
 
 	int		GetErrCnt(){ return m_errCnt;}
 	void	ResetErrCnt(){ m_errCnt=0;}
@@ -76,15 +186,8 @@ protected:
 	CSettings	GetModelSettings(){ return m_pModel->GetSettings(); }
 	CProgram	GetModelSegment(int index){	return m_pModel->GetSegment(index);	}
 	CString		GetModelName(){ return m_pModel->GetModelName(); }
-	CString GetRomName(){ return pRomChip->getName(); }
-	CString GetRomInfo(){ return pRomChip->getInfo(); }
 
 	//BOOL	LoadLibAndGetPtrs();
-	BOOL	WordRead(ULONG &word, ULONG adr);
-	BOOL	WordWrite(ULONG word, ULONG adr);
-	BOOL	BlockRead(ULONG *block, ULONG adr, ULONG size);		// size in words
-	BOOL	BlockWrite(ULONG *block, ULONG adr, ULONG size);	// size in words
-
 	void	MessageOut(LPCTSTR pstrFormat, ...);
 
 
@@ -100,8 +203,6 @@ protected:
 	int			m_errCnt;
 #endif
 };
-
-//extern CRom* romPtr;
 
 CBKFLASH_API CRom*  GetRomInstance(LogProc pLogProc);
 CBKFLASH_API void FreeRomInstance(CRom* ptr);

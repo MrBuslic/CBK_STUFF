@@ -48,14 +48,14 @@ public:
 	int WriteCom(int col,UCHAR* buf);
 	int ReadCom(int col,UCHAR* buf);
 
-	ULONG	getSectorCount();
-	ULONG	getSectorSize();
-	ULONG	getSectorAdr(ULONG index);
+	static ULONG	getSectorCount();
+	static ULONG	getSectorSize();
+	static ULONG	getSectorAdr(ULONG index);
 	LPCTSTR getName();
 	LPCTSTR getInfo();
 	void	clearOsBuf();
 	bool	PkoDeInit();
-	
+
 #ifdef CBKPKO_DLL
 //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 private:
@@ -75,9 +75,9 @@ protected:
 	char		m_name[64];
 	char		m_info[256];
 
-	ULONG		m_sectCount;
-	ULONG		m_sectSize;
-	ULONG		m_sect0Adr;
+	static const ULONG		m_sectCount = 0x00000008;
+	static const ULONG		m_sectSize = 0x00040000; // in bytes
+	static const ULONG		m_sect0Adr = 0xBFC00000;
 
 	CPko*		m_Pko;
 	ULONG		m_adr0,m_adr1;
