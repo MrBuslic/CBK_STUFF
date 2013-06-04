@@ -38,17 +38,24 @@ private:
 	CRomChip* pRomChip;
 	CPko* pPko;
 	LogProc pLogProc;
+	bool highSpeed;
 public:
-	PkoRomInterface(CPko* p_Pko, LogProc p_LogProc) : pLogProc(p_LogProc)
+	PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc) : pLogProc(p_LogProc), highSpeed(doSpeedSwitch)
 	{
+		pPko->SwitchVM(VMs[vmNumber]);
+		if (highSpeed && (pPko->ChangeRate(115200) == FALSE))
+				throw ;
+
 		pRomChip = GetRomChipInstance();
 		if (pRomChip->Init(pPko, pLogProc) == FALSE)
-			; // TODO(hedger): throw blabla;
+			throw ; // TODO(hedger): throw blabla;
 	};
 
 	~PkoRomInterface()
 	{ 
 		FreeRomChipInstance(pRomChip);
+		if (highSpeed && (pPko->ChangeRate(9600) == FALSE))
+			throw ;
 	};
 
 	void MessageOut(char* pMessage) override
