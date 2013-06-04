@@ -40,7 +40,7 @@ private:
 	LogProc pLogProc;
 	bool highSpeed;
 public:
-	PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc) : pLogProc(p_LogProc), highSpeed(doSpeedSwitch)
+	PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc) : pPko(p_Pko), pLogProc(p_LogProc), highSpeed(doSpeedSwitch)
 	{
 		pPko->SwitchVM(VMs[vmNumber]);
 		if (highSpeed && (pPko->ChangeRate(115200) == FALSE))
