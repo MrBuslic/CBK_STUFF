@@ -23,12 +23,25 @@ class RomInteractionInterface
 {
 public:
 	virtual ~RomInteractionInterface() {};
-	virtual void MessageOut(char* pMessage) = 0;
+	virtual void PlainMessageOut(char* pMessage) = 0;
 	virtual bool ClearOsBuf() = 0;  // legacy
 	virtual bool CleanChip() = 0;
 	virtual bool CleanSector(ULONG index) = 0;
 	virtual bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) = 0;
 	virtual bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) = 0;
+
+	void MessageOut(char* pMessage, ...)
+	{
+		static char pmess[0x20000]; 
+		memset(pmess,0,0x20000);
+
+		va_list args;
+		va_start(args, pMessage);
+		vsprintf(pmess, pMessage, args);
+		va_end(args);
+
+		PlainMessageOut(pmess);
+	}
 };
 
 class PkoRomInterface : public RomInteractionInterface
@@ -58,7 +71,7 @@ public:
 			throw ;
 	};
 
-	void MessageOut(char* pMessage) override
+	void PlainMessageOut(char* pMessage) override
 	{
 		pLogProc(pMessage);
 	};
@@ -109,10 +122,10 @@ public:
 			if ((sizeW % 100) == 0)
 			{
 				// FIXME(hedger): formatting 
-				MessageOut("Выполнено %i%%, %i слов/сек"); /*, 
+				MessageOut("Выполнено %i%%, %i слов/сек", 
 					(origSize - sizeW) * 100 / (origSize + 1),
 					(prevSize - sizeW) / (time(NULL) - prevTime + 1)
-				);*/
+				);
 
 				prevTime = time(NULL);
 				prevSize = sizeW;
@@ -127,7 +140,7 @@ private:
 	{
 		BOOL res = pRomChip->wordRead(word, adr);	
 		if(!res)
-			MessageOut("  #E> Ошибка чтения слова по адресу %.8X") ; //,adr); // FIXME(hedger): format
+			MessageOut("  #E> Ошибка чтения слова по адресу %.8X",adr); 
 
 		return (res != FALSE);
 	}
@@ -137,7 +150,7 @@ private:
 	{
 		BOOL res = pRomChip->wordWrite(word, adr);	
 		if(!res)
-			MessageOut("  #E> Ошибка записи слова по адресу %.8X") ; //",adr); // FIXME(hedger): format
+			MessageOut("  #E> Ошибка записи слова по адресу %.8X",adr); 
 			
 		return (res != FALSE);
 	}
@@ -193,10 +206,6 @@ protected:
 	CSettings	GetModelSettings(){ return m_pModel->GetSettings(); }
 	CProgram	GetModelSegment(int index){	return m_pModel->GetSegment(index);	}
 	CString		GetModelName(){ return m_pModel->GetModelName(); }
-
-	//BOOL	LoadLibAndGetPtrs();
-	void	MessageOut(LPCTSTR pstrFormat, ...);
-
 
 // Members
 public:
