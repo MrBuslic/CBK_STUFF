@@ -4,11 +4,114 @@
 #include "stdafx.h"
 #include "Rom.h"
 
+PkoRomInterface::PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc) : pPko(p_Pko), pLogProc(p_LogProc), highSpeed(doSpeedSwitch)
+{
+	pPko->SwitchVM(VMs[vmNumber]);
+	if (highSpeed && (pPko->ChangeRate(115200) == FALSE))
+			throw ;
+
+	pRomChip = GetRomChipInstance();
+	if (pRomChip->Init(pPko, pLogProc) == FALSE)
+		throw ; // TODO(hedger): throw blabla;
+};
+
+PkoRomInterface::~PkoRomInterface()
+{ 
+	FreeRomChipInstance(pRomChip);
+	if (highSpeed && (pPko->ChangeRate(9600) == FALSE))
+		throw ;
+};
+
+void PkoRomInterface::PlainMessageOut(char* pMessage) 
+{
+	pLogProc(pMessage);
+};
+
+bool PkoRomInterface::ClearOsBuf() 
+{
+	pRomChip->clearOsBuf();
+	return true;
+};
+
+bool PkoRomInterface::CleanChip() 
+{
+	return (pRomChip->chipClean() != FALSE);
+};
+
+bool PkoRomInterface::CleanSector(ULONG index) 
+{
+	return (pRomChip->sectorClean(index) != FALSE);
+};
+
+bool PkoRomInterface::BlockRead(ULONG *block, ULONG adr, ULONG sizeW) 
+{
+	ULONG i=0;
+	
+	while(sizeW>0)
+	{	
+		if(!WordRead(block[i], adr)) return false;
+		i++;
+		adr+=4;
+		sizeW--;
+	}
+		
+	return true;
+};
+
+bool PkoRomInterface::BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) 
+{
+	ULONG i=0;
+	ULONG origSize = sizeW, prevSize = sizeW;
+	time_t prevTime = time(NULL);
+	MessageOut("Начало записи блока");
+	while(sizeW>0)
+	{
+		if(!WordWrite(block[i], adr)) return false;
+		i++;
+		adr+=4;
+		sizeW--;
+		if ((sizeW % 100) == 0)
+		{
+			// FIXME(hedger): formatting 
+			MessageOut("Выполнено %i%%, %i слов/сек", 
+				(origSize - sizeW) * 100 / (origSize + 1),
+				(prevSize - sizeW) / (time(NULL) - prevTime + 1)
+			);
+
+			prevTime = time(NULL);
+			prevSize = sizeW;
+		}
+	}
+		
+	MessageOut("Завершено 100%%");
+	return true;
+};
+
+bool PkoRomInterface::WordRead(ULONG &word, ULONG adr)
+{
+	BOOL res = pRomChip->wordRead(word, adr);	
+	if(!res)
+		MessageOut("  #E> Ошибка чтения слова по адресу %.8X",adr); 
+
+	return (res != FALSE);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+bool PkoRomInterface::WordWrite(ULONG word, ULONG adr)
+{
+	BOOL res = pRomChip->wordWrite(word, adr);	
+	if(!res)
+		MessageOut("  #E> Ошибка записи слова по адресу %.8X",adr); 
+			
+	return (res != FALSE);
+}
+
+
 ////////////////////////////////////////////////////////////////////////////////
 BOOL CRom::ModelOpen(LPCSTR mName)
 {
 	BOOL res = FALSE;
-	pRomInterface->ClearOsBuf();
+	//pRomInterface->ClearOsBuf(); //pRomInterface may be null here 
 // close model if it's opened
 	if(IsModelOpened()) ModelClose();
 // open model
@@ -550,14 +653,25 @@ BOOL CRom::ModelSectorsClean()
 	return res;
 }
 
+BOOL CRom::IsInit()
+{
+	return (pRomInterface==NULL) ? FALSE : TRUE;
+}
+
+BOOL CRom::DeInit()
+{
+	pRomInterface = NULL;
+	return TRUE;
+};
+
 BOOL	CRom::Init(RomInteractionInterface* pRom)
 {
 	//-------------------------------------------------------------	
 	//MessageOut("Инициализация канала обмена %s",port->GetPortName());
-	pRomInterface->MessageOut("Выбор нового канала обмена");
 	//-------------------------------------------------------------	
 	//LoadLibAndGetPtrs();
 	pRomInterface = pRom;
+	pRomInterface->MessageOut("Выбран новый канала обмена");
 	//------------
 	return TRUE;
 }

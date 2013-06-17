@@ -198,6 +198,7 @@ BOOL CModel::ModelOpen(LPCTSTR pFullName)
 		err.Out();
 	}
 	
+	//m_fModFile.Close();
 	return res;
 }
 

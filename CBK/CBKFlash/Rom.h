@@ -44,7 +44,7 @@ public:
 	}
 };
 
-class PkoRomInterface : public RomInteractionInterface
+class CBKFLASH_API PkoRomInterface : public RomInteractionInterface
 {
 	//typedef void (*LogProc)(char* log);
 private:
@@ -53,107 +53,17 @@ private:
 	LogProc pLogProc;
 	bool highSpeed;
 public:
-	PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc) : pPko(p_Pko), pLogProc(p_LogProc), highSpeed(doSpeedSwitch)
-	{
-		pPko->SwitchVM(VMs[vmNumber]);
-		if (highSpeed && (pPko->ChangeRate(115200) == FALSE))
-				throw ;
-
-		pRomChip = GetRomChipInstance();
-		if (pRomChip->Init(pPko, pLogProc) == FALSE)
-			throw ; // TODO(hedger): throw blabla;
-	};
-
-	~PkoRomInterface()
-	{ 
-		FreeRomChipInstance(pRomChip);
-		if (highSpeed && (pPko->ChangeRate(9600) == FALSE))
-			throw ;
-	};
-
-	void PlainMessageOut(char* pMessage) override
-	{
-		pLogProc(pMessage);
-	};
-
-	bool ClearOsBuf() override
-	{
-		pRomChip->clearOsBuf();
-		return true;
-	};
-
-	bool CleanChip() override
-	{
-		return (pRomChip->chipClean() != FALSE);
-	};
-
-	bool CleanSector(ULONG index) override
-	{
-		return (pRomChip->sectorClean(index) != FALSE);
-	};
-
-	bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) override
-	{
-		ULONG i=0;
-	
-		while(sizeW>0)
-		{	
-			if(!WordRead(block[i], adr)) return false;
-			i++;
-			adr+=4;
-			sizeW--;
-		}
-		
-		return true;
-	};
-
-	bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) override
-	{
-		ULONG i=0;
-		ULONG origSize = sizeW, prevSize = sizeW;
-		time_t prevTime = time(NULL);
-		MessageOut("Начало записи блока");
-		while(sizeW>0)
-		{
-			if(!WordWrite(block[i], adr)) return false;
-			i++;
-			adr+=4;
-			sizeW--;
-			if ((sizeW % 100) == 0)
-			{
-				// FIXME(hedger): formatting 
-				MessageOut("Выполнено %i%%, %i слов/сек", 
-					(origSize - sizeW) * 100 / (origSize + 1),
-					(prevSize - sizeW) / (time(NULL) - prevTime + 1)
-				);
-
-				prevTime = time(NULL);
-				prevSize = sizeW;
-			}
-		}
-		
-		MessageOut("Завершено 100%%");
-		return true;
-	};
+	PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc);
+	~PkoRomInterface();
+	void PlainMessageOut(char* pMessage) override;
+	bool ClearOsBuf() override;
+	bool CleanChip() override;
+	bool CleanSector(ULONG index) override;
+	bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) override;
+	bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) override;
 private:
-	bool WordRead(ULONG &word, ULONG adr)
-	{
-		BOOL res = pRomChip->wordRead(word, adr);	
-		if(!res)
-			MessageOut("  #E> Ошибка чтения слова по адресу %.8X",adr); 
-
-		return (res != FALSE);
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
-	bool WordWrite(ULONG word, ULONG adr)
-	{
-		BOOL res = pRomChip->wordWrite(word, adr);	
-		if(!res)
-			MessageOut("  #E> Ошибка записи слова по адресу %.8X",adr); 
-			
-		return (res != FALSE);
-	}
+	bool WordRead(ULONG &word, ULONG adr);
+	bool WordWrite(ULONG word, ULONG adr);
 };
 
 class CBKFLASH_API CRom
@@ -166,6 +76,8 @@ public:
 // Functions
 public:
 	BOOL	Init(RomInteractionInterface* pRom);
+	BOOL	IsInit();
+	BOOL	DeInit();
 
 	BOOL	ModelOpen(LPCSTR  mName);
 	BOOL	ModelClose();
