@@ -3,6 +3,8 @@
 
 #include "stdafx.h"
 #include "Rom.h"
+#include <MMSystem.h>
+#pragma comment (lib, "Winmm.lib")
 
 PkoRomInterface::PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc) : pPko(p_Pko), pLogProc(p_LogProc), highSpeed(doSpeedSwitch)
 {
@@ -62,8 +64,8 @@ bool PkoRomInterface::BlockWrite(ULONG *block, ULONG adr, ULONG sizeW)
 {
 	ULONG i=0;
 	ULONG origSize = sizeW, prevSize = sizeW;
-	time_t prevTime = time(NULL);
-	MessageOut("Начало записи блока");
+	DWORD prevTime = timeGetTime();
+	MessageOut("Начало записи блока (%d байт)", sizeW * 4);
 	while(sizeW>0)
 	{
 		if(!WordWrite(block[i], adr)) return false;
@@ -72,13 +74,24 @@ bool PkoRomInterface::BlockWrite(ULONG *block, ULONG adr, ULONG sizeW)
 		sizeW--;
 		if ((sizeW % 100) == 0)
 		{
-			// FIXME(hedger): formatting 
-			MessageOut("Выполнено %i%%, %i слов/сек", 
-				(origSize - sizeW) * 100 / (origSize + 1),
-				(prevSize - sizeW) / (time(NULL) - prevTime + 1)
-			);
+			double approxSpeed = static_cast<double>(prevSize - sizeW) * 4 /*байт */ * 1000 /*мсек*/ / ((timeGetTime() - prevTime + 1) );
+			if (approxSpeed * 5 < sizeW * 4) 
+			{
+				MessageOut("Блок: записано %i%%, %d байт/сек, осталось ~%d секунд", 
+					(origSize - sizeW) * 100 / (origSize + 1),
+					static_cast<int>(approxSpeed), 
+					(sizeW * 4) / static_cast<int>(approxSpeed)
+				);
+			}
+			else
+			{
+				MessageOut("Блок: записано %i%%, %d байт/сек", 
+					(origSize - sizeW) * 100 / (origSize + 1),
+					static_cast<int>(approxSpeed)	
+				);
+			};
 
-			prevTime = time(NULL);
+			prevTime = timeGetTime();
 			prevSize = sizeW;
 		}
 	}
