@@ -17,14 +17,57 @@ typedef void (*LogProc)(LPCSTR log);
 #endif
 #include "..\cbk_pkodll\RomChip.h"
 
-#define _THROW_STOP_PRESSED(val)	if(m_pStopPressed&&(*m_pStopPressed)){pRomChip->clearOsBuf();throw(int)val;}
+#define _THROW_STOP_PRESSED(val)	if(m_pStopPressed&&(*m_pStopPressed)){pRomInterface->ClearOsBuf();throw(int)val;}
+
+class RomInteractionInterface
+{
+public:
+	virtual ~RomInteractionInterface() {};
+	virtual void PlainMessageOut(char* pMessage) = 0;
+	virtual bool ClearOsBuf() = 0;  // legacy
+	virtual bool CleanChip() = 0;
+	virtual bool CleanSector(ULONG index) = 0;
+	virtual bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) = 0;
+	virtual bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) = 0;
+
+	void MessageOut(char* pMessage, ...)
+	{
+		static char pmess[0x20000]; 
+		memset(pmess,0,0x20000);
+
+		va_list args;
+		va_start(args, pMessage);
+		vsprintf(pmess, pMessage, args);
+		va_end(args);
+
+		PlainMessageOut(pmess);
+	}
+};
+
+class CBKFLASH_API PkoRomInterface : public RomInteractionInterface
+{
+	//typedef void (*LogProc)(char* log);
+private:
+	CRomChip* pRomChip;
+	CPko* pPko;
+	LogProc pLogProc;
+	bool highSpeed;
+public:
+	PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc);
+	~PkoRomInterface();
+	void PlainMessageOut(char* pMessage) override;
+	bool ClearOsBuf() override;
+	bool CleanChip() override;
+	bool CleanSector(ULONG index) override;
+	bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) override;
+	bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) override;
+private:
+	bool WordRead(ULONG &word, ULONG adr);
+	bool WordWrite(ULONG word, ULONG adr);
+};
 
 class CBKFLASH_API CRom
 {
-	enum
-	{	rCount = 0x03,
-		wCount = 0x03	};
-
 // Construction
 public:
 	CRom(LogProc pLogProc, BOOL* pStopPressed);
@@ -32,7 +75,9 @@ public:
 
 // Functions
 public:
-	BOOL	Init(CPko* pkoIf);
+	BOOL	Init(RomInteractionInterface* pRom);
+	BOOL	IsInit();
+	BOOL	DeInit();
 
 	BOOL	ModelOpen(LPCSTR  mName);
 	BOOL	ModelClose();
@@ -56,17 +101,14 @@ public:
 
 	void	GetModelSectors(int *sectors);
 
-	int WriteCom(int col,UCHAR* buf);
-	int ReadCom(int col,UCHAR* buf);
-
 #if defined(CBKFLASH_DLL)
 protected:
-	CRomChip* pRomChip;
+	RomInteractionInterface* pRomInterface;
 
 	ULONG	GetModelSegmentCount(){ return m_pModel->GetSegmentCount(); }
-	ULONG	GetSectorCount(){ return pRomChip->getSectorCount(); }
-	ULONG	GetSectorSize(){ return pRomChip->getSectorSize(); }
-	ULONG	GetSectorAdr(ULONG index){ return pRomChip->getSectorAdr(index); }
+	ULONG	GetSectorCount(){ return CRomChip::getSectorCount(); /*pRomChip->getSectorCount();*/ }
+	ULONG	GetSectorSize(){ return CRomChip::getSectorSize(); /*pRomChip->getSectorSize();*/ }
+	ULONG	GetSectorAdr(ULONG index){ return CRomChip::getSectorAdr(index); /*pRomChip->getSectorAdr(index);*/ }
 
 	int		GetErrCnt(){ return m_errCnt;}
 	void	ResetErrCnt(){ m_errCnt=0;}
@@ -76,17 +118,6 @@ protected:
 	CSettings	GetModelSettings(){ return m_pModel->GetSettings(); }
 	CProgram	GetModelSegment(int index){	return m_pModel->GetSegment(index);	}
 	CString		GetModelName(){ return m_pModel->GetModelName(); }
-	CString GetRomName(){ return pRomChip->getName(); }
-	CString GetRomInfo(){ return pRomChip->getInfo(); }
-
-	//BOOL	LoadLibAndGetPtrs();
-	BOOL	WordRead(ULONG &word, ULONG adr);
-	BOOL	WordWrite(ULONG word, ULONG adr);
-	BOOL	BlockRead(ULONG *block, ULONG adr, ULONG size);		// size in words
-	BOOL	BlockWrite(ULONG *block, ULONG adr, ULONG size);	// size in words
-
-	void	MessageOut(LPCTSTR pstrFormat, ...);
-
 
 // Members
 public:
@@ -100,8 +131,6 @@ protected:
 	int			m_errCnt;
 #endif
 };
-
-//extern CRom* romPtr;
 
 CBKFLASH_API CRom*  GetRomInstance(LogProc pLogProc);
 CBKFLASH_API void FreeRomInstance(CRom* ptr);

@@ -329,10 +329,9 @@ bool VisaWrapper::VMMaskOff(UINT mask)
 
 bool VisaWrapper::CBKOn()
 {
-	return VMMaskOn(VM_ALL);
+  return VMMaskOn(0xF);
 
 #ifdef PKO_115200
-	//!!! broken!
 	eCBK_VM curVM = m_pPKO->GetCurrentVM();
 	for (int i=0; i<CBK_VM_COUNT; i++)
 	{
@@ -340,15 +339,16 @@ bool VisaWrapper::CBKOn()
 		m_pPKO->ChangeRate(115200);
 	}					  
     m_pPKO->SwitchVM(curVM);
-	return retval;
 #endif
+	return retval;
 };
 
 bool VisaWrapper::CBKOff()
 {
-	return VMMaskOff(VM_ALL);
+  return VMMaskOff(0xF);
+
 #ifdef PKO_115200
-	// BROKEN!
+	eCBK_VM curVM = m_pPKO->GetCurrentVM();
 	for (int i=0; i<CBK_VM_COUNT; i++)
 	{
 		m_pPKO->SwitchVM(VMs[i]);

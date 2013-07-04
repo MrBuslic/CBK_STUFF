@@ -3,28 +3,128 @@
 
 #include "stdafx.h"
 #include "Rom.h"
+#include <MMSystem.h>
+#pragma comment (lib, "Winmm.lib")
 
-void CRom::MessageOut(LPCTSTR pstrFormat, ...)
+PkoRomInterface::PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, LogProc p_LogProc) : pPko(p_Pko), pLogProc(p_LogProc), highSpeed(doSpeedSwitch)
 {
-	//if(!m_pOutWnd || m_pOutWnd->m_hWnd==NULL) return;
-	if(!m_LogProc) return;
+	pPko->SwitchVM(VMs[vmNumber]);
+	if (highSpeed && (pPko->ChangeRate(115200) == FALSE))
+			throw ;
 
-	static char pmess[0x20000]; 
-	memset(pmess,0,0x20000);
-	va_list args;
-	va_start(args, pstrFormat);
-	vsprintf(pmess,pstrFormat,args);
-	va_end(args);
-	if (m_LogProc)
-		m_LogProc(pmess);
-	//::SendMessage(m_pOutWnd->m_hWnd,WM_ECHO,(WPARAM)(&pmess[0]),0);
+	pRomChip = GetRomChipInstance();
+	if (pRomChip->Init(pPko, pLogProc) == FALSE)
+		throw ; // TODO(hedger): throw blabla;
+};
+
+PkoRomInterface::~PkoRomInterface()
+{ 
+	FreeRomChipInstance(pRomChip);
+	if (highSpeed && (pPko->ChangeRate(9600) == FALSE))
+		throw ;
+};
+
+void PkoRomInterface::PlainMessageOut(char* pMessage) 
+{
+	pLogProc(pMessage);
+};
+
+bool PkoRomInterface::ClearOsBuf() 
+{
+	pRomChip->clearOsBuf();
+	return true;
+};
+
+bool PkoRomInterface::CleanChip() 
+{
+	return (pRomChip->chipClean() != FALSE);
+};
+
+bool PkoRomInterface::CleanSector(ULONG index) 
+{
+	return (pRomChip->sectorClean(index) != FALSE);
+};
+
+bool PkoRomInterface::BlockRead(ULONG *block, ULONG adr, ULONG sizeW) 
+{
+	ULONG i=0;
+	
+	while(sizeW>0)
+	{	
+		if(!WordRead(block[i], adr)) return false;
+		i++;
+		adr+=4;
+		sizeW--;
+	}
+		
+	return true;
+};
+
+bool PkoRomInterface::BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) 
+{
+	ULONG i=0;
+	ULONG origSize = sizeW, prevSize = sizeW;
+	DWORD prevTime = timeGetTime();
+	MessageOut("Начало записи блока (%d байт)", sizeW * 4);
+	while(sizeW>0)
+	{
+		if(!WordWrite(block[i], adr)) return false;
+		i++;
+		adr+=4;
+		sizeW--;
+		if ((sizeW % 100) == 0)
+		{
+			double approxSpeed = static_cast<double>(prevSize - sizeW) * 4 /*байт */ * 1000 /*мсек*/ / ((timeGetTime() - prevTime + 1) );
+			if (approxSpeed * 5 < sizeW * 4) 
+			{
+				MessageOut("Блок: записано %i%%, %d байт/сек, осталось ~%d секунд", 
+					(origSize - sizeW) * 100 / (origSize + 1),
+					static_cast<int>(approxSpeed), 
+					(sizeW * 4) / static_cast<int>(approxSpeed)
+				);
+			}
+			else
+			{
+				MessageOut("Блок: записано %i%%, %d байт/сек", 
+					(origSize - sizeW) * 100 / (origSize + 1),
+					static_cast<int>(approxSpeed)	
+				);
+			};
+
+			prevTime = timeGetTime();
+			prevSize = sizeW;
+		}
+	}
+		
+	MessageOut("Завершено 100%%");
+	return true;
+};
+
+bool PkoRomInterface::WordRead(ULONG &word, ULONG adr)
+{
+	BOOL res = pRomChip->wordRead(word, adr);	
+	if(!res)
+		MessageOut("  #E> Ошибка чтения слова по адресу %.8X",adr); 
+
+	return (res != FALSE);
 }
+
+////////////////////////////////////////////////////////////////////////////////
+bool PkoRomInterface::WordWrite(ULONG word, ULONG adr)
+{
+	BOOL res = pRomChip->wordWrite(word, adr);	
+	if(!res)
+		MessageOut("  #E> Ошибка записи слова по адресу %.8X",adr); 
+			
+	return (res != FALSE);
+}
+
 
 ////////////////////////////////////////////////////////////////////////////////
 BOOL CRom::ModelOpen(LPCSTR mName)
 {
 	BOOL res = FALSE;
-	pRomChip->clearOsBuf();
+	//pRomInterface->ClearOsBuf(); //pRomInterface may be null here 
 // close model if it's opened
 	if(IsModelOpened()) ModelClose();
 // open model
@@ -53,102 +153,33 @@ BOOL CRom::ModelClose()
 BOOL CRom::ChipClean()
 {
 //-------------------------------------------------------------		
-	MessageOut("Стирание ПЗУ . . . . .");
+	pRomInterface->MessageOut("Стирание ПЗУ . . . . .");
 //-------------------------------------------------------------	
-	BOOL res = pRomChip->chipClean();
+	BOOL res = pRomInterface->CleanChip();
 
 //------------
 	if(!res)
-	{	MessageOut("  #I> Невозможно стереть ПЗУ");
+	{	pRomInterface->MessageOut("  #I> Невозможно стереть ПЗУ");
 		m_errCnt++;	}
 	else
-		MessageOut("  #I> Стирание ПЗУ окончено");
+		pRomInterface->MessageOut("  #I> Стирание ПЗУ окончено");
 //------------
 
 	return res;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-BOOL CRom::WordRead(ULONG &word, ULONG adr)
-{
-	BOOL res = pRomChip->wordRead(word, adr);	
-	if(!res)
-	{	MessageOut("  #E> Ошибка чтения слова по адресу %.8X",adr);
-		m_errCnt++;	}
-
-	return res;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-BOOL CRom::WordWrite(ULONG word, ULONG adr)
-{
-	BOOL res = pRomChip->wordWrite(word, adr);	
-	if(!res)
-	{	MessageOut("  #E> Ошибка записи слова по адресу %.8X",adr);
-		m_errCnt++;	}
-
-	return res;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-BOOL CRom::BlockRead(ULONG *block, ULONG adr, ULONG sizeW)
-{
-	ULONG i=0;
-	
-	while(sizeW>0)
-	{	
-		if(m_pStopPressed && (*m_pStopPressed)) return FALSE;
-		if(!WordRead(block[i], adr)) return FALSE;
-		i++;
-		adr+=4;
-		sizeW--;
-	}
-		
-	return TRUE;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-BOOL CRom::BlockWrite(ULONG *block, ULONG adr, ULONG sizeW)
-{
-	ULONG i=0;
-	ULONG origSize = sizeW, prevSize = sizeW;
-	time_t prevTime = time(NULL);
-	MessageOut("Начало записи блока");
-	while(sizeW>0)
-	{
-		if(m_pStopPressed && (*m_pStopPressed)) return FALSE;
-		if(!WordWrite(block[i], adr)) return FALSE;
-		i++;
-		adr+=4;
-		sizeW--;
-		if ((sizeW % 100) == 0)
-		{
-			MessageOut("Выполнено %i%%, %i слов/сек", 
-				(origSize - sizeW) * 100 / (origSize + 1),
-				(prevSize - sizeW) / (time(NULL) - prevTime + 1)
-			);
-
-			prevTime = time(NULL);
-			prevSize = sizeW;
-		}
-	}
-		
-	MessageOut("Завершено 100%%");
-	return TRUE;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 BOOL CRom::SectorClean(ULONG index)
 {
 //-------------------------------------------------------------	
-	MessageOut("Стирание сектора %lu . . . . .",index);
+	pRomInterface->MessageOut("Стирание сектора %lu . . . . .",index);
 //-------------------------------------------------------------	
-	pRomChip->clearOsBuf();
-	BOOL res = pRomChip->sectorClean(index);
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
+	BOOL res = pRomInterface->CleanSector(index);
+	pRomInterface->ClearOsBuf();
 //------------
 	if(!res)
-	{	MessageOut("  #I> Невозможно стереть сектор %d",index);
+	{	pRomInterface->MessageOut("  #I> Невозможно стереть сектор %d",index);
 		m_errCnt++;	}
 	
 //------------
@@ -161,9 +192,9 @@ BOOL CRom::SectorWrite(ULONG index)
 {
 	if(m_pModel==NULL) return TRUE;
 //-------------------------------------------------------------	
-	MessageOut("Запись сектора %lu . . . . .",index);
+	pRomInterface->MessageOut("Запись сектора %lu . . . . .",index);
 //-------------------------------------------------------------	
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 	
 	BOOL res = TRUE;
 	CError err;
@@ -188,26 +219,26 @@ _THROW_STOP_PRESSED(1);
 	{
 _THROW_STOP_PRESSED(1);
 	// write data to rom
-		if(!BlockWrite((ULONG*)block,sectAdr,sectSizeW))
+		if(!pRomInterface->BlockWrite((ULONG*)block,sectAdr,sectSizeW))
 		{	res = FALSE; }
 	}
 	else
-	{	MessageOut("%s",err.GetErrStr());
+	{	pRomInterface->MessageOut("%s",err.GetErrStr());
 		res = FALSE;	}
 //------------
 	if(!res)
-		MessageOut("  #I> Невозможно записать сектор %d",index);
+		pRomInterface->MessageOut("  #I> Невозможно записать сектор %d",index);
 	
 	}
 	catch(int)
 	{
-		MessageOut("  #I> Запись модели ПРЕРВАНА пользователем");
+		pRomInterface->MessageOut("  #I> Запись модели ПРЕРВАНА пользователем");
 	}
 
 // clean data block		
 	delete []block;
 //------------
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 	return res;
 }
 
@@ -215,7 +246,7 @@ _THROW_STOP_PRESSED(1);
 ULONG CRom::SectorRead(ULONG index, ULONG* &block)
 {
 //-------------------------------------------------------------	
-//	MessageOut("Чтение сектора %lu . . . . .",index);
+	pRomInterface->MessageOut("Чтение сектора %lu . . . . .",index);
 //-------------------------------------------------------------	
 
 	ULONG size = 0;
@@ -224,7 +255,7 @@ ULONG CRom::SectorRead(ULONG index, ULONG* &block)
 	ULONG sectSizeW = GetSectorSize()/4;
 
 	block = new ULONG[sectSizeW]; memset(block,0,4*sectSizeW);
-	if(BlockRead((ULONG*)block,sectAdr,sectSizeW)) size = sectSizeW;
+	if(pRomInterface->BlockRead((ULONG*)block,sectAdr,sectSizeW)) size = sectSizeW;
 	else { delete []block; block = NULL; }
 
 	return size;
@@ -235,7 +266,7 @@ ULONG CRom::SegmentRead(int i, ULONG* &block)
 {
 	if(m_pModel==NULL) return 0;
 //-------------------------------------------------------------	
-//	MessageOut("Чтение сегмента %lu . . . . .",i);
+	pRomInterface->MessageOut("Чтение сегмента %lu . . . . .",i);
 //-------------------------------------------------------------	
 	ULONG size = 0;
 
@@ -248,7 +279,7 @@ ULONG CRom::SegmentRead(int i, ULONG* &block)
 		ULONG segSizeW = m_pModel->GetSegmentSize(i)/4;
 
 		block = new ULONG[segSizeW]; memset(block,0,4*segSizeW);
-		if(BlockRead(block, segAdr, segSizeW)) size = segSizeW;
+		if(pRomInterface->BlockRead(block, segAdr, segSizeW)) size = segSizeW;
 		else { delete [segSizeW]block; block = NULL; }
 	}
 	
@@ -260,9 +291,9 @@ BOOL CRom::SegmentWrite(int i)
 {
 	if(m_pModel==NULL) return TRUE;
 //-------------------------------------------------------------
-	MessageOut("Запись сегмента %lu . . . . .",i);
+	pRomInterface->MessageOut("Запись сегмента %lu . . . . .",i);
 //-------------------------------------------------------------
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 
 	BOOL res = FALSE;
 	BYTE* segCodes = NULL;
@@ -281,140 +312,25 @@ _THROW_STOP_PRESSED(1);
 
 _THROW_STOP_PRESSED(1);
 	// write codes to rom
-		if(BlockWrite((ULONG*)segCodes, segAdr, segSizeW)) res = TRUE;
+		if(pRomInterface->BlockWrite((ULONG*)segCodes, segAdr, segSizeW)) res = TRUE;
 	}
 //------------
 	if(!res)
-		MessageOut("  #I> Невозможно записать сегмент %d",i);
+		pRomInterface->MessageOut("  #I> Невозможно записать сегмент %d",i);
 		
 	}
 	catch(int)
 	{
-		MessageOut("  #I> Запись сегмента ПРЕРВАНА пользователем");
+		pRomInterface->MessageOut("  #I> Запись сегмента ПРЕРВАНА пользователем");
 	}
 
 //------------
 	if(segCodes!=NULL) delete []segCodes;
 
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 	return res;
 }
 
-/*
-////////////////////////////////////////////////////////////////////////////////
-BOOL CRom::SegmentReWrite(int i)
-{
-	if(m_pModel==NULL) return TRUE;
-
-//-------------------------------------------------------------	
-	ULONG segCount = m_pModel->GetSegmentCount();
-	if(i<0 || i>=(int)segCount) return FALSE;
-
-	if((m_pModel->GetSegment(i)).m_opseg.IsReserve()) return TRUE;
-
-	CString mess;
-//-------------------------------------------------------------	
-	MessageOut("Перезапись сегмента %lu . . . . .",i);
-//-------------------------------------------------------------	
-	pRomChip->clearOsBuf();
-
-	BOOL res = FALSE;
-	CArray<int,int> sectList;
-	ULONG* fb = NULL;	// first block
-	ULONG* lb = NULL;	// last block
-	BYTE* segCodes = NULL;
-
-	try
-	{
-//------------------------------------
-// 1. Get sectors, where segment is situated
-	GetSegmentSectors(i,sectList);
-	if(sectList.GetSize()==0) throw 1;	// TRUE
-
-//------------------------------------
-// 2. Get data from sectors
-	ULONG segAdr = m_pModel->GetSegmentAdr(i)&(0x1FFFFFFF);
-	ULONG segEnd = segAdr + m_pModel->GetSegmentSize(i) -1;
-
-	ULONG fsectAdr = GetSectorAdr(sectList[0])&(0x1FFFFFFF);
-	ULONG lsectAdr = GetSectorAdr(sectList[sectList.GetSize()-1])&(0x1FFFFFFF);
-	
-	ULONG fbSizeW =	(segAdr - fsectAdr)/4;
-	ULONG lbSizeW =	(GetSectorSize() - segEnd + lsectAdr -1)/4;
-		
-	fb = new ULONG[fbSizeW];	// first block
-	lb = new ULONG[lbSizeW];	// last block
-//------------
-	if(sectList[0]!=sectList[sectList.GetSize()-1])
-		mess.Format("   Чтение старых данных из секторов: %lu, %lu",
-					sectList[0],sectList[sectList.GetSize()-1]);
-	else
-		mess.Format("   Чтение старых данных из сектора: %lu",sectList[0]);
-
-	MessageOut(mess);
-//------------
-	if(	!BlockRead(fb,fsectAdr,fbSizeW)||
-		!BlockRead(lb,segEnd+1,lbSizeW)	) throw 0;	//FALSE
-
-
-//------------------------------------	
-// 3. Clean sectors
-	for(int j=0; j<sectList.GetSize(); j++)
-	{
-	//------------
-		MessageOut("   Стирание сектора: %lu",sectList[j]);
-	//------------
-		if(!pSectorClean(sectList[j])) throw 0;
-	}
-	
-//------------------------------------
-// 4. Write data
-// write first and last block
-//------------
-	if(sectList[0]!=sectList[sectList.GetSize()-1])
-		mess.Format("   Запись старых данных из секторов: %lu, %lu",
-					sectList[0],sectList[sectList.GetSize()-1]);
-	else
-		mess.Format("   Запись старых данных из сектора: %lu", sectList[0]);
-
-	MessageOut(mess);
-//------------
-
-	if(	!BlockWrite(fb,fsectAdr,fbSizeW)||
-		!BlockWrite(lb,segEnd+1,lbSizeW) ) throw 0;
-
-// write segment
-// get codes from model
-	ULONG segSizeW = m_pModel->GetSegmentCodes(i, segCodes)/4;
-
-// write codes to rom
-//------------
-	MessageOut("   Запись сегмента %d",i);
-//------------
-
-	if(!BlockWrite((ULONG*)segCodes, segAdr, segSizeW))  throw 0;
-	else throw 1;
-	
-	}
-	catch(int r)
-	{
-		res = (BOOL)r;
-	}
-
-//------------------------------------
-// 5. Delete blocks
-	if(segCodes!=NULL) delete []segCodes;
-	if(fb!=NULL) delete []fb; if(lb!=NULL) delete []lb;
-	sectList.RemoveAll();		
-
-//------------
-	if(!res)
-		MessageOut("   %s Невозможно перезаписать сегмент %d",ERR_MESS,i);
-//------------	
-	pRomChip->clearOsBuf();
-	return res;
-}
-*/
 ////////////////////////////////////////////////////////////////////////////////
 void CRom::GetSegmentSectors(int index, CArray<int,int> &sectList)
 {
@@ -458,7 +374,7 @@ void CRom::GetTopSegSectors(CArray<int,int> &sectList)
 ////////////////////////////////////////////////////////////////////////////////
 void CRom::GetModelSectors(int *sectors)
 {
-	MessageOut("Определение секторов модели");
+	pRomInterface->MessageOut("Определение секторов модели");
 
 	if(m_pModel==NULL || sectors==NULL) return;
 
@@ -483,14 +399,14 @@ ULONG CRom::TopSegRead(ULONG* &block)
 {
 	if(m_pModel==NULL) return 0;
 //-------------------------------------------------------------	
-//	MessageOut("Чтение ТОПСЕГ . . . . .");
+	pRomInterface->MessageOut("Чтение ТОПСЕГ . . . . .");
 //-------------------------------------------------------------	
 
 	ULONG size = 0;
 	ULONG tsBlockSizeW = ((m_pModel->GetSegmentCount() + 1)*sizeof(OPSEG))/4; 
 
 	block = new ULONG[tsBlockSizeW]; memset(block,0,4*tsBlockSizeW);
-	if(BlockRead(block, m_pModel->GetTopSegAdr(), tsBlockSizeW)) size = tsBlockSizeW;
+	if(pRomInterface->BlockRead(block, m_pModel->GetTopSegAdr(), tsBlockSizeW)) size = tsBlockSizeW;
 	else { delete [tsBlockSizeW]block; block = NULL; }
 
 	return size;
@@ -501,9 +417,9 @@ BOOL CRom::TopSegWrite()
 {
 	if(m_pModel==NULL) return TRUE;
 //-------------------------------------------------------------	
-	MessageOut("Запись ТОПСЕГ . . . . .");
+	pRomInterface->MessageOut("Запись ТОПСЕГ . . . . .");
 //-------------------------------------------------------------
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 
 	BOOL res = FALSE;
 	BYTE* tsCodes = NULL;
@@ -516,23 +432,23 @@ _THROW_STOP_PRESSED(1);
 
 _THROW_STOP_PRESSED(1);
 // write codes
-	if(BlockWrite((ULONG*)tsCodes, m_pModel->GetTopSegAdr(), tsBlockSizeW)) res = TRUE;	
+	if(pRomInterface->BlockWrite((ULONG*)tsCodes, m_pModel->GetTopSegAdr(), tsBlockSizeW)) res = TRUE;	
 //------------
 	if(!res)
-		MessageOut("  #I> Невозможно записать ТОПСЕГ");
+		pRomInterface->MessageOut("  #I> Невозможно записать ТОПСЕГ");
 	
 //------------	
 	}
 	catch(int)
 	{
-		MessageOut("  #I> Запись ТопСег ПРЕРВАНА пользователем");
+		pRomInterface->MessageOut("  #I> Запись ТопСег ПРЕРВАНА пользователем");
 	}
 
 	if(tsCodes!=NULL) delete []tsCodes;
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 	return res;
 //-------------------------------------------------------------	
-	MessageOut("Запись ТОПСЕГ завершена");
+	pRomInterface->MessageOut("Запись ТОПСЕГ завершена");
 //-------------------------------------------------------------
 }
 
@@ -541,9 +457,9 @@ BOOL CRom::ModelWrite()
 {
 	if(m_pModel==NULL) return TRUE;
 //-------------------------------------------------------------	
-	MessageOut("Запись модели . . . . .");
+	pRomInterface->MessageOut("Запись модели . . . . .");
 //-------------------------------------------------------------	
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 	
 	BOOL res = TRUE;
 	try
@@ -559,7 +475,7 @@ _THROW_STOP_PRESSED(1);
 			if(cp==m_pModel->GetSegment(j))
 			{	wasW=TRUE; break;	}
 		if(wasW)
-		{	MessageOut("Запись сегмента %lu (уже был записан)",i);
+		{	pRomInterface->MessageOut("Запись сегмента %lu (уже был записан)",i);
 			continue;	}
 		
 		if(!SegmentWrite(i)) res = FALSE;
@@ -570,16 +486,16 @@ _THROW_STOP_PRESSED(1);
 	if(!TopSegWrite()) res = FALSE;
 //------------
 	if(!res)
-		MessageOut("  #I> Невозможно записать модель");	
+		pRomInterface->MessageOut("  #I> Невозможно записать модель");	
 //------------
 	}
 	catch(int)
 	{
-		MessageOut("  #I> Запись модели ПРЕРВАНА пользователем");
+		pRomInterface->MessageOut("  #I> Запись модели ПРЕРВАНА пользователем");
 	}	
 
-	pRomChip->clearOsBuf();
-	MessageOut("  #I> Запись модели завершена");	
+	pRomInterface->ClearOsBuf();
+	pRomInterface->MessageOut("  #I> Запись модели завершена");	
 	return res;
 }
 
@@ -588,9 +504,9 @@ BOOL CRom::ModelCompare(bool fast)
 {
 	if(m_pModel==NULL) return TRUE;
 //-------------------------------------------------------------	
-	MessageOut("Сравнение модели и содержимого ПЗУ . . . . .");
+	pRomInterface->MessageOut("Сравнение модели и содержимого ПЗУ . . . . .");
 //-------------------------------------------------------------
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 	
 	BOOL res = TRUE;
 	BYTE* tsBlockInModel = NULL;
@@ -602,7 +518,7 @@ BOOL CRom::ModelCompare(bool fast)
 	{
 // Check TopSeg
 //------------
-	MessageOut("Сравнение ТОПСЕГ");
+	pRomInterface->MessageOut("Сравнение ТОПСЕГ");
 //------------
 
 _THROW_STOP_PRESSED(1);
@@ -619,7 +535,7 @@ _THROW_STOP_PRESSED(1);
 // compare CS
 	if(tsBlockInModelCS != tsBlockInRomCS)
 	{
-		MessageOut("  #I> ТОПСЕГ: Не совпадают");
+		pRomInterface->MessageOut("  #I> ТОПСЕГ: Не совпадают");
 		res = FALSE;
 
 	// Compare word with word
@@ -636,9 +552,9 @@ _THROW_STOP_PRESSED(1);
 				str.Format( "   Отличие по адресу 0x%.8X Модель: 0x%.8X\n"
 							"                                   ПЗУ: 0x%.8X"
 										,tsAdr + j*4,pBlockInModel[j],tsBlockInRom[j]);
-				MessageOut(str);
+				pRomInterface->MessageOut(str.GetBuffer());
 				if((--stopCount)==0)
-				{	MessageOut("   . . . . . . . . . . . . . . . . ."); break; }
+				{	pRomInterface->MessageOut("   . . . . . . . . . . . . . . . . ."); break; }
 			}				
 		}
 	}
@@ -663,11 +579,11 @@ _THROW_STOP_PRESSED(1);
 			{	if(cp==m_pModel->GetSegment(j))
 				{	wasC=TRUE; break;	}}
 			if(wasC)
-			{	MessageOut("Сравнение сегмента %lu (уже был проверен)",i);
+			{	pRomInterface->MessageOut("Сравнение сегмента %lu (уже был проверен)",i);
 				continue;	}
 
 		//------------
-			MessageOut("Сравнение сегмента(%lu)",i);
+			pRomInterface->MessageOut("Сравнение сегмента(%lu)",i);
 
 		// get segment codes and CS from model
 			ULONG segInModelSizeW = m_pModel->GetSegmentCodes(i, segCodesInModel)/4;
@@ -680,7 +596,7 @@ _THROW_STOP_PRESSED(1);
 		// compare CS
 			if(segCodesInModelCS != segCodesInRomCS)
 			{
-				MessageOut("  #I> Сегменты(%lu): Не совпадают",i);
+				pRomInterface->MessageOut("  #I> Сегменты(%lu): Не совпадают",i);
 				res = FALSE;
 				
 			// Compare word with word
@@ -697,9 +613,9 @@ _THROW_STOP_PRESSED(1);
 									"                                   ПЗУ: 0x%.8X",
 									segAdr + j*4,
 									psegCodesInModel[j],segCodesInRom[j]);
-						MessageOut(str);
+						pRomInterface->MessageOut(str.GetBuffer());
 						if((--stopCount)==0)
-						{	MessageOut("   . . . . . . . . . . . . . . . . ."); break; }
+						{	pRomInterface->MessageOut("   . . . . . . . . . . . . . . . . ."); break; }
 					}				
 				}				
 			}
@@ -712,15 +628,15 @@ _THROW_STOP_PRESSED(1);
 		}
 	}
 //---------------------
-	if(!res) MessageOut("  #I> Модель и содержимое ПЗУ не совпадают.");
-	else MessageOut("  #I> Модель и содержимое ПЗУ совпадают.");
+	if(!res) pRomInterface->MessageOut("  #I> Модель и содержимое ПЗУ не совпадают.");
+	else pRomInterface->MessageOut("  #I> Модель и содержимое ПЗУ совпадают.");
 //---------------------
 	}
 	catch(int)
 	{
-		MessageOut("  #I> Сравнение модели ПРЕРВАНО пользователем");
+		pRomInterface->MessageOut("  #I> Сравнение модели ПРЕРВАНО пользователем");
 	}
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 
 	return res;
 }
@@ -733,9 +649,9 @@ BOOL CRom::ModelSectorsClean()
 
 	BOOL res = TRUE;
 //-------------------------------------------------------------	
-	MessageOut("Стирание секторов занятых моделью");
+	pRomInterface->MessageOut("Стирание секторов занятых моделью");
 //-------------------------------------------------------------
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 
 	int cnt = GetSectorCount();
 	int* sect = new int[cnt]; memset(sect,0,cnt*sizeof(int));
@@ -746,51 +662,31 @@ BOOL CRom::ModelSectorsClean()
 			if(!SectorClean(i)) res = FALSE;
 	}
 	if(sect) delete sect;
-	pRomChip->clearOsBuf();
+	pRomInterface->ClearOsBuf();
 	return res;
 }
 
-/*BOOL CRom::LoadLibAndGetPtrs()
+BOOL CRom::IsInit()
 {
-	HINSTANCE hInstDll = LoadLibrary(RomDllName);
-	if(!hInstDll)
-	{
-		CString mess; mess.Format("Невозможно загрузить %s",RomDllName);
-		MessageBox(NULL,mess,"Ошибка инициализации",MB_OK|MB_ICONEXCLAMATION);
-		return FALSE;
-	}
-	//инициализация функций
-	(FARPROC &)pInitializeRomChip = GetProcAddress(hInstDll,"InitializeRomChip");
-	(FARPROC &)pChipClean = GetProcAddress(hInstDll,"ChipClean");
-	(FARPROC &)pResetPKO = GetProcAddress(hInstDll,"ResetPKO");
-	(FARPROC &)pSectorClean = GetProcAddress(hInstDll,"SectorClean");
-	(FARPROC &)pWordRead = GetProcAddress(hInstDll,"WordRead");
-	(FARPROC &)pWordWrite = GetProcAddress(hInstDll,"WordWrite");
-	(FARPROC &)pGetInfo = GetProcAddress(hInstDll,"GetInfo");
-	(FARPROC &)pGetName = GetProcAddress(hInstDll,"GetName");
-	(FARPROC &)pGetSectorCount = GetProcAddress(hInstDll,"GetSectorCount");
-	(FARPROC &)pGetSectorSize = GetProcAddress(hInstDll,"GetSectorSize");
-	(FARPROC &)pGetSectorAdr = GetProcAddress(hInstDll,"GetSectorAdr");
-	(FARPROC &)pRomChip->clearOsBuf = GetProcAddress(hInstDll,"ClearOsBuf");
-	return TRUE;
-}*/
+	return (pRomInterface==NULL) ? FALSE : TRUE;
+}
 
-BOOL	CRom::Init(CPko* pkoIf)
+BOOL CRom::DeInit()
+{
+	pRomInterface = NULL;
+	return TRUE;
+};
+
+BOOL	CRom::Init(RomInteractionInterface* pRom)
 {
 	//-------------------------------------------------------------	
 	//MessageOut("Инициализация канала обмена %s",port->GetPortName());
-	MessageOut("Выбор нового канала обмена");
 	//-------------------------------------------------------------	
 	//LoadLibAndGetPtrs();
-	BOOL res = pRomChip->Init(pkoIf, m_LogProc); //m_pOutWnd
-
+	pRomInterface = pRom;
+	pRomInterface->MessageOut("Выбран новый канала обмена");
 	//------------
-	if(!res)
-	{	MessageOut("  #I> Невозможно инициализировать канал обмена");
-	m_errCnt++;	}
-
-	//------------
-	return res;
+	return TRUE;
 }
 
 BOOL	CRom::IsModelOpened()
@@ -807,7 +703,8 @@ CRom::CRom(LogProc pLogProc, BOOL* pStopPressed)
 	m_pModel = NULL;
 	m_pStopPressed=pStopPressed;
 	m_errCnt=0;
-	pRomChip = GetRomChipInstance();//new CRomChip();
+	//pRomChip = GetRomChipInstance();//new CRomChip();
+	pRomInterface = NULL;
 }
 
 CRom::~CRom()
@@ -815,9 +712,9 @@ CRom::~CRom()
 	if(m_pModel!=NULL) 
 		delete m_pModel;
 	//if (pRomChip->resetPKO)
-	pRomChip->PkoDeInit();
+	//pRomChip->PkoDeInit();
 	//delete pRomChip;
-	FreeRomChipInstance(pRomChip);
+	//FreeRomChipInstance(pRomChip);
 }
 
 
@@ -833,16 +730,5 @@ CBKFLASH_API void FreeRomInstance(CRom* ptr)
 {
 	delete ptr;
 	ptr = NULL;
-}
-
-
-int CRom::WriteCom(int col,UCHAR* buf)
-{
-	return pRomChip->WriteCom(col, buf);
-}
-
-int CRom::ReadCom(int col,UCHAR* buf)
-{
-	return pRomChip->ReadCom(col, buf);
 }
 
