@@ -393,6 +393,35 @@ void CRom::GetModelSectors(int *sectors)
 	int cntSect = sectLst.GetSize();
 	for(int j=0;j<cntSect;j++) sectors[sectLst[j]]=1;
 }
+////////////////////////////////////////////////////////////////////////////////
+
+int CRom::GetModelDataSize()
+{
+	int ret = 0;
+	if(m_pModel==NULL) return 0;
+//-------------------------------------------------------------	
+	pRomInterface->MessageOut("Расчёт размера модели . . . . .");
+
+	ULONG segCount = m_pModel->GetSegmentCount();
+	for(ULONG i=0; i<segCount; i++)
+	{
+_THROW_STOP_PRESSED(1);
+		CProgram cp = m_pModel->GetSegment(i);
+		BOOL wasW=FALSE;
+		for(ULONG j=0;j<i;j++)
+			if(cp==m_pModel->GetSegment(j))
+			{	wasW=TRUE; break;	}
+		if(wasW)
+		{	pRomInterface->MessageOut("Запись сегмента %lu (уже был записан)",i);
+			continue;	}
+		
+		ret += cp.GetTextDataSize();
+	}
+
+	ULONG tsBlockSizeW = ((m_pModel->GetSegmentCount() + 1)*sizeof(OPSEG))/4; 
+
+	return ret + tsBlockSizeW;
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 ULONG CRom::TopSegRead(ULONG* &block)

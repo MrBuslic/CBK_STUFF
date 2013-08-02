@@ -100,6 +100,7 @@ public:
 	BOOL	ModelSectorsClean();
 
 	void	GetModelSectors(int *sectors);
+	int		GetModelDataSize();
 
 #if defined(CBKFLASH_DLL)
 protected:
