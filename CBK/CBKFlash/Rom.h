@@ -29,11 +29,12 @@ public:
 	virtual bool CleanSector(ULONG index) = 0;
 	virtual bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) = 0;
 	virtual bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) = 0;
+	virtual bool CommitWriteOps() = 0;
 
 	void MessageOut(char* pMessage, ...)
 	{
 		static char pmess[0x20000]; 
-		memset(pmess,0,0x20000);
+		memset(pmess, 0, 0x20000);
 
 		va_list args;
 		va_start(args, pMessage);
@@ -41,6 +42,29 @@ public:
 		va_end(args);
 
 		PlainMessageOut(pmess);
+	}
+
+	static const ULONG ROM_ADDRESS_MASK = 0x1FFFFFFF;
+	static const ULONG ROM_SECTOR_COUNT = 8;
+	static const ULONG ROM_SECTOR_SIZE  = 0x40000;
+	static const ULONG ROM_ADDRESS_MIN  = 0x1FC00000;
+	static const ULONG ROM_ADDRESS_MAX  = ROM_ADDRESS_MIN + ROM_SECTOR_COUNT * ROM_SECTOR_SIZE - 1;
+
+	static void GetSectorBounds(const ULONG sectorId, ULONG& minAddr, ULONG& maxAddr)
+	{
+		if ((sectorId < 0) || (sectorId > 7))
+			throw std::invalid_argument("Wrong sector ID");
+
+		minAddr = ROM_ADDRESS_MIN + sectorId * ROM_SECTOR_SIZE;
+		maxAddr = ROM_ADDRESS_MIN + (sectorId + 1) * ROM_SECTOR_SIZE - 1;
+	}
+
+	static int GetSectorByAddress(const ULONG addr)
+	{
+		if ((addr < ROM_ADDRESS_MIN) || (addr > ROM_ADDRESS_MAX))
+			throw std::invalid_argument("Wrong address");
+
+		return (addr - ROM_ADDRESS_MIN) / ROM_SECTOR_SIZE;
 	}
 };
 
@@ -61,6 +85,8 @@ public:
 	bool CleanSector(ULONG index) override;
 	bool BlockRead(ULONG *block, ULONG adr, ULONG sizeW) override;
 	bool BlockWrite(ULONG *block, ULONG adr, ULONG sizeW) override;
+	bool CommitWriteOps() override;
+
 private:
 	bool WordRead(ULONG &word, ULONG adr);
 	bool WordWrite(ULONG word, ULONG adr);

@@ -119,6 +119,10 @@ bool PkoRomInterface::WordWrite(ULONG word, ULONG adr)
 	return (res != FALSE);
 }
 
+bool PkoRomInterface::CommitWriteOps()
+{
+	return true;
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 BOOL CRom::ModelOpen(LPCSTR mName)
@@ -510,10 +514,17 @@ _THROW_STOP_PRESSED(1);
 		if(!SegmentWrite(i)) res = FALSE;
 	}
 
-_THROW_STOP_PRESSED(1);
+	_THROW_STOP_PRESSED(1);
+
+	res = (res && pRomInterface->CommitWriteOps());
+	if(!res)
+		pRomInterface->MessageOut("  #I> Не удалось выполнить запись");	
+
+	_THROW_STOP_PRESSED(1);
+
 // write TopSeg
-	if(!TopSegWrite()) res = FALSE;
-//------------
+
+	res = (res && TopSegWrite());
 	if(!res)
 		pRomInterface->MessageOut("  #I> Невозможно записать модель");	
 //------------
