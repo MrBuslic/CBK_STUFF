@@ -17,6 +17,7 @@ class DummyRomInterface : public RomInteractionInterface
 	bool CleanSector(ULONG index) override { return true; } ;
 	bool BlockRead(ULONG *block, ULONG startAddr, ULONG sizeW) override { return true; } ;
 	bool BlockWrite(ULONG *block, ULONG startAddr, ULONG sizeW) override { return true; } ;
+	bool CommitWriteOps() override {return true;};
 };
 
 int _tmain(int argc, _TCHAR* argv[])
