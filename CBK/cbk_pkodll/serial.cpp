@@ -126,7 +126,7 @@ bool RS422::SwitchVM(eCBK_VM vm)
 	//ReadDataToQueue(); // ??
 	//ClearQueue(); // FIXME: is that ok?
 
-	for (int i=0; i<5; i++)
+	for (int i=0; i<10; i++)
 	{
 		Sleep(150);
 		ReadDataToQueue();
