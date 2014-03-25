@@ -77,10 +77,6 @@ typedef void (*LogProc)(LPCSTR log);
 #define RS422_MIN_LOG_LEVEL logNone
 #endif
 
-#define RX_RETRIES 20 //in ms
-#define RX_WAIT	5 //in ms
-
-typedef std::vector<UCHAR> UCharList;
 
 class RS422Exception : public std::exception
 {
@@ -91,6 +87,17 @@ public:
 class CBKPKO_API RS422
 {
 public:
+	static const int DATA_BUF_SZ = vtvm6068_READ_BUFF_SIZE;
+	static const int RX_RETRIES = 50; 
+	static const int RX_WAIT = 2; //in ms
+
+	// очистка буфера при переключении вм
+	static const int VM_SWITCH_READ_COUNT = 10;
+	static const int VM_SWITCH_READ_WAIT = 150;
+
+	// FIXME: по-хорошему, здесь нужна дека. Но переделывать решительно некогда
+	typedef std::vector<UCHAR> UCharList;
+
 	RS422(const ViPChar comName="VXI0::8::INSTR");
 	~RS422();
 	bool InitSerialPort();
@@ -119,9 +126,9 @@ public:
 	eLogLevel m_MinLogLevel;
 
 protected:
-	ViInt16 m_aRxViBuffer[vtvm6068_READ_BUFF_SIZE];
-	ViInt16 m_aTxViBuffer[vtvm6068_SEND_BUFF_SIZE];
-	ViInt16 m_aViAcks[vtvm6068_READ_BUFF_SIZE];
+	ViInt16 m_aRxViBuffer[DATA_BUF_SZ];
+	ViInt16 m_aTxViBuffer[DATA_BUF_SZ];
+	ViInt16 m_aViAcks[DATA_BUF_SZ];
 	ViSession m_iHandle;
 	ViStatus m_iStatus;
 	ViPChar m_sComName;

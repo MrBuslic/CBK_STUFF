@@ -19,10 +19,10 @@ std::string HexForBuffer(INT bufLength, UCHAR* buf)
 	return ret;
 }
 
-std::string HexForBuffer(UCharList arr)
+std::string HexForBuffer(RS422::UCharList arr)
 {
 	std::string ret;
-	for (UCharList::size_type i=0; i<arr.size(); ++i)
+	for (RS422::UCharList::size_type i=0; i<arr.size(); ++i)
 	{
 		ret += (boost::format("0x%X ") % int(arr.at(i))).str(); 
 	}
@@ -54,6 +54,8 @@ RS422::RS422(const ViPChar comName) :
 	}
 	for (int i=0; i<s_iMaxVMs; i++)
 		m_aSpeeds[i] = 9600;
+
+	m_RxQueue.reserve(DATA_BUF_SZ);
 }
 
 RS422::~RS422()
@@ -126,9 +128,9 @@ bool RS422::SwitchVM(eCBK_VM vm)
 	//ReadDataToQueue(); // ??
 	//ClearQueue(); // FIXME: is that ok?
 
-	for (int i=0; i<10; i++)
+	for (int i=0; i<VM_SWITCH_READ_COUNT; i++)
 	{
-		Sleep(150);
+		Sleep(VM_SWITCH_READ_WAIT);
 		ReadDataToQueue();
 	}
 	ClearQueue();
@@ -335,8 +337,8 @@ INT RS422::ReadDataToQueue()
 
 	ViInt32 num = 0; //, num2 = 0;
 	
-	ZeroMemory(m_aRxViBuffer, sizeof(ViInt16) * vtvm6068_READ_BUFF_SIZE);
-	ZeroMemory(m_aViAcks, sizeof(ViInt16) * vtvm6068_READ_BUFF_SIZE);
+	ZeroMemory(m_aRxViBuffer, sizeof(ViInt16) * DATA_BUF_SZ);
+	ZeroMemory(m_aViAcks, sizeof(ViInt16) * DATA_BUF_SZ);
 	
 	START_TIME(1)
 	m_iStatus = vtvm6068_readDataViaFIFO(m_iHandle, m_aRxViBuffer, m_aViAcks, &num);
@@ -380,7 +382,7 @@ INT RS422::ReadData(INT bufLength, UCHAR* buf)
 	//ResetEvent(RxEvent);
 	ReadDataToQueue(); // Пробуем вынуть из очереди драйвера все данные, что у него есть
 
-	// Если у нас накоплено данных меньше, чем запрошено, ещё полсекунды (10 раз по 50 мс) пробуем читать
+	// Если у нас накоплено данных меньше, чем запрошено, пробуем читать до исчерпания ретраев
 	int cycle=1;
 	while ((avaliableBytes = (bufLength <= m_RxQueue.size()) ? bufLength : m_RxQueue.size()) < bufLength) 
 	{
@@ -396,6 +398,7 @@ INT RS422::ReadData(INT bufLength, UCHAR* buf)
             DispatchMessage(&msg); 
         } // End while 
 
+		// чтобы не виснуть наглухо
 		DWORD result = MsgWaitForMultipleObjectsEx(0, NULL, 
 			     RX_WAIT, QS_ALLINPUT,0); //Ждем ответа
 
@@ -405,9 +408,9 @@ INT RS422::ReadData(INT bufLength, UCHAR* buf)
 		{
 			ReadDataToQueue();
 		}
-		if (cycle == RX_RETRIES)
+
+		if (cycle++ == RX_RETRIES)
 			break;
-		cycle++;
 	}
 
 	if (avaliableBytes < bufLength)
