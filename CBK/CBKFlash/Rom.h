@@ -19,7 +19,7 @@ typedef void (*LogProc)(LPCSTR log);
 
 #define _THROW_STOP_PRESSED(val)	if(m_pStopPressed&&(*m_pStopPressed)){pRomInterface->ClearOsBuf();throw(int)val;}
 
-class RomInteractionInterface
+class CBKFLASH_API RomInteractionInterface
 {
 public:
 	virtual ~RomInteractionInterface() {};
@@ -66,6 +66,8 @@ public:
 
 		return (addr - ROM_ADDRESS_MIN) / ROM_SECTOR_SIZE;
 	}
+
+	static ULONG PtoF(const ULONG progA);
 };
 
 class CBKFLASH_API PkoRomInterface : public RomInteractionInterface

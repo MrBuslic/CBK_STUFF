@@ -14,14 +14,17 @@ PkoRomInterface::PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, 
 
 	pRomChip = GetRomChipInstance();
 	if (pRomChip->Init(pPko, pLogProc) == FALSE)
-		throw ; // TODO(hedger): throw blabla;
+	{
+		FreeRomChipInstance(pRomChip);
+		throw std::runtime_error("Ошибка инициализации интерфейса ПКО!");
+	}
 };
 
 PkoRomInterface::~PkoRomInterface()
 { 
 	FreeRomChipInstance(pRomChip);
 	if (highSpeed && (pPko->ChangeRate(9600) == FALSE))
-		throw ;
+		throw std::runtime_error("Ошибка деинициализации интерфейса ПКО!");
 };
 
 void PkoRomInterface::PlainMessageOut(char* pMessage) 
@@ -772,3 +775,8 @@ CBKFLASH_API void FreeRomInstance(CRom* ptr)
 	ptr = NULL;
 }
 
+
+ULONG RomInteractionInterface::PtoF(const ULONG progA)
+{
+	return ::PtoF(progA);
+}
