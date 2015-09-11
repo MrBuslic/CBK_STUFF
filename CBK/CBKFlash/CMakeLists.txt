@@ -9,6 +9,7 @@ SET(RESORCES CBKFlash.rc)
 
 # ADD_KPA_COMPONENTS(ROM)
 include_directories(../Common/Rom)
+link_directories(${SPO_BUILD_PATH}/lib)
 # include_directories(${KPA_COMPONENTS_INCLUDE})
 
 
