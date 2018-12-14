@@ -10,21 +10,25 @@ PkoRomInterface::PkoRomInterface(CPko* p_Pko, int vmNumber, bool doSpeedSwitch, 
 {
 	pPko->SwitchVM(VMs[vmNumber]);
 	if (highSpeed && (pPko->ChangeRate(115200) == FALSE))
-			throw ;
+	{
+		MessageOut("Ошибка инициализации интерфейса ПКО (скорость)!");
+		throw std::runtime_error("pko_err");
+	}
 
 	pRomChip = GetRomChipInstance();
 	if (pRomChip->Init(pPko, pLogProc) == FALSE)
 	{
 		FreeRomChipInstance(pRomChip);
-		throw std::runtime_error("Ошибка инициализации интерфейса ПКО!");
+		MessageOut("Ошибка инициализации интерфейса ПКО (romChip)!");
+		throw std::runtime_error("pko_err");
 	}
 };
 
 PkoRomInterface::~PkoRomInterface()
 { 
 	FreeRomChipInstance(pRomChip);
-	if (highSpeed && (pPko->ChangeRate(9600) == FALSE))
-		throw std::runtime_error("Ошибка деинициализации интерфейса ПКО!");
+	if (highSpeed && (pPko->ChangeRate(9600, TRUE) == FALSE))
+		MessageOut("Ошибка деинициализации интерфейса ПКО!");
 };
 
 void PkoRomInterface::PlainMessageOut(char* pMessage) 

@@ -103,7 +103,7 @@ BOOL CPko::InitPko(const char* portname)
 }
 
 ////////////////////////////////////////////////////////////////////////
-BOOL CPko::ChangeRate(DWORD BaudRate)
+BOOL CPko::ChangeRate(DWORD BaudRate, BOOL forceChange)
 {
 	//BOOL res;
 	MessageOut("#ПКО> Установка скорости %i бод", BaudRate);
@@ -160,8 +160,14 @@ BOOL CPko::ChangeRate(DWORD BaudRate)
 	}
 	else */if(PkoWr(RRate,4,&buf[0])!=0)
 	{
+		if (forceChange)
+		{
+			MessageOut("   Установка скорости порта: " + speed);
+			RS422Int->ChangeSerialSpeed(ViReal64(BaudRate));
+		}
 		return FALSE;
 	}
+
 	RS422Int->ChangeSerialSpeed(ViReal64(BaudRate));		
 	Sleep(30);
 
@@ -1136,7 +1142,7 @@ bool CPko::DeInit()
 			if (m_ActiveVMs[vmI])
 			{
 				RS422Int->SwitchVM(VMs[vmI]);
-				ChangeRate(9600);	//return COM rate back to 9600 FIXME! 
+				ChangeRate(9600, TRUE);	//return COM rate back to 9600 FIXME! 
 			}
 		}
 		return RS422Int->DeInitSerialPort();
